@@ -1,0 +1,20 @@
+# Local Python environment and generated caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local credentials and build products
+.env
+.env.*
+!.env.example
+web/node_modules/
+web/.next/
+.vercel/
+
+# Keep the local CSV inputs and larger regenerated datasets out of Git.
+data/raw/*.csv
+data/processed/
+data/features/
+data/database/
+models/

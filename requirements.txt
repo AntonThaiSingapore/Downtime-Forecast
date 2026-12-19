@@ -1,0 +1,2 @@
+# Stage 01 uses the Python standard library.
+# Record third-party dependencies with tested versions as their stages are implemented.

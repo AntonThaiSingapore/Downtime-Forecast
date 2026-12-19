@@ -1,0 +1,59 @@
+# Planned application architecture
+
+## Data flow
+
+```mermaid
+flowchart LR
+    A["Raw machine logs and hourly reference"] --> B["Python and SQL data checks"]
+    B --> C["DuckDB tables and Parquet files"]
+    C --> D["Past features and future labels"]
+    D --> E["Local ML training and validation"]
+    E --> F["Forecasts, explanations and anomaly scores"]
+    C --> G["Timestamped replay evidence"]
+    F --> H["Compact versioned replay assets"]
+    G --> H
+    H --> I["Next.js dashboard and replay clock"]
+    H --> J["Server-side analytical tools"]
+    I --> J
+    J --> K["Industrial AI Copilot and deterministic fallback"]
+```
+
+DuckDB is a database stored in a local file and queried with SQL. In Stage 02, it will store the equipment intervals, data-quality flags, counter readings, and derived tables. Parquet stores typed columns efficiently for analysis. DBGate is the planned independent way to inspect the database and run the same SQL examples.
+
+The ML pipeline runs on the local computer. Training uses earlier periods. A frozen model produces the historical prediction and explanation files. The dashboard reads those compact files and reproduces the two forecast triggers as its clock advances. For example, an alarm logged at 10:17 can update its machine before the regular 10:30 forecast.
+
+The Copilot will retrieve the same timestamped evidence through read-only server-side tools. At a replay time of 10:17, the server uses 10:17 as the upper limit for machine observations. Suggested investigations are tied to facts from the logs. Server-side secrets and usage controls apply to an approved AI integration. The deterministic fallback uses checked calculations and evidence directly.
+
+Hosting, including compatibility and resource limits, will be checked against the actual application and artifact sizes during the deployment stage.
+
+## Folder map
+
+Create folders when their stage has a useful file for them.
+
+| Path | What belongs there | Stage 01 status |
+|---|---|---|
+| `data/raw/` | Primary working CSV, preserved original, and hourly reference. | Present |
+| `data/processed/` | Validated and derived data produced from the raw inputs. | Stage 02 |
+| `data/features/` | Point-in-time features and covered forecast labels in reproducible datasets. | Stages 04–05 |
+| `data/database/` | Local DuckDB database inspected in DBGate. | Stage 02 |
+| `SQL/` | Readable SQL queries, including the existing SQLite cleanup scripts. | Present |
+| `src/` | Python code, starting with the workspace check. | Present |
+| `src/data_engineering/` | CSV ingestion, timestamp conversion, coverage, and counter processing. | Stage 02 |
+| `src/feature_engineering/` | Historical rolling features and future target construction. | Stages 04–05 |
+| `src/machine_learning/` | Model training, calibration, comparisons, and evaluation. | Stages 06–07 |
+| `src/explainability/` and `src/anomaly_detection/` | Feature contribution and unusual-pattern calculations. | Stage 08 |
+| `src/copilot/` | Evidence retrieval and reusable analytical tools. | Stage 11 |
+| `notebooks/` | Exploratory exercises and results that reference tested functions. | Stage 03 as needed |
+| `models/` | Versioned trained models and associated preprocessing. | Stage 06 |
+| `outputs/data_quality/` | Workspace and data integrity reports. | Present |
+| `outputs/eda/`, `outputs/charts/`, `outputs/reports/` | Measured analyses, visuals and project reports. | Stage 03 onward |
+| `outputs/predictions/`, `outputs/evaluation/` | Predictions, error analysis and measured model results. | Stages 06–07 |
+| `outputs/shap/`, `outputs/anomaly/` | Explanations and anomaly outputs. | Stage 08 |
+| `outputs/replay/` | Versioned compact data prepared for the historical demo. | Stage 10 |
+| `web/` | Next.js dashboard, replay interface, and API routes. | Stages 09–11 |
+| `tests/` | Automated checks that verify project behaviour. | Present |
+| `docs/` | Technical references for the application and data. | Present |
+| `learning/` | Stage lessons, code walkthroughs, exercises and interview practice. | Present |
+| `.venv/` | Installed packages and the local project interpreter. Rebuild from the requirements file. | Present locally |
+
+Keep original inputs, reproducible transformations, model files, and outputs in these distinct locations so that a changed assumption can be tested without editing its source. Track the locations and generation commands in the [output register](../OUTPUT_FILE_REGISTER.md).
