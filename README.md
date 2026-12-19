@@ -6,9 +6,9 @@ This project studies the next-hour and next-two-hour risk of operational disrupt
 
 ## Current milestone
 
-Stage 02 built the local DuckDB database, validated interval Parquet, and integrity report. The ten setup and data-engineering tests pass. Start with the [data engineering lesson](learning/05_DATA_ENGINEERING.md) or [SQL and DbGate lesson](learning/04_SQL_AND_DUCKDB.md). See the [learning roadmap](learning/00_LEARNING_GUIDE.md), [progress tracker](PROJECT_PROGRESS.md), and [output register](OUTPUT_FILE_REGISTER.md).
+Stage 03 produced the exploratory tables and charts from the local DuckDB database. Six analytical tests and ten earlier tests pass. Start with the [EDA report](outputs/reports/stage_03_eda_report.md) and [EDA lesson](learning/06_EDA_AND_STATISTICS.md). See the [learning roadmap](learning/00_LEARNING_GUIDE.md), [progress tracker](PROJECT_PROGRESS.md), and [output register](OUTPUT_FILE_REGISTER.md).
 
-## Rebuild the verified data
+## Rebuild the data and explore it
 
 In a WSL Ubuntu terminal, open the project root and use its Python interpreter.
 
@@ -17,10 +17,11 @@ cd "/home/anton/Downtime Forecast"
 python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m src.data_engineering.build_database
+.venv/bin/python -m src.eda.run_eda
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Use Python 3.14.6 to reproduce the verified environment. The requirements pin DuckDB to the version used by Stage 02. An existing environment with that version can run the last two commands directly. [Command walkthrough and expected output](learning/05_DATA_ENGINEERING.md)
+Use Python 3.14.6 with the versions pinned in the requirements. If the Stage 02 database is already present, run the EDA command directly. The analysis ends before 2021-11-01 00:00 SGT. [Command walkthrough and expected output](learning/06_EDA_AND_STATISTICS.md)
 
 ## Data and architecture
 

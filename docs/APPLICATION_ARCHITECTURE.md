@@ -39,6 +39,7 @@ Create folders when their stage has a useful file for them.
 | `SQL/` | Readable SQL queries, including the existing SQLite cleanup scripts. | Present |
 | `src/` | Python code, starting with the workspace check. | Present |
 | `src/data_engineering/` | CSV ingestion, timestamp conversion, coverage, and counter processing. | Present |
+| `src/eda/` | Read-only aggregate SQL, exploratory windows, statistics and chart generation. | Present |
 | `src/feature_engineering/` | Historical rolling features and future target construction. | Stages 04–05 |
 | `src/machine_learning/` | Model training, calibration, comparisons, and evaluation. | Stages 06–07 |
 | `src/explainability/` and `src/anomaly_detection/` | Feature contribution and unusual-pattern calculations. | Stage 08 |
@@ -46,7 +47,7 @@ Create folders when their stage has a useful file for them.
 | `notebooks/` | Exploratory exercises and results that reference tested functions. | Stage 03 as needed |
 | `models/` | Versioned trained models and associated preprocessing. | Stage 06 |
 | `outputs/data_quality/` | Workspace and data integrity reports. | Present |
-| `outputs/eda/`, `outputs/charts/`, `outputs/reports/` | Measured analyses, visuals and project reports. | Stage 03 onward |
+| `outputs/eda/`, `outputs/charts/`, `outputs/reports/` | Measured analyses, visuals and project reports. | Present from Stage 03 |
 | `outputs/predictions/`, `outputs/evaluation/` | Predictions, error analysis and measured model results. | Stages 06–07 |
 | `outputs/shap/`, `outputs/anomaly/` | Explanations and anomaly outputs. | Stage 08 |
 | `outputs/replay/` | Versioned compact data prepared for the historical demo. | Stage 10 |

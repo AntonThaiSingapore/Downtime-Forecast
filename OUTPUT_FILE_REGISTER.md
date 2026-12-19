@@ -2,6 +2,32 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Stage 03 generated outputs
+
+Recorded generation **2026-12-19 15:42:22 UTC**. The source is [data/database/downtime_forecast.duckdb](data/database/downtime_forecast.duckdb), queried for the period before 2021-11-01 00:00 SGT. The [EDA runner](src/eda/run_eda.py) uses [aggregation SQL](SQL/stage_03_eda.sql), the [window audit](src/eda/window_audit.py), and [plotting code](src/eda/plots.py). Regenerate with `.venv/bin/python -m src.eda.run_eda`. These are local analytical and learning outputs for the portfolio. Deployment assets are created during the replay stage.
+
+| Filename and location | Format and dimensions | Bytes at generation | Purpose and how to open |
+|---|---|---:|---|
+| [machine_summary.csv](outputs/eda/stage_03/machine_summary.csv) | CSV, 5 × 14 | 1,026 | Operating states, coverage and utilization by machine. Open in VS Code or query in DuckDB. |
+| [daily_metrics.csv](outputs/eda/stage_03/daily_metrics.csv) | CSV, 2,893 × 22 | 463,244 | Clipped daily exposure, counter and alarm metrics. Query in DuckDB. |
+| [monthly_trends.csv](outputs/eda/stage_03/monthly_trends.csv) | CSV, 96 × 11 | 10,712 | Monthly observed state time, disruptions and coverage. Query in DuckDB. |
+| [alarm_pareto.csv](outputs/eda/stage_03/alarm_pareto.csv) | CSV, 428 × 10 | 32,608 | Episode frequency, cumulative shares, recurrence and durations. Query in DuckDB. |
+| [state_transitions.csv](outputs/eda/stage_03/state_transitions.csv) | CSV, 110 × 5 | 5,748 | Counts and shares by observed state pair. Open in VS Code or DuckDB. |
+| [counter_quality.csv](outputs/eda/stage_03/counter_quality.csv) | CSV, 19 × 8 | 817 | Counter quality groups, ranges and measurements available before the cutoff. Open in VS Code. |
+| [throughput.csv](outputs/eda/stage_03/throughput.csv) | CSV, 30 × 7 | 2,065 | Valid counter-pair hours and measured carton rates. Open in VS Code. |
+| [target_coverage.csv](outputs/eda/stage_03/target_coverage.csv) | CSV, 252 × 11 | 16,951 | Origin eligibility and future coverage by machine, state, cadence and horizon. Query in DuckDB. |
+| [target_sensitivity.csv](outputs/eda/stage_03/target_sensitivity.csv) | CSV, 180 × 10 | 14,271 | Covered-window positives across definitions, thresholds and forecast cadences. Query in DuckDB. |
+| [daily_statistics.csv](outputs/eda/stage_03/daily_statistics.csv) | CSV, 30 × 16 | 6,831 | Mean, median, sample spread, percentiles and IQR screening by scope and metric. Open in VS Code. |
+| [correlations.csv](outputs/eda/stage_03/correlations.csv) | CSV, 150 × 5 | 11,283 | Pearson associations and paired day counts. Query in DuckDB. |
+| [alarm_pareto.png](outputs/charts/stage_03/alarm_pareto.png) | PNG | 81,133 | Fleet alarm rank and cumulative share. Open in a browser or VS Code. |
+| [daily_patterns.png](outputs/charts/stage_03/daily_patterns.png) | PNG | 131,370 | Daily downtime distribution and indicator correlation matrix. Open in a browser or VS Code. |
+| [monthly_operational_downtime.png](outputs/charts/stage_03/monthly_operational_downtime.png) | PNG | 125,343 | Monthly disruption share on observed time. Open in a browser or VS Code. |
+| [state_mix.png](outputs/charts/stage_03/state_mix.png) | PNG | 44,579 | Recorded machine states and Unknown exposure. Open in a browser or VS Code. |
+| [state_transitions.png](outputs/charts/stage_03/state_transitions.png) | PNG | 93,560 | Fleet transition matrix. Open in a browser or VS Code. |
+| [target_sensitivity.png](outputs/charts/stage_03/target_sensitivity.png) | PNG | 96,270 | Comparison of the two target definitions and five thresholds. Open in a browser or VS Code. |
+| [stage_03_eda_report.md](outputs/reports/stage_03_eda_report.md) | Markdown | 5,347 | Measured findings and interpretation of the charts. Open in VS Code Markdown Preview. |
+| [stage_03_manifest.json](outputs/eda/stage_03_manifest.json) | JSON, 9 fields and 18 artifact entries | 4,321 | Source fingerprint, scope, versions, and generated file metadata. Open in VS Code. |
+
 ## Stage 02 generated outputs
 
 All three files were generated on **2026-12-19 at 14:33:43 UTC** from the three CSVs listed below. The [Python builder](src/data_engineering/build_database.py) runs the [SQL schema](SQL/build_duckdb_tables.sql). Regenerate the files from the project root with `.venv/bin/python -m src.data_engineering.build_database`.

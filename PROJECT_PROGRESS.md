@@ -2,14 +2,14 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-Review point: **Stage 02 complete on 2026-12-19. Stage 03 awaits Anton's confirmation.**
+Review point: **Stage 03 complete on 2026-12-19. Stage 04 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
 | 01 | Workspace inspection and project setup | **Complete.** Isolated Python environment, 3 verified input files, 4 passing unit tests, verified SQLite counter queries, and initial teaching and project records. |
 | 02 | Data engineering and DuckDB | **Complete.** Built the local database, typed Parquet, audit, six new tests, and eight verified SQL examples. |
-| 03 | Exploratory data analysis | Pending review. The validated database and earlier measured findings are available. |
-| 04 | Feature engineering | Pending. The specification defines as-of inputs and the proposed lookbacks. |
+| 03 | Exploratory data analysis | **Complete.** Eleven tables, six charts, a pre-test comparison of both targets, and six new analytical tests. |
+| 04 | Feature engineering | Pending review. The specification defines as-of inputs and the proposed lookbacks. |
 | 05 | Forecast target engineering | Pending. Rebuild both horizon labels using combined operational downtime. |
 | 06 | Machine Learning training | Pending. Fit baselines and candidate models after feature and target verification. |
 | 07 | Model validation and comparison | Pending. Select and freeze the model, calibration, and alert policy before independent testing. |
@@ -56,3 +56,21 @@ Review point: **Stage 02 complete on 2026-12-19. Stage 03 awaits Anton's confirm
 | Real-data integrity checks and Parquet reconciliation | Pass | Eight zero-failure criteria and matching typed interval rows |
 | SQL practice queries | Pass | Eight examples executed on the database |
 | DbGate Desktop | Not Run | WSL query and desktop inspection instructions are supplied |
+
+## Stage 03 handoff
+
+- **Completed work.** Ran the read-only EDA on the Stage 02 database before 2021-11-01 00:00 SGT. Measured state shares, coverage, combined operational downtime, alarm frequency and duration, recurrence, transitions, counter quality, throughput, calendar trends, daily statistics, and correlations.
+- **Target audit.** Compared downtime-only and combined operational downtime across 60- and 120-minute windows at 5, 10, 15, 20 and 30 minutes. The same complete windows support both definitions. Compared scheduled, event, and deduplicated hybrid origins and reported future coverage by issue state.
+- **Measured finding.** At 10 minutes, scheduled-window positive shares rose from 14.18% to 40.80% for one hour and from 29.59% to 61.52% for two hours. The test period stays outside this exploratory comparison.
+- **Code.** [EDA runner](src/eda/run_eda.py), [aggregation SQL](SQL/stage_03_eda.sql), [window audit](src/eda/window_audit.py), [statistics](src/eda/daily_statistics.py), and [charts](src/eda/plots.py).
+- **Outputs.** [EDA report](outputs/reports/stage_03_eda_report.md), [manifest](outputs/eda/stage_03_manifest.json), and [register](OUTPUT_FILE_REGISTER.md).
+- **Learning.** [EDA and statistics lesson](learning/06_EDA_AND_STATISTICS.md) uses actual machine-day statistics, SQL to verify one covered window, and exercises for changing the analysis date.
+- **Next step.** After review, Stage 04 builds point-in-time historical feature inputs. The Stage 03 aggregates are evidence for planning. Stage 05 builds the formal labels and split rules.
+
+| Stage 03 check | Result | Evidence |
+|---|---|---|
+| Daily clipping and machine totals reconcile | Pass | Equal duration totals in integer milliseconds |
+| Horizon coverage, target inclusion and threshold monotonicity | Pass | Actual EDA validation and synthetic boundary checks |
+| Cumulative durations, alarm-only triggers and summary statistics | Pass | Six Stage 03 tests and ten earlier tests |
+| Separate earlier-cutoff build | Pass | 135,832 covered scheduled one-hour windows before October, compared with 147,102 in the main run |
+| Generated output inventory | Pass | Eleven CSVs, six PNGs, report, and manifest |
