@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 · Stage 02
+
+- Pinned DuckDB 1.5.6. Built the local DuckDB database, validated interval Parquet, and measured data quality report.
+- Added interval coverage, machine-state, transition, alarm episode, counter, and machine summary views.
+- Verified eight practice queries and ten unit tests. Reconciled the Parquet contents with the validated database rows.
+- Documented the schema, coverage decisions, SQL exercises, and code walkthrough.
+
 ## 2026-12-19 · Stage 01
 
 - Established the project-local Python environment and verified the three input snapshots.

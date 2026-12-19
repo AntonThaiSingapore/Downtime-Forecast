@@ -1,4 +1,4 @@
-# Stage 01 data quality record
+# Data quality record
 
 This record carries forward the previous data review and the targeted checks repeated during Stage 01.
 
@@ -20,3 +20,11 @@ All three files contain the five expected machine identifiers and match the Stag
 - A counter change is recorded on the row where the new reading appears. At a state transition it can include packages counted during the preceding state. Validate counter timestamp alignment and permitted feature availability during Stage 02.
 
 The previously reported label counts use the downtime-only target. Recompute combined operational-downtime labels and the coverage audit on the validated inputs in Stage 05.
+
+## Stage 02 database checks
+
+The verified build keeps **429,390 observed intervals**, **1,716 imputed intervals**, and **four explicit uncovered spans**. The revised state view represents the last two groups as Unknown. In the December replay the observed fraction is about **81.0%** of fleet machine-time. All 23,376 reference machine-hour keys matched a machine and start hour in the original CSV archive. That key match verifies the reference join. The raw interval data supplies the state durations.
+
+The 4,384 reported-duration discrepancies each remain within one millisecond of the normalized boundaries. The checks use the rounded timestamp boundaries for coverage and detect zero overlaps.
+
+The DuckDB counter view carries the 78 reviewed exclusions into the new database. It also marks an `s_4` pair on working line 266736 whose input counter decreased by 8 and output counter stayed flat. The valid delta columns flag unresolved changes across resets, missing readings, imputed spans, and uncovered boundaries. The signed source differences remain available for audit. [Stage 02 audit](../outputs/data_quality/stage_02_data_quality.json), [data dictionary](DATA_DICTIONARY.md)

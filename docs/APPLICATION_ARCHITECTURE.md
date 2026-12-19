@@ -18,7 +18,7 @@ flowchart LR
     J --> K["Industrial AI Copilot and deterministic fallback"]
 ```
 
-DuckDB is a database stored in a local file and queried with SQL. In Stage 02, it will store the equipment intervals, data-quality flags, counter readings, and derived tables. Parquet stores typed columns efficiently for analysis. DBGate is the planned independent way to inspect the database and run the same SQL examples.
+DuckDB is a database stored in a local file and queried with SQL. The Stage 02 database stores the equipment intervals and derives coverage, counter, alarm, and state views. Parquet stores the typed interval export for analysis. DBGate can open the file for independent SQL practice. [Database schema](DATABASE_SCHEMA.md), [SQL lesson](../learning/04_SQL_AND_DUCKDB.md)
 
 The ML pipeline runs on the local computer. Training uses earlier periods. A frozen model produces the historical prediction and explanation files. The dashboard reads those compact files and reproduces the two forecast triggers as its clock advances. For example, an alarm logged at 10:17 can update its machine before the regular 10:30 forecast.
 
@@ -30,15 +30,15 @@ Hosting, including compatibility and resource limits, will be checked against th
 
 Create folders when their stage has a useful file for them.
 
-| Path | What belongs there | Stage 01 status |
+| Path | What belongs there | Current status |
 |---|---|---|
 | `data/raw/` | Primary working CSV, preserved original, and hourly reference. | Present |
-| `data/processed/` | Validated and derived data produced from the raw inputs. | Stage 02 |
+| `data/processed/` | Validated and derived data produced from the raw inputs. | Present |
 | `data/features/` | Point-in-time features and covered forecast labels in reproducible datasets. | Stages 04–05 |
-| `data/database/` | Local DuckDB database inspected in DBGate. | Stage 02 |
+| `data/database/` | Local DuckDB database for DBGate and SQL inspection. | Present |
 | `SQL/` | Readable SQL queries, including the existing SQLite cleanup scripts. | Present |
 | `src/` | Python code, starting with the workspace check. | Present |
-| `src/data_engineering/` | CSV ingestion, timestamp conversion, coverage, and counter processing. | Stage 02 |
+| `src/data_engineering/` | CSV ingestion, timestamp conversion, coverage, and counter processing. | Present |
 | `src/feature_engineering/` | Historical rolling features and future target construction. | Stages 04–05 |
 | `src/machine_learning/` | Model training, calibration, comparisons, and evaluation. | Stages 06–07 |
 | `src/explainability/` and `src/anomaly_detection/` | Feature contribution and unusual-pattern calculations. | Stage 08 |

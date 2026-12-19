@@ -2,13 +2,13 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-Review point: **Stage 01 complete on 2026-12-19. Stage 02 awaits Anton's confirmation.**
+Review point: **Stage 02 complete on 2026-12-19. Stage 03 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
 | 01 | Workspace inspection and project setup | **Complete.** Isolated Python environment, 3 verified input files, 4 passing unit tests, verified SQLite counter queries, and initial teaching and project records. |
-| 02 | Data engineering and DuckDB | Pending review. The primary CSV and previous SQLite cleanup are available. Build typed, coverage-aware tables and teach DBGate inspection in this stage. |
-| 03 | Exploratory data analysis | Pending Stage 02. Earlier machine-hour, gap, and carton summaries are useful background. Build the traceable analysis on the validated database. |
+| 02 | Data engineering and DuckDB | **Complete.** Built the local database, typed Parquet, audit, six new tests, and eight verified SQL examples. |
+| 03 | Exploratory data analysis | Pending review. The validated database and earlier measured findings are available. |
 | 04 | Feature engineering | Pending. The specification defines as-of inputs and the proposed lookbacks. |
 | 05 | Forecast target engineering | Pending. Rebuild both horizon labels using combined operational downtime. |
 | 06 | Machine Learning training | Pending. Fit baselines and candidate models after feature and target verification. |
@@ -37,4 +37,22 @@ Review point: **Stage 01 complete on 2026-12-19. Stage 02 awaits Anton's confirm
 | Workspace checker unit tests | Pass | 4 of 4 tests |
 | Existing SQLite carton-output and cleaning SQL | Pass | 78 scoped exclusions and the expected `s_2` and `s_4` totals |
 | Git repository readability | Fail | Git reports no usable repository in the workspace session |
-| DuckDB, feature labels, ML, webpage, replay, and deployment checks | Not Run | Covered by subsequent stages |
+| DuckDB, feature labels, ML, webpage, replay, and deployment checks during Stage 01 | Not Run | The Stage 02 results are below |
+
+## Stage 02 handoff
+
+- **Completed work.** Installed DuckDB 1.5.6 into the project `.venv`. Imported the working, original and reference CSVs. Validated state and counter rows, built coverage, alarms and transitions, and exported a typed interval dataset.
+- **Code.** [Python builder](src/data_engineering/build_database.py), [DuckDB schema](SQL/build_duckdb_tables.sql), and [practice queries](SQL/stage_02_examples.sql).
+- **Outputs.** [DuckDB file](data/database/downtime_forecast.duckdb), [validated interval Parquet](data/processed/validated_intervals.parquet), [data quality audit](outputs/data_quality/stage_02_data_quality.json), and [output register](OUTPUT_FILE_REGISTER.md).
+- **Decisions.** Use integer milliseconds and the source half-open interval boundaries. Treat imputed and uncovered spans as Unknown. Treat known counter discontinuities and unreliable neighbouring readings as unavailable, and use interval closure as the conservative counter availability time. [Decision log](DECISION_LOG.md)
+- **Learning.** Run the build and tests from WSL, practise [SQL in DbGate](learning/04_SQL_AND_DUCKDB.md), and verify the [data engineering lesson](learning/05_DATA_ENGINEERING.md) before progressing.
+- **Outstanding setup.** DbGate Desktop was unavailable for an interactive connection test in this WSL session. All local query examples passed through the DuckDB Python client. [Test report](docs/TEST_REPORT.md)
+- **Next step.** After review, use the verified DuckDB tables to build the Stage 03 state-duration, downtime, performance-loss, alarm, and throughput analyses.
+
+| Stage 02 check | Result | Evidence |
+|---|---|---|
+| Reproducible CSV loading and validated coverage | Pass | 431,106 typed intervals and four uncovered spans |
+| Stage 01 and Stage 02 automated tests | Pass | Ten tests |
+| Real-data integrity checks and Parquet reconciliation | Pass | Eight zero-failure criteria and matching typed interval rows |
+| SQL practice queries | Pass | Eight examples executed on the database |
+| DbGate Desktop | Not Run | WSL query and desktop inspection instructions are supplied |

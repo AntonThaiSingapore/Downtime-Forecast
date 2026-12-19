@@ -51,13 +51,13 @@ Open the **Ubuntu** terminal in VS Code and run these commands from the project 
 cd "/home/anton/Downtime Forecast"
 .venv/bin/python --version
 .venv/bin/python -m src.check_workspace
-.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m unittest discover -s tests -p "test_workspace_check.py" -v
 ```
 
 - `cd` means change directory. Quotes keep the space in the folder name together.
 - `--version` identifies the exact Python interpreter selected.
 - `-m src.check_workspace` runs the module in `src/check_workspace.py`. It generates [the workspace report](../outputs/data_quality/stage_01_workspace_check.json).
-- `unittest discover -s tests -v` finds tests under `tests/` and prints each test name and result.
+- `unittest discover -s tests -p "test_workspace_check.py" -v` runs the Stage 01 tests and prints each result.
 
 Expect Python **3.14.6**, three input `Pass` lines, `Input integrity: Pass`, and four passing tests. The report records 429,394 original rows, 431,106 working rows, and 23,376 reference rows. Independent measurement of the original file uses `wc -l`, which counts the header too.
 

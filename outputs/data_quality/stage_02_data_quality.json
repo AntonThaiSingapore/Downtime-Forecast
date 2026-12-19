@@ -1,0 +1,297 @@
+{
+  "project": "Downtime Risk and Performance Loss Forecast",
+  "stage": "02",
+  "generated_at_utc": "2026-12-19T14:33:43+00:00",
+  "duckdb_version": "1.5.6",
+  "storage_compatibility": "v1.0.0",
+  "timestamp_rule": "Round Unix seconds to the nearest millisecond. Zero gap bridging.",
+  "inputs": [
+    {
+      "table_name": "raw_intervals",
+      "relative_path": "data/raw/raw_data.csv",
+      "sha256": "c5936792aba8cd819884b3ebea42838ab68eb683cdfa3900faaf0776bcbfedb2",
+      "rows": 431106,
+      "columns": 12,
+      "size_bytes": 53240370
+    },
+    {
+      "table_name": "original_intervals",
+      "relative_path": "data/raw/raw_data_original.csv",
+      "sha256": "b52561a399d714aa3b084520d6bf86d66c1d2f010fc8cbe1d85b2332806fcb72",
+      "rows": 429394,
+      "columns": 10,
+      "size_bytes": 49342406
+    },
+    {
+      "table_name": "hourly_reference",
+      "relative_path": "data/raw/sequences_1h_data.csv",
+      "sha256": "3488092fa9ec552967f8851df25c1d51fefa60be21091d4bfca342ed4c002691",
+      "rows": 23376,
+      "columns": 164,
+      "size_bytes": 11663660
+    }
+  ],
+  "artifacts": {
+    "data/database/downtime_forecast.duckdb": {
+      "size_bytes": 99627008,
+      "sha256": "535ce8e51d490fd70ee7c19f64ad410426d23babc4968c3824425dc9851a6855"
+    },
+    "data/processed/validated_intervals.parquet": {
+      "size_bytes": 14437381,
+      "sha256": "29c672e2fb273435427dc11dae63a8279d3a8221e5c783a4dfcd27faecd3603a"
+    }
+  },
+  "integrity": "Pass",
+  "invalid_row_counts": {
+    "invalid_interval": 0,
+    "timestamp_or_duration_mismatch": 0,
+    "overlap": 0,
+    "original_row_mismatch": 0,
+    "inconsistent_state": 0,
+    "incomplete_partition": 0,
+    "stored_output_mismatch": 0,
+    "invalid_counter_delta": 0
+  },
+  "tables": {
+    "source_files": {
+      "rows": 3,
+      "columns": 6
+    },
+    "raw_intervals": {
+      "rows": 431106,
+      "columns": 13
+    },
+    "original_intervals": {
+      "rows": 429394,
+      "columns": 11
+    },
+    "hourly_reference": {
+      "rows": 23376,
+      "columns": 165
+    },
+    "validated_intervals": {
+      "rows": 431106,
+      "columns": 19
+    },
+    "observation_coverage": {
+      "rows": 431110,
+      "columns": 6
+    },
+    "machine_states": {
+      "rows": 431110,
+      "columns": 12
+    },
+    "state_transitions": {
+      "rows": 427026,
+      "columns": 8
+    },
+    "alarm_events": {
+      "rows": 92024,
+      "columns": 10
+    },
+    "production_counters": {
+      "rows": 431106,
+      "columns": 25
+    },
+    "machine_summary": {
+      "rows": 5,
+      "columns": 13
+    }
+  },
+  "coverage": [
+    {
+      "coverage": "imputed",
+      "intervals": 1716,
+      "duration_ms": 117527068505
+    },
+    {
+      "coverage": "observed",
+      "intervals": 429390,
+      "duration_ms": 158855279440
+    },
+    {
+      "coverage": "uncovered",
+      "intervals": 4,
+      "duration_ms": 3918763
+    }
+  ],
+  "replay_coverage": [
+    {
+      "equipment_id": "s_1",
+      "coverage": "imputed",
+      "intervals": 5,
+      "duration_ms": 91507924
+    },
+    {
+      "equipment_id": "s_1",
+      "coverage": "observed",
+      "intervals": 1971,
+      "duration_ms": 772492076
+    },
+    {
+      "equipment_id": "s_2",
+      "coverage": "imputed",
+      "intervals": 10,
+      "duration_ms": 392224144
+    },
+    {
+      "equipment_id": "s_2",
+      "coverage": "observed",
+      "intervals": 1575,
+      "duration_ms": 471775856
+    },
+    {
+      "equipment_id": "s_3",
+      "coverage": "imputed",
+      "intervals": 7,
+      "duration_ms": 140822700
+    },
+    {
+      "equipment_id": "s_3",
+      "coverage": "observed",
+      "intervals": 1286,
+      "duration_ms": 723177300
+    },
+    {
+      "equipment_id": "s_4",
+      "coverage": "imputed",
+      "intervals": 8,
+      "duration_ms": 115351895
+    },
+    {
+      "equipment_id": "s_4",
+      "coverage": "observed",
+      "intervals": 2384,
+      "duration_ms": 748648105
+    },
+    {
+      "equipment_id": "s_5",
+      "coverage": "imputed",
+      "intervals": 5,
+      "duration_ms": 80750396
+    },
+    {
+      "equipment_id": "s_5",
+      "coverage": "observed",
+      "intervals": 1592,
+      "duration_ms": 783249604
+    }
+  ],
+  "counter_quality": [
+    {
+      "equipment_id": "s_1",
+      "counter_quality": "first_reading",
+      "intervals": 1
+    },
+    {
+      "equipment_id": "s_1",
+      "counter_quality": "imputed_boundary",
+      "intervals": 762
+    },
+    {
+      "equipment_id": "s_1",
+      "counter_quality": "uncovered_boundary",
+      "intervals": 3
+    },
+    {
+      "equipment_id": "s_1",
+      "counter_quality": "valid",
+      "intervals": 127288
+    },
+    {
+      "equipment_id": "s_2",
+      "counter_quality": "first_reading",
+      "intervals": 1
+    },
+    {
+      "equipment_id": "s_2",
+      "counter_quality": "imputed_boundary",
+      "intervals": 896
+    },
+    {
+      "equipment_id": "s_2",
+      "counter_quality": "reviewed_discontinuity",
+      "intervals": 2
+    },
+    {
+      "equipment_id": "s_2",
+      "counter_quality": "valid",
+      "intervals": 69314
+    },
+    {
+      "equipment_id": "s_3",
+      "counter_quality": "first_reading",
+      "intervals": 1
+    },
+    {
+      "equipment_id": "s_3",
+      "counter_quality": "imputed_boundary",
+      "intervals": 526
+    },
+    {
+      "equipment_id": "s_3",
+      "counter_quality": "uncovered_boundary",
+      "intervals": 1
+    },
+    {
+      "equipment_id": "s_3",
+      "counter_quality": "valid",
+      "intervals": 34188
+    },
+    {
+      "equipment_id": "s_4",
+      "counter_quality": "counter_decrease",
+      "intervals": 1
+    },
+    {
+      "equipment_id": "s_4",
+      "counter_quality": "first_reading",
+      "intervals": 1
+    },
+    {
+      "equipment_id": "s_4",
+      "counter_quality": "imputed_boundary",
+      "intervals": 652
+    },
+    {
+      "equipment_id": "s_4",
+      "counter_quality": "reviewed_discontinuity",
+      "intervals": 76
+    },
+    {
+      "equipment_id": "s_4",
+      "counter_quality": "valid",
+      "intervals": 96240
+    },
+    {
+      "equipment_id": "s_5",
+      "counter_quality": "first_reading",
+      "intervals": 1
+    },
+    {
+      "equipment_id": "s_5",
+      "counter_quality": "imputed_boundary",
+      "intervals": 596
+    },
+    {
+      "equipment_id": "s_5",
+      "counter_quality": "valid",
+      "intervals": 100556
+    }
+  ],
+  "reviewed_counter_exclusions": [
+    {
+      "equipment_id": "s_2",
+      "rows": 2
+    },
+    {
+      "equipment_id": "s_4",
+      "rows": 76
+    }
+  ],
+  "elapsed_rounding_differences": 4384,
+  "hourly_reference_reconciliation": {
+    "reference_rows": 23376,
+    "rows_matching_an_original_machine_hour": 23376
+  }
+}
