@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-20 · Stage 04
+
+- Built scheduled and event-driven feature rows from the authoritative machine timeline.
+- Added seven historical lookbacks, detailed stop and alarm patterns, and counter and speed features available at the forecast time.
+- Verified 735,530 origins, 210 SQL duration comparisons, and 26 tests. Added a feature dictionary and reproducible walkthrough.
+
+## 2026-12-20 · Authoritative machine log
+
+- Rebuilt workspace checks, DuckDB, Parquet, and EDA from `raw_data.csv` and the hourly reference.
+- Counted all idle intervals as machine time. Included idle state changes in the event analysis and used recorded values for alarm and counter calculations.
+- Removed the log coverage metric and revised the SQL and Python exercises.
+
+## 2026-12-20 · Stage 03 revision
+
+- Applied Anton's confirmed idle classification to gap-filled idle and uncovered spans. Kept source coverage flags and recorded event evidence.
+- Rebuilt state and coverage summaries, target sensitivity, statistics, and charts. The pre-test scope has 31,104.977 newly classified idle hours and zero Unknown hours.
+- Added two regression tests for the classification and event origins. Verified 18 tests and revised the independent EDA exercises.
+
 ## 2026-12-19 · Stage 03
 
 - Added observed coverage and operating-state analysis, alarm Pareto and transitions, counter summaries, throughput, daily and monthly statistics, and correlations.

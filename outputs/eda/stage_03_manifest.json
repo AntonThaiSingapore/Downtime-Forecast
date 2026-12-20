@@ -1,10 +1,11 @@
 {
   "project": "Downtime Risk and Performance Loss Forecast",
   "stage": "03",
-  "generated_at_utc": "2026-12-19T15:42:22+00:00",
+  "generated_at_utc": "2026-12-20T04:46:12+00:00",
   "end_sgt_exclusive": "2021-11-01",
   "source_database": "data/database/downtime_forecast.duckdb",
-  "source_sha256": "535ce8e51d490fd70ee7c19f64ad410426d23babc4968c3824425dc9851a6855",
+  "source_sha256": "61911f0122f67d663f326fcdb70ab5fcd61eabda3fcba47cf142c3a5b8d2b2db",
+  "state_policy": "Use raw_data.csv states and the confirmed idle intervals from machine_states.",
   "integrity": "Pass",
   "packages": {
     "duckdb": "1.5.6",
@@ -15,23 +16,23 @@
     "outputs/eda/stage_03/machine_summary.csv": {
       "format": "CSV",
       "rows": 5,
-      "columns": 14,
-      "size_bytes": 1026,
-      "sha256": "d33d5ad705b328dd0ed32df1287414107e42e74e2bb5eac26d5c947377957560"
+      "columns": 10,
+      "size_bytes": 740,
+      "sha256": "57ec9529f01bddade7b3ac4db0ffeb0a08557cfd954d80b54600f013d812486d"
     },
     "outputs/eda/stage_03/daily_metrics.csv": {
       "format": "CSV",
       "rows": 2893,
-      "columns": 22,
-      "size_bytes": 463244,
-      "sha256": "426e820a5877ca10f1f96e4b219dbe0ef2e00cc607e97f7bfcdeb36761bbcee8"
+      "columns": 18,
+      "size_bytes": 388854,
+      "sha256": "a1923378a2116135e7a1bfe8938358f4e19d7a6986acf2d540e60804509f4844"
     },
     "outputs/eda/stage_03/monthly_trends.csv": {
       "format": "CSV",
       "rows": 96,
-      "columns": 11,
-      "size_bytes": 10712,
-      "sha256": "ad008046a152c4e42f7510c218671a7730c20971ba5b5dc488672720de024d12"
+      "columns": 9,
+      "size_bytes": 8360,
+      "sha256": "21f9e48bbc80f13ae804bdd3f46e9af5f0365626fad3932ba44a412d388a96b1"
     },
     "outputs/eda/stage_03/alarm_pareto.csv": {
       "format": "CSV",
@@ -45,14 +46,14 @@
       "rows": 110,
       "columns": 5,
       "size_bytes": 5748,
-      "sha256": "6d406644d3d4559f2b2caf727dc3cbd7bc853c20d1dc28bb818652c423c918df"
+      "sha256": "174e229c8ea5ed0df2ce7bb3210d10808901f659d14bee1f275e6e245ad20d11"
     },
     "outputs/eda/stage_03/counter_quality.csv": {
       "format": "CSV",
       "rows": 19,
       "columns": 8,
-      "size_bytes": 817,
-      "sha256": "8ef933568519af34d24e3e8389f382bd2a48edfba01a93a52db6919c99fbeb18"
+      "size_bytes": 814,
+      "sha256": "cc869121896b68bf39fb81dff3e976e01c4e1499d7646171d1ba3e626d0c6d87"
     },
     "outputs/eda/stage_03/throughput.csv": {
       "format": "CSV",
@@ -63,31 +64,31 @@
     },
     "outputs/eda/stage_03/target_coverage.csv": {
       "format": "CSV",
-      "rows": 252,
+      "rows": 216,
       "columns": 11,
-      "size_bytes": 16951,
-      "sha256": "acfa567fccb8c546f80c57a3d00dc4d9d88b8c5656d18c3b32adc296b6c345ec"
+      "size_bytes": 11768,
+      "sha256": "b2043b738b83da8abc0962e88400c5fd4ef771ae61431de9ed6027e3852df19e"
     },
     "outputs/eda/stage_03/target_sensitivity.csv": {
       "format": "CSV",
       "rows": 180,
       "columns": 10,
-      "size_bytes": 14271,
-      "sha256": "c3df310a24975f8da44972c37be0a3dc4b8c73ddeb603b7dc03d0479753be837"
+      "size_bytes": 14313,
+      "sha256": "d270f5ff43bd379944d3389d840aa5555162c8b5d72c66e72ac656b20c3f4317"
     },
     "outputs/eda/stage_03/daily_statistics.csv": {
       "format": "CSV",
-      "rows": 30,
+      "rows": 24,
       "columns": 16,
-      "size_bytes": 6831,
-      "sha256": "756d745f903c9b80de84f0526dd0bd1b8c377a92a5aeeb39974017648d60c717"
+      "size_bytes": 5185,
+      "sha256": "67d96f362cfe65e56f0ee075bd8afeff64fcc225fe5e4e051c7f5e3093b4bdce"
     },
     "outputs/eda/stage_03/correlations.csv": {
       "format": "CSV",
-      "rows": 150,
+      "rows": 96,
       "columns": 5,
-      "size_bytes": 11283,
-      "sha256": "adb7669582e91dbc054b4d4700b0ca3f421959072e3969911baebc7da7629473"
+      "size_bytes": 6385,
+      "sha256": "6939b129c9ae31f25cc4616024f9fc7aa54da55c3598f5c8913bd33816bbaaf2"
     },
     "outputs/charts/stage_03/alarm_pareto.png": {
       "format": "PNG",
@@ -96,33 +97,33 @@
     },
     "outputs/charts/stage_03/daily_patterns.png": {
       "format": "PNG",
-      "size_bytes": 131370,
-      "sha256": "f7d03e1865a6776aa646453057d2fde5bbcdd05fe5b6957f8d95e8f4d94a7230"
+      "size_bytes": 111285,
+      "sha256": "f0b7454037078fddc5e3e82dc3c0ec10fdbda7d352796c8551ed4ff58f90aac1"
     },
     "outputs/charts/stage_03/monthly_operational_downtime.png": {
       "format": "PNG",
-      "size_bytes": 125343,
-      "sha256": "aedb9f457fd97072525bf41aad694bbd8c357368de96959346f44e231a19a4be"
+      "size_bytes": 169074,
+      "sha256": "b307d7979ad88666d846f53b7ab2c3dd253c11c558e9d8dcd4e281923303f3ae"
     },
     "outputs/charts/stage_03/state_mix.png": {
       "format": "PNG",
-      "size_bytes": 44579,
-      "sha256": "4d8acb69097b371660ee7c17e733938918c91670fe656ea38139378557030092"
+      "size_bytes": 40297,
+      "sha256": "b442237c13c1b55c92d58978566da2db2f4f1f26926a62ac9bc5548fbc8e0cda"
     },
     "outputs/charts/stage_03/state_transitions.png": {
       "format": "PNG",
-      "size_bytes": 93560,
-      "sha256": "d6c3fff7e563731203763f97d88fc7b075acfd1455292fa597ad3ace4f49b88a"
+      "size_bytes": 90970,
+      "sha256": "988b1c843bccca3752ffbe967bd331fa9b3191976ec52a60b3cc4f2d25901a64"
     },
     "outputs/charts/stage_03/target_sensitivity.png": {
       "format": "PNG",
-      "size_bytes": 96270,
-      "sha256": "3da5c9c20a4c54521d518428c3bb1153eefb716ebac48f0c181b59bc5521730f"
+      "size_bytes": 86301,
+      "sha256": "7b7c0802f3849a21a314ae50676591d469d9cba014fe41fd06b840c7a70da823"
     },
     "outputs/reports/stage_03_eda_report.md": {
       "format": "Markdown",
-      "size_bytes": 5347,
-      "sha256": "de0d62d0f9cdcd4eb5091c92e61254505cbf7f3c4c254366f41915cab347f657"
+      "size_bytes": 5560,
+      "sha256": "eb484a9150ef35fbff522989ef513aa597afef968d5005a59fd3a381e41cf163"
     }
   }
 }

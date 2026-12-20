@@ -6,7 +6,7 @@ This project studies the next-hour and next-two-hour risk of operational disrupt
 
 ## Current milestone
 
-Stage 03 produced the exploratory tables and charts from the local DuckDB database. Six analytical tests and ten earlier tests pass. Start with the [EDA report](outputs/reports/stage_03_eda_report.md) and [EDA lesson](learning/06_EDA_AND_STATISTICS.md). See the [learning roadmap](learning/00_LEARNING_GUIDE.md), [progress tracker](PROJECT_PROGRESS.md), and [output register](OUTPUT_FILE_REGISTER.md).
+Stage 04 generated 735,530 point-in-time feature rows for five machines. All 26 tests pass. Start with the [feature engineering lesson](learning/07_FEATURE_ENGINEERING.md) and [feature dictionary](docs/FEATURE_DICTIONARY.md). See the [learning roadmap](learning/00_LEARNING_GUIDE.md), [progress tracker](PROJECT_PROGRESS.md), and [output register](OUTPUT_FILE_REGISTER.md).
 
 ## Rebuild the data and explore it
 
@@ -18,16 +18,17 @@ python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m src.data_engineering.build_database
 .venv/bin/python -m src.eda.run_eda
+.venv/bin/python -m src.feature_engineering.build_features
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Use Python 3.14.6 with the versions pinned in the requirements. If the Stage 02 database is already present, run the EDA command directly. The analysis ends before 2021-11-01 00:00 SGT. [Command walkthrough and expected output](learning/06_EDA_AND_STATISTICS.md)
+Use Python 3.14.6 with the versions pinned in the requirements. Both analytical builds read the Stage 02 database. Stage 03 explores data before 2021-11-01 00:00 SGT. Stage 04 builds as-of inputs for the available archive, including the planned independent replay. [Command walkthrough and expected output](learning/07_FEATURE_ENGINEERING.md)
 
 ## Data and architecture
 
-The primary input is `data/raw/raw_data.csv`. It includes a flag for gap-filled idle rows and a derived carton-output column. The archived original and the published hourly reference are kept alongside it. The model target combines observed unscheduled downtime and performance loss within each future window. [Project specification](PROJECT_SPEC.md), [data quality findings](docs/DATA_QUALITY_REPORT.md)
+The authoritative log is `data/raw/raw_data.csv`. The published hourly CSV is used for reference. The model target combines unscheduled downtime and performance loss within each future window. [Project specification](PROJECT_SPEC.md), [data quality findings](docs/DATA_QUALITY_REPORT.md)
 
-The current pipeline imports the CSVs into DuckDB and exports typed intervals to Parquet. Later stages add point-in-time features, chronological labels, validated forecasts, and evidence files for the historical replay and Copilot. [Database schema](docs/DATABASE_SCHEMA.md), [architecture and folder map](docs/APPLICATION_ARCHITECTURE.md)
+The current pipeline imports the CSVs into DuckDB and exports typed intervals and point-in-time feature rows to Parquet. Later stages add chronological labels, validated forecasts, and evidence files for the historical replay and Copilot. [Database schema](docs/DATABASE_SCHEMA.md), [architecture and folder map](docs/APPLICATION_ARCHITECTURE.md)
 
 ## Dataset credit
 

@@ -14,7 +14,7 @@ class WorkspaceCheckTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
 
-    def test_counts_data_rows_and_imputed_records(self):
+    def test_counts_all_data_rows(self):
         path = self.root / "intervals.csv"
         path.write_text("equipment_ID,is_imputed\ns_1,false\ns_2,true\n", encoding="utf-8")
 
@@ -22,7 +22,6 @@ class WorkspaceCheckTests(unittest.TestCase):
 
         self.assertEqual(result["rows"], 2)
         self.assertEqual(result["columns"], 2)
-        self.assertEqual(result["imputed_rows"], 1)
         self.assertEqual(result["machines"], ["s_1", "s_2"])
 
     def test_reports_the_line_with_the_wrong_number_of_fields(self):
@@ -32,11 +31,11 @@ class WorkspaceCheckTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "line 2: expected 2 fields, found 1"):
             inspect_csv(path)
 
-    def test_rejects_an_invalid_imputation_flag(self):
+    def test_rejects_duplicate_headers(self):
         path = self.root / "intervals.csv"
-        path.write_text("equipment_ID,is_imputed\ns_1,maybe\n", encoding="utf-8")
+        path.write_text("equipment_ID,equipment_ID\ns_1,s_2\n", encoding="utf-8")
 
-        with self.assertRaisesRegex(ValueError, "invalid is_imputed value"):
+        with self.assertRaisesRegex(ValueError, "expected unique columns"):
             inspect_csv(path)
 
     def test_report_can_be_regenerated(self):

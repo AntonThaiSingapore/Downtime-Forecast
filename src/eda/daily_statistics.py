@@ -4,10 +4,9 @@ import numpy as np
 
 
 DAILY_METRICS = (
-    "observed_pct",
-    "production_pct_observed",
-    "operational_pct_observed",
-    "confirmed_alarms_per_observed_hour",
+    "production_pct",
+    "operational_pct",
+    "confirmed_alarms_per_hour",
     "cartons_per_measured_hour",
 )
 

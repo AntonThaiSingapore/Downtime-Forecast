@@ -2,14 +2,14 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-Review point: **Stage 03 complete on 2026-12-19. Stage 04 awaits Anton's confirmation.**
+**Stage 04 complete on 2026-12-20. Stage 05 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
-| 01 | Workspace inspection and project setup | **Complete.** Isolated Python environment, 3 verified input files, 4 passing unit tests, verified SQLite counter queries, and initial teaching and project records. |
+| 01 | Workspace inspection and project setup | **Complete.** Isolated Python environment, two verified active inputs, four passing unit tests, and verified SQLite counter queries. |
 | 02 | Data engineering and DuckDB | **Complete.** Built the local database, typed Parquet, audit, six new tests, and eight verified SQL examples. |
-| 03 | Exploratory data analysis | **Complete.** Eleven tables, six charts, a pre-test comparison of both targets, and six new analytical tests. |
-| 04 | Feature engineering | Pending review. The specification defines as-of inputs and the proposed lookbacks. |
+| 03 | Exploratory data analysis | **Complete.** Rebuilt eleven tables, six charts, and the pre-test target comparison using the authoritative machine timeline. Eight analytical tests pass. |
+| 04 | Feature engineering | **Complete.** Verified 735,530 forecast origins, 146 columns, seven basic lookbacks, a feature dictionary, and an independent SQL walkthrough. |
 | 05 | Forecast target engineering | Pending. Rebuild both horizon labels using combined operational downtime. |
 | 06 | Machine Learning training | Pending. Fit baselines and candidate models after feature and target verification. |
 | 07 | Model validation and comparison | Pending. Select and freeze the model, calibration, and alert policy before independent testing. |
@@ -26,14 +26,13 @@ Review point: **Stage 03 complete on 2026-12-19. Stage 04 awaits Anton's confirm
 - **Completed work and files.** Inspected the workspace, created `.venv`, and added [check_workspace.py](src/check_workspace.py), [its tests](tests/test_workspace_check.py), [project specifications](PROJECT_SPEC.md), [architecture](docs/APPLICATION_ARCHITECTURE.md), [data quality notes](docs/DATA_QUALITY_REPORT.md), [persistent instructions](AGENTS.md), requirements, Git ignore rules, and the tracking documents.
 - **Generated output.** [Stage 01 workspace check](outputs/data_quality/stage_01_workspace_check.json) records actual input counts, checks, and runtime details. [Output register](OUTPUT_FILE_REGISTER.md)
 - **Learning.** Read the [roadmap](learning/00_LEARNING_GUIDE.md), then work through the [setup lesson](learning/01_PROJECT_SETUP.md), its independent exercises, and the interview questions.
-- **Decisions.** Preserve the three raw snapshots and the uppercase `SQL/` folder. Use combined unscheduled downtime and performance loss. Treat imputed time as Unknown observation coverage. [Decision log](DECISION_LOG.md)
+- **Decisions.** Use `raw_data.csv` as the interval log and the hourly CSV as a reference. Use combined unscheduled downtime and performance loss. [Decision log](DECISION_LOG.md)
 - **Setup findings.** The project uses Python 3.14.6 in `.venv`. Git 2.53.0 is present. Git reports no usable repository in this session and the visible `.git` directory is read-only. DuckDB installation and DBGate connection verification belong to Stage 02.
-- **Next step.** After confirmation, build a DuckDB data-ingestion lesson with verified source, state, counter, and coverage tables. Compare the interval counts and selected real machine rows against the Stage 01 baseline.
 
 | Stage 01 check | Result | Evidence |
 |---|---|---|
 | Local Python virtual environment and package integrity | Pass | Python 3.14.6, `pip check` |
-| CSV fingerprints, field counts, and machine identifiers | Pass | 3 of 3 checks in the workspace report |
+| CSV fingerprints, field counts, and machine identifiers | Pass | Both active inputs pass the workspace check |
 | Workspace checker unit tests | Pass | 4 of 4 tests |
 | Existing SQLite carton-output and cleaning SQL | Pass | 78 scoped exclusions and the expected `s_2` and `s_4` totals |
 | Git repository readability | Fail | Git reports no usable repository in the workspace session |
@@ -41,36 +40,52 @@ Review point: **Stage 03 complete on 2026-12-19. Stage 04 awaits Anton's confirm
 
 ## Stage 02 handoff
 
-- **Completed work.** Installed DuckDB 1.5.6 into the project `.venv`. Imported the working, original and reference CSVs. Validated state and counter rows, built coverage, alarms and transitions, and exported a typed interval dataset.
+- **Completed work.** Installed DuckDB 1.5.6 into the project `.venv`. Imported the authoritative log and hourly reference. Built the machine timeline, alarm and counter views, and exported typed records.
 - **Code.** [Python builder](src/data_engineering/build_database.py), [DuckDB schema](SQL/build_duckdb_tables.sql), and [practice queries](SQL/stage_02_examples.sql).
 - **Outputs.** [DuckDB file](data/database/downtime_forecast.duckdb), [validated interval Parquet](data/processed/validated_intervals.parquet), [data quality audit](outputs/data_quality/stage_02_data_quality.json), and [output register](OUTPUT_FILE_REGISTER.md).
-- **Decisions.** Use integer milliseconds and the source half-open interval boundaries. Treat imputed and uncovered spans as Unknown. Treat known counter discontinuities and unreliable neighbouring readings as unavailable, and use interval closure as the conservative counter availability time. [Decision log](DECISION_LOG.md)
+- **Decisions.** Use integer milliseconds and half-open intervals. The machine timeline includes all CSV states plus four confirmed idle spans. Treat known counter discontinuities and unreliable neighbouring readings as unavailable, and use interval closure as the conservative counter availability time. [Decision log](DECISION_LOG.md)
 - **Learning.** Run the build and tests from WSL, practise [SQL in DbGate](learning/04_SQL_AND_DUCKDB.md), and verify the [data engineering lesson](learning/05_DATA_ENGINEERING.md) before progressing.
 - **Outstanding setup.** DbGate Desktop was unavailable for an interactive connection test in this WSL session. All local query examples passed through the DuckDB Python client. [Test report](docs/TEST_REPORT.md)
 - **Next step.** After review, use the verified DuckDB tables to build the Stage 03 state-duration, downtime, performance-loss, alarm, and throughput analyses.
 
 | Stage 02 check | Result | Evidence |
 |---|---|---|
-| Reproducible CSV loading and validated coverage | Pass | 431,106 typed intervals and four uncovered spans |
+| Reproducible CSV loading and timeline | Pass | 431,106 typed intervals plus four confirmed idle spans |
 | Stage 01 and Stage 02 automated tests | Pass | Ten tests |
-| Real-data integrity checks and Parquet reconciliation | Pass | Eight zero-failure criteria and matching typed interval rows |
+| Real-data integrity checks and Parquet reconciliation | Pass | Seven zero-failure criteria and matching typed interval rows |
 | SQL practice queries | Pass | Eight examples executed on the database |
 | DbGate Desktop | Not Run | WSL query and desktop inspection instructions are supplied |
 
 ## Stage 03 handoff
 
-- **Completed work.** Ran the read-only EDA on the Stage 02 database before 2021-11-01 00:00 SGT. Measured state shares, coverage, combined operational downtime, alarm frequency and duration, recurrence, transitions, counter quality, throughput, calendar trends, daily statistics, and correlations.
-- **Target audit.** Compared downtime-only and combined operational downtime across 60- and 120-minute windows at 5, 10, 15, 20 and 30 minutes. The same complete windows support both definitions. Compared scheduled, event, and deduplicated hybrid origins and reported future coverage by issue state.
-- **Measured finding.** At 10 minutes, scheduled-window positive shares rose from 14.18% to 40.80% for one hour and from 29.59% to 61.52% for two hours. The test period stays outside this exploratory comparison.
+- **Completed work.** Reran the EDA before 2021-11-01 00:00 SGT. The timeline totals 39,983.437 idle hours. State transitions into and out of idle contribute to the event cohort of 373,362 candidate origins.
+- **Target audit.** Compared downtime-only and combined operational downtime across 60- and 120-minute windows at 5, 10, 15, 20 and 30 minutes. The revised classification yields 277,432 covered scheduled one-hour windows and 277,412 two-hour windows. Every eligible window has complete state coverage within the cutoff.
+- **Measured finding.** At 10 minutes, scheduled-window positives are 7.65% for downtime only and 22.12% for the combined one-hour target. The two-hour shares are 15.61% and 32.99%. [Data quality report](docs/DATA_QUALITY_REPORT.md)
 - **Code.** [EDA runner](src/eda/run_eda.py), [aggregation SQL](SQL/stage_03_eda.sql), [window audit](src/eda/window_audit.py), [statistics](src/eda/daily_statistics.py), and [charts](src/eda/plots.py).
 - **Outputs.** [EDA report](outputs/reports/stage_03_eda_report.md), [manifest](outputs/eda/stage_03_manifest.json), and [register](OUTPUT_FILE_REGISTER.md).
 - **Learning.** [EDA and statistics lesson](learning/06_EDA_AND_STATISTICS.md) uses actual machine-day statistics, SQL to verify one covered window, and exercises for changing the analysis date.
-- **Next step.** After review, Stage 04 builds point-in-time historical feature inputs. The Stage 03 aggregates are evidence for planning. Stage 05 builds the formal labels and split rules.
 
 | Stage 03 check | Result | Evidence |
 |---|---|---|
-| Daily clipping and machine totals reconcile | Pass | Equal duration totals in integer milliseconds |
+| Daily clipping and machine totals reconcile | Pass | Equal duration totals in integer milliseconds across the five states |
 | Horizon coverage, target inclusion and threshold monotonicity | Pass | Actual EDA validation and synthetic boundary checks |
-| Cumulative durations, alarm-only triggers and summary statistics | Pass | Six Stage 03 tests and ten earlier tests |
-| Separate earlier-cutoff build | Pass | 135,832 covered scheduled one-hour windows before October, compared with 147,102 in the main run |
+| Idle durations, event origins and statistics | Pass | Eight Stage 03 tests and ten earlier tests |
+| Separate earlier-cutoff build | Pass | 262,552 covered scheduled one-hour windows before October, compared with 277,432 in the main run |
 | Generated output inventory | Pass | Eleven CSVs, six PNGs, report, and manifest |
+
+## Stage 04 handoff
+
+- **Completed work.** Built one row per eligible machine and forecast origin from the authoritative machine timeline. Origins include 307,073 scheduled-only rows, 428,434 event-only rows, and 23 combined rows. There are 13,587 feature rows in the December 1–10 replay window.
+- **Code.** [Runner and export](src/feature_engineering/build_features.py), [state and alarm features](src/feature_engineering/state_features.py), [counter and speed features](src/feature_engineering/measurement_features.py), [shared window calculations](src/time_windows.py), and [SQL exercises](SQL/stage_04_examples.sql).
+- **Outputs.** [Feature Parquet](data/features/stage_04_features.parquet), [feature audit](outputs/data_quality/stage_04_feature_audit.json), and [output register](OUTPUT_FILE_REGISTER.md).
+- **Decisions.** Aggregate state and event history over 15, 30, 60, 120, 180, 360, and 1,440 minutes. Use a configurable 60-minute detailed window and a 30-minute half-life for speed smoothing. Keep features missing when their required history or measurements are unavailable.
+- **Learning.** Recreate the `s_1` 00:45 SGT row and practise reducing the lookback list. [Stage 04 lesson](learning/07_FEATURE_ENGINEERING.md), [feature dictionary](docs/FEATURE_DICTIONARY.md)
+- **Next step.** After review, construct one- and two-hour labels and chronological partitions in Stage 05. Keep the December 1–10 replay origins in the independent test partition.
+
+| Stage 04 check | Result | Evidence |
+|---|---|---|
+| Hybrid origins and trigger types | Pass | All 735,530 keys and trigger values matched independent SQL |
+| Historical window durations and worked example | Pass | 210 comparisons against overlap SQL and four practice queries |
+| Availability, missing values, and future-record edits | Pass | Eight Stage 04 tests and 18 earlier tests |
+| Separate build with two lookbacks | Pass | 501 origins and 71 columns for one SGT day |
+| Stage 03 window regressions | Pass | Both published EDA target tables reproduced |

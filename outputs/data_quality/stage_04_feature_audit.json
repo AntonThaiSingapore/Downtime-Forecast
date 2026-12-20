@@ -1,0 +1,744 @@
+{
+  "project": "Downtime Risk and Performance Loss Forecast",
+  "stage": "04",
+  "integrity": "Pass",
+  "generated_at_utc": "2026-12-20T05:24:46+00:00",
+  "source_database": "data/database/downtime_forecast.duckdb",
+  "source_sha256": "61911f0122f67d663f326fcdb70ab5fcd61eabda3fcba47cf142c3a5b8d2b2db",
+  "packages": {
+    "duckdb": "1.5.6",
+    "numpy": "2.5.1"
+  },
+  "start_sgt_inclusive": null,
+  "end_sgt_exclusive": null,
+  "lookback_minutes": [
+    15,
+    30,
+    60,
+    120,
+    180,
+    360,
+    1440
+  ],
+  "detail_minutes": 60,
+  "speed_ewma_half_life_minutes": 30,
+  "duration_boundary": "[origin - lookback, origin)",
+  "point_event_boundary": "(origin - lookback, origin]",
+  "measurement_availability": "Reported speed and valid counter pairs are available at the current interval end.",
+  "rows": 735530,
+  "unique_origins": 735530,
+  "first_origin_sgt": "2020-01-01 08:05:05.743",
+  "last_origin_sgt": "2022-01-02 08:30:00",
+  "invalid_origin": 0,
+  "column_count": 146,
+  "columns": [
+    {
+      "name": "equipment_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "origin_ms",
+      "type": "BIGINT"
+    },
+    {
+      "name": "origin_sgt",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "trigger_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "current_state",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "current_alarm",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "state_elapsed_seconds",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ongoing_downtime_seconds",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ongoing_performance_loss_seconds",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "seconds_since_disruption",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "seconds_since_alarm_activation",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_seconds_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_share_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_seconds_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_share_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_seconds_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_share_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_seconds_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_share_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_seconds_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_share_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "operational_seconds_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "state_transition_count_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "downtime_start_count_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "alarm_activation_count_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "active_alarm_seconds_15m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_seconds_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_share_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_seconds_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_share_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_seconds_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_share_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_seconds_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_share_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_seconds_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_share_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "operational_seconds_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "state_transition_count_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "downtime_start_count_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "alarm_activation_count_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "active_alarm_seconds_30m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_seconds_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_share_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_seconds_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_share_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_seconds_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_share_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_seconds_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_share_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_seconds_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_share_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "operational_seconds_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "state_transition_count_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "downtime_start_count_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "alarm_activation_count_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "active_alarm_seconds_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unique_alarm_codes_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "repeated_alarm_codes_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "repeat_alarm_activations_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "alarm_concentration_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "short_stop_count_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_to_downtime_count_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_to_performance_loss_count_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_to_downtime_count_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "recovery_to_production_count_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "repeat_downtime_start_count_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_seconds_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_share_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_seconds_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_share_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_seconds_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_share_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_seconds_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_share_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_seconds_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_share_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "operational_seconds_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "state_transition_count_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "downtime_start_count_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "alarm_activation_count_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "active_alarm_seconds_120m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_seconds_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_share_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_seconds_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_share_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_seconds_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_share_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_seconds_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_share_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_seconds_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_share_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "operational_seconds_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "state_transition_count_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "downtime_start_count_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "alarm_activation_count_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "active_alarm_seconds_180m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_seconds_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_share_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_seconds_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_share_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_seconds_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_share_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_seconds_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_share_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_seconds_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_share_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "operational_seconds_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "state_transition_count_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "downtime_start_count_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "alarm_activation_count_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "active_alarm_seconds_360m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_seconds_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "production_share_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_seconds_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idle_share_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_seconds_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "scheduled_downtime_share_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_seconds_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "unscheduled_downtime_share_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_seconds_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "performance_loss_share_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "operational_seconds_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "state_transition_count_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "downtime_start_count_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "alarm_activation_count_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "active_alarm_seconds_1440m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "valid_counter_pair_count_60m",
+      "type": "BIGINT"
+    },
+    {
+      "name": "counter_measured_seconds_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "input_cartons_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "output_cartons_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "input_minus_output_cartons_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "output_cartons_per_hour_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "output_rate_std_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "previous_output_cartons_per_hour_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "output_rate_change_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "latest_reported_speed",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "latest_speed_age_seconds",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "previous_reported_speed",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "reported_speed_change",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "reported_speed_change_per_minute",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "reported_speed_ewma",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "reported_speed_count_60m",
+      "type": "BIGINT"
+    },
+    {
+      "name": "reported_speed_mean_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "reported_speed_std_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "reported_speed_min_60m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "reported_speed_max_60m",
+      "type": "DOUBLE"
+    }
+  ],
+  "origin_counts": [
+    {
+      "equipment_id": "s_1",
+      "candidates": 197650,
+      "eligible": 197650,
+      "excluded_unknown_state": 0
+    },
+    {
+      "equipment_id": "s_2",
+      "candidates": 123491,
+      "eligible": 123491,
+      "excluded_unknown_state": 0
+    },
+    {
+      "equipment_id": "s_3",
+      "candidates": 77719,
+      "eligible": 77719,
+      "excluded_unknown_state": 0
+    },
+    {
+      "equipment_id": "s_4",
+      "candidates": 166787,
+      "eligible": 166787,
+      "excluded_unknown_state": 0
+    },
+    {
+      "equipment_id": "s_5",
+      "candidates": 169883,
+      "eligible": 169883,
+      "excluded_unknown_state": 0
+    }
+  ],
+  "trigger_counts": [
+    {
+      "equipment_id": "s_1",
+      "trigger_type": "both",
+      "rows": 6
+    },
+    {
+      "equipment_id": "s_1",
+      "trigger_type": "event",
+      "rows": 127551
+    },
+    {
+      "equipment_id": "s_1",
+      "trigger_type": "scheduled",
+      "rows": 70093
+    },
+    {
+      "equipment_id": "s_2",
+      "trigger_type": "event",
+      "rows": 69331
+    },
+    {
+      "equipment_id": "s_2",
+      "trigger_type": "scheduled",
+      "rows": 54160
+    },
+    {
+      "equipment_id": "s_3",
+      "trigger_type": "both",
+      "rows": 7
+    },
+    {
+      "equipment_id": "s_3",
+      "trigger_type": "event",
+      "rows": 34366
+    },
+    {
+      "equipment_id": "s_3",
+      "trigger_type": "scheduled",
+      "rows": 43346
+    },
+    {
+      "equipment_id": "s_4",
+      "trigger_type": "event",
+      "rows": 96515
+    },
+    {
+      "equipment_id": "s_4",
+      "trigger_type": "scheduled",
+      "rows": 70272
+    },
+    {
+      "equipment_id": "s_5",
+      "trigger_type": "both",
+      "rows": 10
+    },
+    {
+      "equipment_id": "s_5",
+      "trigger_type": "event",
+      "rows": 100671
+    },
+    {
+      "equipment_id": "s_5",
+      "trigger_type": "scheduled",
+      "rows": 69202
+    }
+  ],
+  "replay_origins": {
+    "s_1": 2929,
+    "s_2": 2525,
+    "s_3": 2246,
+    "s_4": 3340,
+    "s_5": 2547
+  },
+  "missing_features": {
+    "incomplete_15m": 24,
+    "incomplete_30m": 31,
+    "incomplete_60m": 51,
+    "incomplete_120m": 104,
+    "incomplete_180m": 173,
+    "incomplete_360m": 291,
+    "incomplete_1440m": 920,
+    "missing_current_alarm": 131546,
+    "missing_latest_speed": 21,
+    "missing_output_rate": 206828
+  },
+  "artifacts": {
+    "data/features/stage_04_features.parquet": {
+      "size_bytes": 154581165,
+      "sha256": "627ec7e61d597dddabc27ef36d782b63c70db33794a162270cea197ffc287baa"
+    }
+  }
+}

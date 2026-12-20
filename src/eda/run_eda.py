@@ -2,7 +2,7 @@
 
 import argparse
 import csv
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, datetime, timezone
 from importlib import metadata
 import os
 from pathlib import Path
@@ -16,10 +16,10 @@ from src.data_engineering.build_database import DATABASE_PATH, file_digest, publ
 from src.eda.analysis_report import render_report
 from src.eda.daily_statistics import summarize_daily
 from src.eda.window_audit import audit_windows
+from src.time_windows import sgt_midnight_ms
 
 
 TEST_START_SGT = date(2021, 11, 1)
-SGT = timezone(timedelta(hours=8))
 EDA_SQL = Path("SQL/stage_03_eda.sql")
 TABLE_DIR = Path("outputs/eda/stage_03")
 CHART_DIR = Path("outputs/charts/stage_03")
@@ -36,24 +36,21 @@ SQL_OUTPUTS = {
 }
 
 
-def sgt_midnight_ms(day: date) -> int:
-    return int(datetime.combine(day, time.min, SGT).timestamp()) * 1000
-
-
 def validate_results(tables):
     """Verify duration and target counts before exporting an analysis."""
     if not tables["machine_summary"]:
         raise ValueError("The selected cutoff leaves no machine exposure to analyze")
+    state_columns = ("production_ms", "idle_ms", "scheduled_ms", "unscheduled_ms", "performance_loss_ms")
     daily_totals = {
         column: sum(row[column] for row in tables["daily_metrics"])
-        for column in ("exposure_ms", "observed_ms", "unscheduled_ms", "performance_loss_ms", "operational_ms")
+        for column in ("exposure_ms", *state_columns, "operational_ms")
     }
     for column, daily_sum in daily_totals.items():
         if daily_sum != sum(row[column] for row in tables["machine_summary"]):
             raise ValueError(f"Daily and machine totals disagree for {column}")
     for row in tables["machine_summary"]:
-        if row["observed_ms"] + row["imputed_ms"] + row["uncovered_ms"] != row["exposure_ms"]:
-            raise ValueError(f'Coverage totals disagree for {row["equipment_id"]}')
+        if sum(row[column] for column in state_columns) != row["exposure_ms"]:
+            raise ValueError(f'State durations do not sum to exposure for {row["equipment_id"]}')
         if row["operational_ms"] != row["unscheduled_ms"] + row["performance_loss_ms"]:
             raise ValueError(f'Combined downtime disagrees for {row["equipment_id"]}')
 
@@ -143,6 +140,7 @@ def run_analysis(root: Path, output_root: Path, cutoff_date: date):
             "end_sgt_exclusive": cutoff_date.isoformat(),
             "source_database": str(DATABASE_PATH),
             "source_sha256": fingerprint,
+            "state_policy": "Use raw_data.csv states and the confirmed idle intervals from machine_states.",
             "integrity": "Pass",
             "packages": {name: metadata.version(name) for name in ("duckdb", "numpy", "matplotlib")},
             "outputs": {

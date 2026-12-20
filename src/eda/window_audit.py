@@ -5,36 +5,12 @@ from collections import Counter, defaultdict
 import numpy as np
 
 from src.check_workspace import MACHINES
+from src.time_windows import MINUTE_MS, duration_before, event_times, scheduled_times
 
 
-MINUTE_MS = 60_000
-QUARTER_HOUR_MS = 15 * MINUTE_MS
 HORIZONS = (60, 120)
 THRESHOLDS = (5, 10, 15, 20, 30)
 CADENCES = ("scheduled", "event", "hybrid")
-
-
-def duration_before(starts, ends, weights, times):
-    """Integrate observed, downtime and performance-loss milliseconds up to each time."""
-    # Each prefix row holds the durations from intervals before that row.
-    completed = (ends - starts)[:, None] * weights
-    prefix = np.vstack((np.zeros((1, weights.shape[1]), dtype=np.int64), np.cumsum(completed, axis=0)))
-    positions = np.searchsorted(starts, times, side="right") - 1
-    indices = np.maximum(positions, 0)
-    partial = np.clip(times - starts[indices], 0, ends[indices] - starts[indices])
-    return np.where(
-        (positions >= 0)[:, None],
-        prefix[indices] + partial[:, None] * weights[indices],
-        0,
-    )
-
-
-def observed_event_times(starts, ends, states, alarms):
-    """Use observed state and alarm changes, with one origin per timestamp."""
-    consecutive = ends[:-1] == starts[1:]
-    observed_pair = (states[:-1] != "Unknown") & (states[1:] != "Unknown")
-    changes = (states[:-1] != states[1:]) | (alarms[:-1] != alarms[1:])
-    return starts[1:][consecutive & observed_pair & changes]
 
 
 def summarize_mask(mask, known_at_issue, within_time_limit, fully_covered):
@@ -63,9 +39,8 @@ def positive_counts(covered_windows, durations, threshold_ms):
 
 def inspect_machine(machine, starts, ends, states, alarms, cutoff_ms):
     """Compare the scheduled grid, events, and their deduplicated union for one machine."""
-    first_tick = ((int(starts[0]) + QUARTER_HOUR_MS - 1) // QUARTER_HOUR_MS) * QUARTER_HOUR_MS
-    scheduled = np.arange(first_tick, cutoff_ms, QUARTER_HOUR_MS, dtype=np.int64)
-    events = observed_event_times(starts, ends, states, alarms)
+    scheduled = scheduled_times(starts[0], cutoff_ms)
+    events = event_times(starts, ends, states, alarms)
     origins = np.union1d(scheduled, events)
     origin_index = np.searchsorted(starts, origins, side="right") - 1
     issue_state = np.where(origins < ends[origin_index], states[origin_index], "Unknown")
@@ -120,9 +95,9 @@ def audit_windows(connection, cutoff_ms):
     coverage, sensitivity = [], []
     for machine in MACHINES:
         timeline = connection.execute("""
-            SELECT s.start_ms, s.end_ms, s.state, COALESCE(m.active_alarm, '') AS alarm
-            FROM eda_spans AS s JOIN machine_states AS m USING (equipment_id, start_ms)
-            WHERE s.equipment_id = ? ORDER BY s.start_ms
+            SELECT start_ms, end_ms, state, COALESCE(logged_alarm, '') AS alarm
+            FROM eda_spans
+            WHERE equipment_id = ? ORDER BY start_ms
         """, [machine]).fetchnumpy()
         if not len(timeline["start_ms"]):
             continue

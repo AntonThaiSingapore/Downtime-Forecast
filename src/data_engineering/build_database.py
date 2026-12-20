@@ -16,7 +16,6 @@ from src.check_workspace import EXPECTED_INPUTS, MACHINES, PROJECT_ROOT, inspect
 
 SOURCE_TABLES = {
     "raw_intervals": "data/raw/raw_data.csv",
-    "original_intervals": "data/raw/raw_data_original.csv",
     "hourly_reference": "data/raw/sequences_1h_data.csv",
 }
 SCHEMA_SQL = Path("SQL/build_duckdb_tables.sql")
@@ -24,8 +23,8 @@ DATABASE_PATH = Path("data/database/downtime_forecast.duckdb")
 PARQUET_PATH = Path("data/processed/validated_intervals.parquet")
 REPORT_PATH = Path("outputs/data_quality/stage_02_data_quality.json")
 TABLES = (
-    "source_files", "raw_intervals", "original_intervals", "hourly_reference",
-    "validated_intervals", "observation_coverage", "machine_states", "state_transitions",
+    "source_files", "raw_intervals", "hourly_reference",
+    "validated_intervals", "machine_states", "state_transitions",
     "alarm_events", "production_counters", "machine_summary",
 )
 
@@ -74,6 +73,9 @@ def invalid_row_counts(connection: duckdb.DuckDBPyConnection) -> dict[str, int]:
                 ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
             ) AS previous_latest_end_ms
             FROM validated_intervals
+        ), state_order AS (
+            SELECT start_ms, LAG(end_ms) OVER (PARTITION BY equipment_id ORDER BY start_ms) AS previous_end_ms
+            FROM machine_states
         )
         SELECT
             (SELECT COUNT(*) FROM validated_intervals
@@ -85,22 +87,10 @@ def invalid_row_counts(connection: duckdb.DuckDBPyConnection) -> dict[str, int]:
                 OR ABS(reported_elapsed_ms - duration_ms) > 1
                 OR reported_elapsed_ms IS NULL OR reported_elapsed_ms <= 0) AS timestamp_or_duration_mismatch,
             (SELECT COUNT(*) FROM interval_order WHERE previous_latest_end_ms > start_ms) AS overlap,
-            (SELECT COUNT(*) FROM validated_intervals AS v
-             JOIN raw_intervals AS r USING (csv_line)
-             LEFT JOIN original_intervals AS o ON o.csv_line = v.original_csv_line
-             WHERE NOT v.is_imputed AND (
-                 o.csv_line IS NULL OR
-                 ROW(r.interval_start, r.equipment_ID, r.alarm, r.type, r."start", r."end",
-                     r.elapsed, r.pi, r.po, r.speed) IS DISTINCT FROM
-                 ROW(o.interval_start, o.equipment_ID, o.alarm, o.type, o."start", o."end",
-                     o.elapsed, o.pi, o.po, o.speed)
-             )) AS original_row_mismatch,
-            (SELECT COUNT(*) FROM machine_states
-             WHERE (coverage = 'observed') IS DISTINCT FROM (state <> 'Unknown')) AS inconsistent_state,
+            (SELECT COUNT(*) FROM state_order WHERE previous_end_ms <> start_ms) AS noncontiguous_timeline,
             (SELECT COUNT(*) FROM machine_summary
              WHERE exposure_ms <> last_end_ms - first_start_ms
-                OR exposure_ms <> observed_ms + imputed_ms + uncovered_ms
-                OR observed_ms <> production_ms + idle_ms + scheduled_downtime_ms
+                OR exposure_ms <> production_ms + idle_ms + scheduled_downtime_ms
                                   + unscheduled_downtime_ms + performance_loss_ms) AS incomplete_partition,
             (SELECT COUNT(*) FROM production_counters
              WHERE stored_output IS DISTINCT FROM (
@@ -136,20 +126,16 @@ def audit_database(connection: duckdb.DuckDBPyConnection) -> dict:
             }
             for name in TABLES
         },
-        "coverage": query_records(connection, """
-            SELECT coverage, COUNT(*) AS intervals, SUM(duration_ms) AS duration_ms
-            FROM observation_coverage GROUP BY coverage ORDER BY coverage
-        """),
-        "replay_coverage": query_records(connection, """
+        "replay_states": query_records(connection, """
             WITH replay_window AS (
                 SELECT epoch_ms(TIMESTAMP '2021-11-30 16:00:00') AS left_ms,
                        epoch_ms(TIMESTAMP '2021-12-10 16:00:00') AS right_ms
             )
-            SELECT equipment_id, coverage, COUNT(*) AS intervals,
+            SELECT equipment_id, state, COUNT(*) AS intervals,
                    SUM(overlap_ms(start_ms, end_ms, left_ms, right_ms)) AS duration_ms
-            FROM observation_coverage CROSS JOIN replay_window
+            FROM machine_states CROSS JOIN replay_window
             WHERE start_ms < right_ms AND end_ms > left_ms
-            GROUP BY equipment_id, coverage ORDER BY equipment_id, coverage
+            GROUP BY equipment_id, state ORDER BY equipment_id, state
         """),
         "counter_quality": query_records(connection, """
             SELECT equipment_id, counter_quality, COUNT(*) AS intervals
@@ -165,14 +151,14 @@ def audit_database(connection: duckdb.DuckDBPyConnection) -> dict:
             SELECT COUNT(*) FROM validated_intervals WHERE duration_ms <> reported_elapsed_ms
         """).fetchone()[0],
         "hourly_reference_reconciliation": query_records(connection, """
-            WITH original_start_hours AS (
+            WITH raw_start_hours AS (
                 SELECT DISTINCT equipment_ID, DATE_TRUNC('hour', CAST(interval_start AS TIMESTAMP)) AS hour_utc
-                FROM original_intervals
+                FROM raw_intervals
             )
             SELECT COUNT(*) AS reference_rows,
-                   COUNT(h.hour_utc) AS rows_matching_an_original_machine_hour
+                   COUNT(h.hour_utc) AS rows_matching_a_raw_machine_hour
             FROM hourly_reference AS r
-            LEFT JOIN original_start_hours AS h
+            LEFT JOIN raw_start_hours AS h
               ON r.equipment_ID = h.equipment_ID AND CAST(r.interval_start AS TIMESTAMP) = h.hour_utc
         """)[0],
     }
@@ -243,7 +229,8 @@ def build_database(root: Path, output_root: Path, threads: int = 4) -> dict:
             "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "duckdb_version": duckdb.__version__,
             "storage_compatibility": config["storage_compatibility_version"],
-            "timestamp_rule": "Round Unix seconds to the nearest millisecond. Zero gap bridging.",
+            "timestamp_rule": "Round Unix seconds to the nearest millisecond.",
+            "state_rule": "Use raw_data.csv states and fill the confirmed internal gaps as idle.",
             "inputs": sources,
             "artifacts": {
                 str(path): {"size_bytes": (staging / path.name).stat().st_size,

@@ -1,10 +1,9 @@
--- Stage 02. The Python builder loads the three CSV tables before running this file.
+-- Stage 02. The Python builder loads the interval CSV and the hourly reference first.
 -- Convert the numeric timestamps to integer milliseconds before comparing intervals.
 CREATE TABLE validated_intervals AS
 WITH typed AS (
     SELECT
         r.csv_line,
-        o.csv_line AS original_csv_line,
         r.equipment_ID AS equipment_id,
         r.interval_start AS source_interval_start,
         ROUND(CAST(r."start" AS DECIMAL(24, 7)) * 1000)::BIGINT AS start_ms,
@@ -12,21 +11,17 @@ WITH typed AS (
         r.elapsed::BIGINT AS reported_elapsed_ms,
         r.type AS logged_state,
         r.alarm AS logged_alarm,
-        r.is_imputed::BOOLEAN AS is_imputed,
         r.pi::BIGINT AS pi,
         r.po::BIGINT AS po,
         r.speed::INTEGER AS reported_speed,
         r.output::BIGINT AS stored_output
     FROM raw_intervals AS r
-    LEFT JOIN original_intervals AS o
-      ON r.equipment_ID = o.equipment_ID AND r."start" = o."start" AND r.is_imputed = 'false'
 )
 SELECT *,
        make_timestamp(start_ms * 1000) AS start_utc,
        make_timestamp(end_ms * 1000) AS end_utc,
        end_ms - start_ms AS duration_ms,
-       CASE WHEN NOT is_imputed THEN logged_state END AS observed_state,
-       CASE WHEN NOT is_imputed THEN NULLIF(logged_alarm, 'A_000') END AS active_alarm
+       NULLIF(logged_alarm, 'A_000') AS active_alarm
 FROM typed;
 
 ALTER TABLE validated_intervals ADD PRIMARY KEY (csv_line);
@@ -41,56 +36,52 @@ CREATE MACRO overlap_ms(interval_start, interval_end, window_start, window_end) 
     END
 );
 
--- An imputed source row and a gap between source rows are both unobserved.
-CREATE VIEW observation_coverage AS
+-- Use the state on each CSV row. The remaining internal gaps were confirmed as idle.
+CREATE VIEW machine_states AS
 WITH boundaries AS (
-    SELECT equipment_id, start_ms, end_ms, csv_line, is_imputed,
+    SELECT equipment_id, start_ms, end_ms, csv_line, logged_state, logged_alarm, active_alarm,
            LEAD(start_ms) OVER (PARTITION BY equipment_id ORDER BY start_ms) AS next_start_ms
     FROM validated_intervals
+), timeline AS (
+    SELECT equipment_id, start_ms, end_ms, csv_line, logged_state AS state, logged_alarm, active_alarm
+    FROM boundaries
+    UNION ALL
+    SELECT equipment_id, end_ms, next_start_ms, NULL, 'idle', NULL, NULL
+    FROM boundaries
+    WHERE next_start_ms > end_ms
 )
-SELECT equipment_id, start_ms, end_ms, end_ms - start_ms AS duration_ms, csv_line,
-       CASE WHEN is_imputed THEN 'imputed' ELSE 'observed' END AS coverage
-FROM boundaries
-UNION ALL
-SELECT equipment_id, end_ms, next_start_ms, next_start_ms - end_ms, NULL, 'uncovered'
-FROM boundaries
-WHERE next_start_ms > end_ms;
+SELECT equipment_id, start_ms, end_ms,
+       make_timestamp(start_ms * 1000) + INTERVAL '8 hours' AS start_sgt,
+       make_timestamp(end_ms * 1000) + INTERVAL '8 hours' AS end_sgt,
+       end_ms - start_ms AS duration_ms, csv_line, state, logged_alarm, active_alarm
+FROM timeline;
 
-CREATE VIEW machine_states AS
-SELECT c.equipment_id, c.start_ms, c.end_ms,
-       make_timestamp(c.start_ms * 1000) + INTERVAL '8 hours' AS start_sgt,
-       make_timestamp(c.end_ms * 1000) + INTERVAL '8 hours' AS end_sgt,
-       c.duration_ms, c.coverage, c.csv_line, v.original_csv_line,
-       v.logged_state, COALESCE(v.observed_state, 'Unknown') AS state, v.active_alarm
-FROM observation_coverage AS c
-LEFT JOIN validated_intervals AS v USING (csv_line);
-
--- Count a state transition only when both records are observed and touch.
+-- A new state starts where two adjacent timeline intervals touch.
 CREATE VIEW state_transitions AS
 WITH pairs AS (
-    SELECT equipment_id, start_ms, csv_line, observed_state, active_alarm,
+    SELECT equipment_id, start_ms, csv_line, state, active_alarm,
            LAG(end_ms) OVER timeline AS previous_end_ms,
            LAG(csv_line) OVER timeline AS previous_csv_line,
-           LAG(observed_state) OVER timeline AS previous_state
-    FROM validated_intervals
+           LAG(state) OVER timeline AS previous_state
+    FROM machine_states
     WINDOW timeline AS (PARTITION BY equipment_id ORDER BY start_ms)
 )
 SELECT equipment_id, start_ms AS transition_ms,
        make_timestamp(start_ms * 1000) + INTERVAL '8 hours' AS transition_sgt,
-       previous_csv_line, csv_line, previous_state, observed_state AS new_state, active_alarm
+       previous_csv_line, csv_line, previous_state, state AS new_state, active_alarm
 FROM pairs
-WHERE previous_end_ms = start_ms AND previous_state <> observed_state;
+WHERE previous_end_ms = start_ms AND previous_state <> state;
 
--- Join adjacent observed spans carrying the same active alarm into one episode.
--- A gap breaks an episode. The activation and closure flags record observed changes.
+-- Join adjacent spans with the same recorded active alarm into one episode.
+-- Activation and closure require a recorded alarm value on each side of the boundary.
 CREATE VIEW alarm_events AS
 WITH neighbours AS (
     SELECT *,
            LAG(end_ms) OVER timeline AS previous_end_ms,
-           LAG(coverage) OVER timeline AS previous_coverage,
+           LAG(logged_alarm) OVER timeline AS previous_logged_alarm,
            LAG(active_alarm) OVER timeline AS previous_alarm,
            LEAD(start_ms) OVER timeline AS next_start_ms,
-           LEAD(coverage) OVER timeline AS next_coverage,
+           LEAD(logged_alarm) OVER timeline AS next_logged_alarm,
            LEAD(active_alarm) OVER timeline AS next_alarm
     FROM machine_states
     WINDOW timeline AS (PARTITION BY equipment_id ORDER BY start_ms)
@@ -99,9 +90,9 @@ WITH neighbours AS (
            active_alarm IS NOT NULL AND (
                previous_end_ms IS DISTINCT FROM start_ms OR previous_alarm IS DISTINCT FROM active_alarm
            ) AS begins_episode,
-           COALESCE(previous_end_ms = start_ms AND previous_coverage = 'observed'
+           COALESCE(previous_end_ms = start_ms AND previous_logged_alarm IS NOT NULL
                AND previous_alarm IS DISTINCT FROM active_alarm, FALSE) AS observed_activation,
-           COALESCE(end_ms = next_start_ms AND next_coverage = 'observed'
+           COALESCE(end_ms = next_start_ms AND next_logged_alarm IS NOT NULL
                AND next_alarm IS DISTINCT FROM active_alarm, FALSE) AS observed_closure
     FROM neighbours
 ), numbered AS (
@@ -126,12 +117,11 @@ GROUP BY equipment_id, episode_number, active_alarm;
 CREATE VIEW production_counters AS
 WITH pairs AS (
     SELECT equipment_id, csv_line, source_interval_start, start_ms, end_ms,
-           logged_state, is_imputed, pi, po, reported_speed, stored_output,
+           logged_state, pi, po, reported_speed, stored_output,
            LAG(csv_line) OVER timeline AS previous_csv_line,
            LAG(start_ms) OVER timeline AS previous_start_ms,
            LAG(end_ms) OVER timeline AS previous_end_ms,
            LAG(logged_state) OVER timeline AS previous_logged_state,
-           LAG(is_imputed) OVER timeline AS previous_is_imputed,
            LAG(pi) OVER timeline AS previous_pi,
            LAG(po) OVER timeline AS previous_po
     FROM validated_intervals
@@ -151,8 +141,7 @@ WITH pairs AS (
 ), classified AS (
     SELECT *, CASE
         WHEN previous_csv_line IS NULL THEN 'first_reading'
-        WHEN is_imputed OR previous_is_imputed THEN 'imputed_boundary'
-        WHEN previous_end_ms <> start_ms THEN 'uncovered_boundary'
+        WHEN previous_end_ms <> start_ms THEN 'gap_between_readings'
         WHEN reviewed_output_exclusion THEN 'reviewed_discontinuity'
         WHEN raw_input_delta IS NULL OR raw_output_delta IS NULL THEN 'missing_counter'
         WHEN raw_input_delta < 0 OR raw_output_delta < 0 THEN 'counter_decrease'
@@ -167,14 +156,11 @@ SELECT *,
        CASE WHEN counter_quality = 'valid' THEN end_ms END AS available_at_ms
 FROM classified;
 
--- Summarize validated state durations. Unknown time contributes to exposure and coverage only.
+-- Sum all state intervals, including the idle intervals confirmed during cleanup.
 CREATE VIEW machine_summary AS
 SELECT equipment_id,
        MIN(start_ms) AS first_start_ms, MAX(end_ms) AS last_end_ms,
        SUM(duration_ms) AS exposure_ms,
-       COALESCE(SUM(duration_ms) FILTER (WHERE coverage = 'observed'), 0) AS observed_ms,
-       COALESCE(SUM(duration_ms) FILTER (WHERE coverage = 'imputed'), 0) AS imputed_ms,
-       COALESCE(SUM(duration_ms) FILTER (WHERE coverage = 'uncovered'), 0) AS uncovered_ms,
        COALESCE(SUM(duration_ms) FILTER (WHERE state = 'production'), 0) AS production_ms,
        COALESCE(SUM(duration_ms) FILTER (WHERE state = 'idle'), 0) AS idle_ms,
        COALESCE(SUM(duration_ms) FILTER (WHERE state = 'scheduled_downtime'), 0) AS scheduled_downtime_ms,

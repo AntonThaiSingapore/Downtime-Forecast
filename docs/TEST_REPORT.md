@@ -1,30 +1,47 @@
 # Test report
 
+## Stage 04 feature engineering
+
+| Check | Result | Evidence |
+|---|---|---|
+| Prior stage regression tests | Pass | All 18 earlier tests pass. Both Stage 03 target tables were reproduced with the shared window calculations. |
+| Point-in-time feature fixtures | Pass | Eight tests in [test_feature_engineering.py](../tests/test_feature_engineering.py). They cover hybrid origins, warm-up, half-open intervals, missing alarms, completed stops, counter and speed availability, and invariance under later record edits. |
+| Full feature build and origin reconciliation | Pass | Independent SQL matched all 735,530 keys and trigger types. There were zero unknown-state exclusions. |
+| Historical window reconciliation | Pass | 210 comparisons across the seven lookbacks agreed with SQL interval intersections. |
+| Real-machine worked example | Pass | Four [practice queries](../SQL/stage_04_examples.sql) reconciled 227.110 disruption seconds, 2,258 output cartons over 2,244.490 measured seconds, and the latest speed at the chosen origin. |
+| Replay feature origins | Pass | 960 scheduled or combined origins for each machine during December 1–10, with 13,587 total hybrid origins. |
+| Separate earlier date-range build | Pass | 501 origins and 71 columns with 15- and 60-minute basic lookbacks. |
+| Outcome labels and fitted models | Not Run | Assigned to Stages 05 and 06. |
+
+The full build records its parameters, source fingerprint, key counts, and artifact hash in the [feature audit](../outputs/data_quality/stage_04_feature_audit.json). Run `.venv/bin/python -m unittest discover -s tests -v` to verify all 26 automated tests.
+
 ## Stage 03 exploratory data analysis
 
 | Check | Result | Evidence |
 |---|---|---|
 | Setup and data engineering regressions | Pass | Ten earlier tests. |
 | Half-open accumulation, independent horizon coverage, and threshold equality | Pass | Hand calculations in [test_eda.py](../tests/test_eda.py). |
-| Event deduplication, missing-value statistics, and protected test cutoff | Pass | Stage 03 fixtures, six new tests total. |
-| Real-data daily duration, state coverage, and target totals | Pass | The EDA runner verified conservation of durations and partitioning of candidate windows. |
-| Earlier-cutoff regeneration | Pass | The separate run before 2021-10-01 produced 135,832 covered scheduled one-hour windows. |
+| Event deduplication, missing-value statistics, and protected test cutoff | Pass | Stage 03 fixtures in [test_eda.py](../tests/test_eda.py). |
+| Idle intervals and event origins | Pass | SQL and window fixtures count idle hours and state changes. Blank alarm and counter fields stay missing. |
+| Real-data daily duration and target totals | Pass | The EDA runner verified conservation of durations and partitioning of candidate windows. The five state durations reconcile to 69,362.397 machine-hours. |
+| Two-input rebuild | Pass | The workspace check, database build, and EDA succeeded in an isolated directory with the authoritative log and hourly reference. |
+| Earlier-cutoff regeneration | Pass | The separate run before 2021-10-01 produced 262,552 covered scheduled one-hour windows. |
 | Generated charts and data tables | Pass | [Manifest](../outputs/eda/stage_03_manifest.json) records the files and fingerprints. |
 | Fitted forecasting models, application, and deployment | Not Run | Later stages. |
 
-Run `.venv/bin/python -m unittest discover -s tests -v`. Six Stage 03 checks and ten earlier tests pass.
+Eight Stage 03 tests and ten earlier tests passed at the Stage 03 review.
 
 ## Stage 02 data engineering
 
 | Check | Result | Evidence |
 |---|---|---|
 | Stage 01 workspace checker regressions | Pass | Four existing unit tests. |
-| Timestamp precision, uncovered spans, clipping, and combined downtime | Pass | Fixture checks in [test_data_engineering.py](../tests/test_data_engineering.py). |
+| Timestamp precision, confirmed idle spans, clipping, and combined downtime | Pass | Fixture checks in [test_data_engineering.py](../tests/test_data_engineering.py). |
 | Previous-counter alignment, reset masking, alarm episodes, and transitions | Pass | Fixture checks use both valid and unavailable rows. |
-| Real CSV import and source-row provenance | Pass | Eight measured integrity checks have zero invalid rows. [Audit report](../outputs/data_quality/stage_02_data_quality.json) |
+| Real CSV import and contiguous state timeline | Pass | Seven measured integrity checks have zero invalid rows. [Audit report](../outputs/data_quality/stage_02_data_quality.json) |
 | Exported Parquet versus validated interval table | Pass | All 431,106 rows reconciled against the database. |
 | Eight project SQL examples | Pass | Read-only DuckDB connection, including the worked 20-second window and reset example. |
 | DbGate Desktop interaction | Not Run | Desktop instructions and matching verified SQL are in the [SQL lesson](../learning/04_SQL_AND_DUCKDB.md). |
 | Forecast labels, models, replay, and application | Not Run | Scheduled in later stages. |
 
-Run `.venv/bin/python -m unittest discover -s tests -v` from the workspace. The run reports ten passing tests. Record the test name, file, expected result, and actual result when diagnosing a regression. One initial SQL validation attempt used `overlaps` as a CTE name. DuckDB parsed it as a keyword. Renaming it to `interval_order` resolved the parser error, and the real-data build and fixture tests then passed.
+The Stage 02 run reported ten passing tests. Record the test name, file, expected result, and actual result when diagnosing a regression. One initial SQL validation attempt used `overlaps` as a CTE name. DuckDB parsed it as a keyword. Renaming it to `interval_order` resolved the parser error, and the real-data build and fixture tests then passed.

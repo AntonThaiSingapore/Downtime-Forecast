@@ -11,8 +11,8 @@
 
 ## Data and forecasts
 
-- Preserve all three CSV snapshots in `data/raw/` and keep the existing `SQL/` directory. Use `raw_data.csv` as the primary input, `raw_data_original.csv` to trace the original rows, and `sequences_1h_data.csv` for reference. Write regenerated data and audit results outside `data/raw/`.
-- Preserve each source machine state. For the revised business target, add the observed durations of `downtime` and `performance_loss`. Classify at 600 seconds over each rolling one-hour and two-hour horizon. Apply complete-coverage checks separately to the two horizons. Imputed idle and uncovered intervals are Unknown as observations.
+- Use `raw_data.csv` as the authoritative interval log and `sequences_1h_data.csv` for reference. Preserve CSV snapshots in `data/raw/` and keep the existing `SQL/` directory. Write regenerated data and audit results outside `data/raw/`.
+- Use the state on each interval row and represent the four confirmed internal gaps as idle. For the business target, add the durations of `downtime` and `performance_loss`. Classify at 600 seconds over each rolling one-hour and two-hour horizon. Check each outcome window for complete state information.
 - Train and validate chronologically. Place December 1–10, 2021 SGT in the independent test set. Require prediction-origin features and eligibility to use only information available at that origin and keep labels inside their assigned partition.
 - Forecast each eligible machine every 15 minutes and refresh the affected machine at qualifying events. Combine triggers for the same machine and timestamp. Use the historical timestamp and replay clock when presenting evidence.
 - Keep source counters for evidence. Use the reviewed SQL cleanup before aggregating carton deltas. Treat cross-reset and missing deltas as unknown.

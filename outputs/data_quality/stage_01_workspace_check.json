@@ -1,37 +1,9 @@
 {
   "project": "Downtime Risk and Performance Loss Forecast",
   "stage": "01",
-  "generated_at_utc": "2026-12-19T12:39:46+00:00",
+  "generated_at_utc": "2026-12-20T04:45:31+00:00",
   "input_integrity": "Pass",
   "inputs": {
-    "data/raw/raw_data_original.csv": {
-      "rows": 429394,
-      "columns": 10,
-      "column_names": [
-        "interval_start",
-        "equipment_ID",
-        "alarm",
-        "type",
-        "start",
-        "end",
-        "elapsed",
-        "pi",
-        "po",
-        "speed"
-      ],
-      "machines": [
-        "s_1",
-        "s_2",
-        "s_3",
-        "s_4",
-        "s_5"
-      ],
-      "imputed_rows": 0,
-      "size_bytes": 49342406,
-      "sha256": "b52561a399d714aa3b084520d6bf86d66c1d2f010fc8cbe1d85b2332806fcb72",
-      "differences": {},
-      "status": "Pass"
-    },
     "data/raw/raw_data.csv": {
       "rows": 431106,
       "columns": 12,
@@ -56,7 +28,6 @@
         "s_4",
         "s_5"
       ],
-      "imputed_rows": 1716,
       "size_bytes": 53240370,
       "sha256": "c5936792aba8cd819884b3ebea42838ab68eb683cdfa3900faaf0776bcbfedb2",
       "differences": {},
@@ -238,7 +209,6 @@
         "s_4",
         "s_5"
       ],
-      "imputed_rows": 0,
       "size_bytes": 11663660,
       "sha256": "3488092fa9ec552967f8851df25c1d51fefa60be21091d4bfca342ed4c002691",
       "differences": {},
@@ -251,9 +221,9 @@
     "sqlite": "3.53.2",
     "platform": "Linux",
     "packages": {
-      "numpy": null,
+      "numpy": "2.5.1",
       "pandas": null,
-      "duckdb": null,
+      "duckdb": "1.5.6",
       "pyarrow": null,
       "scikit-learn": null,
       "xgboost": null,
@@ -261,8 +231,8 @@
     },
     "git": {
       "available": true,
-      "repository_readable": false,
-      "detail": "fatal: not a git repository (or any of the parent directories): .git"
+      "repository_readable": true,
+      "detail": "## main...origin/main\n M AGENTS.md\n M CHANGELOG.md\n M DECISION_LOG.md\n M OUTPUT_FILE_REGISTER.md\n M PROJECT_PROGRESS.md\n M PROJECT_SPEC.md\n M README.md\n M SQL/build_duckdb_tables.sql\n M SQL/stage_03_eda.sql\n M docs/DATA_DICTIONARY.md\n M docs/DATA_QUALITY_REPORT.md\n M docs/TEST_REPORT.md\n M learning/06_EDA_AND_STATISTICS.md\n M outputs/charts/stage_03/daily_patterns.png\n M outputs/charts/stage_03/monthly_operational_downtime.png\n M outputs/charts/stage_03/state_mix.png\n M outputs/charts/stage_03/target_sensitivity.png\n M outputs/eda/stage_03/correlations.csv\n M outputs/eda/stage_03/daily_metrics.csv\n M outputs/eda/stage_03/daily_statistics.csv\n M outputs/eda/stage_03/machine_summary.csv\n M outputs/eda/stage_03/monthly_trends.csv\n M outputs/eda/stage_03/target_coverage.csv\n M outputs/eda/stage_03/target_sensitivity.csv\n M outputs/eda/stage_03_manifest.json\n M outputs/reports/stage_03_eda_report.md\n M src/check_workspace.py\n M src/data_engineering/build_database.py\n M src/eda/analysis_report.py\n M src/eda/daily_statistics.py\n M src/eda/plots.py\n M src/eda/run_eda.py\n M src/eda/window_audit.py\n M tests/test_data_engineering.py\n M tests/test_eda.py\n M tests/test_workspace_check.py\n?? .stage-02-build-878ai4vr/"
     }
   }
 }

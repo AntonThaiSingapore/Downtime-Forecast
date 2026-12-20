@@ -42,15 +42,11 @@ class DataEngineeringTests(unittest.TestCase):
             in enumerate(example_intervals(), start=2)
         ]
         self.db.executemany("INSERT INTO raw_intervals VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
-        self.db.execute("""
-            CREATE TABLE original_intervals AS
-            SELECT * EXCLUDE (is_imputed, output) FROM raw_intervals WHERE is_imputed = 'false'
-        """)
         self.db.execute((PROJECT_ROOT / SCHEMA_SQL).read_text(encoding="utf-8"))
 
-    def test_timestamp_duration_and_original_line(self):
+    def test_timestamp_duration_and_raw_line(self):
         row = self.db.execute("""
-            SELECT start_ms, end_ms, duration_ms, original_csv_line, start_utc, observed_state
+            SELECT start_ms, end_ms, duration_ms, csv_line, start_utc, logged_state
             FROM validated_intervals
             WHERE csv_line = 3
         """).fetchone()
@@ -58,18 +54,18 @@ class DataEngineeringTests(unittest.TestCase):
         self.assertEqual(row[4].isoformat(), "1970-01-01T00:01:00")
         self.assertEqual(row[5], "downtime")
 
-    def test_unobserved_spans_and_combined_duration(self):
+    def test_idle_intervals_and_combined_duration(self):
         self.assertEqual(self.db.execute("""
-            SELECT start_ms, end_ms, coverage, state FROM machine_states
-            WHERE coverage <> 'observed' ORDER BY start_ms
+            SELECT start_ms, end_ms, csv_line, state FROM machine_states
+            WHERE start_ms IN (150000, 210000) ORDER BY start_ms
         """).fetchall(), [
-            (150_000, 180_000, "imputed", "Unknown"),
-            (210_000, 240_000, "uncovered", "Unknown"),
+            (150_000, 180_000, 6, "idle"),
+            (210_000, 240_000, None, "idle"),
         ])
         self.assertEqual(self.db.execute("""
-            SELECT exposure_ms, observed_ms, imputed_ms, uncovered_ms,
+            SELECT exposure_ms, idle_ms,
                    unscheduled_downtime_ms, performance_loss_ms, operational_downtime_ms FROM machine_summary
-        """).fetchone(), (360_000, 300_000, 30_000, 30_000, 90_000, 30_000, 120_000))
+        """).fetchone(), (360_000, 90_000, 90_000, 30_000, 120_000))
 
     def test_gap_clipping_and_half_open_boundaries(self):
         self.assertEqual(self.db.execute("""
@@ -85,11 +81,13 @@ class DataEngineeringTests(unittest.TestCase):
         """).fetchall()
         self.assertEqual(rows[0], (0, None, None, None, "first_reading", None))
         self.assertEqual(rows[1], (60_000, "production", 11, 11, "valid", 90_000))
-        self.assertEqual(rows[6], (240_000, "downtime", 8, None, "uncovered_boundary", None))
+        self.assertEqual(rows[4], (150_000, "performance_loss", None, None, "missing_counter", None))
+        self.assertEqual(rows[5], (180_000, "idle", None, None, "missing_counter", None))
+        self.assertEqual(rows[6], (240_000, "downtime", 8, None, "gap_between_readings", None))
         self.assertEqual(rows[7], (270_000, "idle", -875, None, "counter_decrease", None))
         self.assertEqual(rows[8], (300_000, "production", 2, 2, "valid", 360_000))
 
-    def test_alarm_episodes_and_observed_transitions(self):
+    def test_alarm_episodes_and_state_transitions(self):
         self.assertEqual(self.db.execute("""
             SELECT start_ms, end_ms, intervals, activation_observed, closure_observed
             FROM alarm_events ORDER BY start_ms
@@ -97,7 +95,7 @@ class DataEngineeringTests(unittest.TestCase):
         transitions = self.db.execute("""
             SELECT transition_ms FROM state_transitions ORDER BY transition_ms
         """).fetchall()
-        self.assertEqual(transitions, [(60_000,), (120_000,), (270_000,), (300_000,)])
+        self.assertEqual(transitions, [(60_000,), (120_000,), (150_000,), (180_000,), (210_000,), (270_000,), (300_000,)])
 
     def test_audit_detects_overlap(self):
         self.assertEqual(sum(invalid_row_counts(self.db).values()), 0)

@@ -2,7 +2,7 @@
 -- These tables are temporary. The Stage 02 database remains open in read-only mode.
 CREATE TEMP TABLE eda_spans AS
 SELECT s.equipment_id, s.start_ms, LEAST(s.end_ms, end_limit.end_ms) AS end_ms,
-       s.start_sgt, s.coverage, s.state
+       s.start_sgt, s.state, s.logged_alarm
 FROM machine_states AS s CROSS JOIN eda_settings AS end_limit
 WHERE s.start_ms < end_limit.end_ms;
 
@@ -24,7 +24,7 @@ WHERE start_ms < cut.end_ms;
 -- second day when the span ends exactly at its midnight boundary.
 CREATE TEMP TABLE eda_daily AS
 WITH daily_pieces AS (
-    SELECT equipment_id, days.day_sgt::DATE AS day_sgt, coverage, state,
+    SELECT equipment_id, days.day_sgt::DATE AS day_sgt, state,
            overlap_ms(start_ms, end_ms,
                       epoch_ms(days.day_sgt - INTERVAL '8 hours'),
                       epoch_ms(days.day_sgt + INTERVAL '16 hours')) AS clipped_ms
@@ -36,9 +36,6 @@ WITH daily_pieces AS (
     ) AS days(day_sgt)
 ), exposure AS (
     SELECT equipment_id, day_sgt, SUM(clipped_ms) AS exposure_ms,
-           COALESCE(SUM(clipped_ms) FILTER (WHERE coverage = 'observed'), 0) AS observed_ms,
-           COALESCE(SUM(clipped_ms) FILTER (WHERE coverage = 'imputed'), 0) AS imputed_ms,
-           COALESCE(SUM(clipped_ms) FILTER (WHERE coverage = 'uncovered'), 0) AS uncovered_ms,
            COALESCE(SUM(clipped_ms) FILTER (WHERE state = 'production'), 0) AS production_ms,
            COALESCE(SUM(clipped_ms) FILTER (WHERE state = 'idle'), 0) AS idle_ms,
            COALESCE(SUM(clipped_ms) FILTER (WHERE state = 'scheduled_downtime'), 0) AS scheduled_ms,
@@ -61,14 +58,12 @@ WITH daily_pieces AS (
     GROUP BY equipment_id, day_sgt
 )
 SELECT e.*, e.unscheduled_ms + e.performance_loss_ms AS operational_ms,
-       100.0 * e.observed_ms / NULLIF(e.exposure_ms, 0) AS observed_pct,
-       100.0 * e.production_ms / NULLIF(e.observed_ms, 0) AS production_pct_observed,
-       100.0 * (e.unscheduled_ms + e.performance_loss_ms) / NULLIF(e.observed_ms, 0)
-           AS operational_pct_observed,
+       100.0 * e.production_ms / NULLIF(e.exposure_ms, 0) AS production_pct,
+       100.0 * (e.unscheduled_ms + e.performance_loss_ms)
+           / NULLIF(e.exposure_ms, 0) AS operational_pct,
        COALESCE(a.alarm_episodes, 0) AS alarm_episodes,
        COALESCE(a.confirmed_alarm_activations, 0) AS confirmed_alarm_activations,
-       COALESCE(a.confirmed_alarm_activations, 0) * 3600000.0 / NULLIF(e.observed_ms, 0)
-           AS confirmed_alarms_per_observed_hour,
+       COALESCE(a.confirmed_alarm_activations, 0) * 3600000.0 / NULLIF(e.exposure_ms, 0) AS confirmed_alarms_per_hour,
        COALESCE(c.valid_pairs, 0) AS valid_counter_pairs,
        COALESCE(c.measured_ms, 0) AS counter_measured_ms,
        c.measured_output AS measured_output,
@@ -79,27 +74,24 @@ LEFT JOIN counters AS c USING (equipment_id, day_sgt);
 
 CREATE TEMP VIEW eda_machine_summary AS
 WITH totals AS (
-    SELECT equipment_id, SUM(exposure_ms) AS exposure_ms, SUM(observed_ms) AS observed_ms,
-           SUM(imputed_ms) AS imputed_ms, SUM(uncovered_ms) AS uncovered_ms,
+    SELECT equipment_id, SUM(exposure_ms) AS exposure_ms,
            SUM(production_ms) AS production_ms, SUM(idle_ms) AS idle_ms,
            SUM(scheduled_ms) AS scheduled_ms, SUM(unscheduled_ms) AS unscheduled_ms,
            SUM(performance_loss_ms) AS performance_loss_ms, SUM(operational_ms) AS operational_ms
     FROM eda_daily
     GROUP BY equipment_id
 )
-SELECT *, 100.0 * observed_ms / NULLIF(exposure_ms, 0) AS observed_pct,
-       100.0 * production_ms / NULLIF(observed_ms, 0) AS production_pct_observed,
-       100.0 * operational_ms / NULLIF(observed_ms, 0) AS operational_pct_observed
+SELECT *, 100.0 * production_ms / NULLIF(exposure_ms, 0) AS production_pct,
+       100.0 * operational_ms / NULLIF(exposure_ms, 0) AS operational_pct
 FROM totals;
 
 CREATE TEMP VIEW eda_monthly_trends AS
 SELECT equipment_id, DATE_TRUNC('month', day_sgt)::DATE AS month_sgt,
-       SUM(exposure_ms) AS exposure_ms, SUM(observed_ms) AS observed_ms,
+       SUM(exposure_ms) AS exposure_ms,
        SUM(production_ms) AS production_ms, SUM(unscheduled_ms) AS unscheduled_ms,
        SUM(performance_loss_ms) AS performance_loss_ms, SUM(operational_ms) AS operational_ms,
-       SUM(imputed_ms + uncovered_ms) AS unknown_ms,
-       100.0 * SUM(observed_ms) / NULLIF(SUM(exposure_ms), 0) AS observed_pct,
-       100.0 * SUM(operational_ms) / NULLIF(SUM(observed_ms), 0) AS operational_pct_observed
+       SUM(idle_ms) AS idle_ms,
+       100.0 * SUM(operational_ms) / NULLIF(SUM(exposure_ms), 0) AS operational_pct
 FROM eda_daily
 GROUP BY equipment_id, DATE_TRUNC('month', day_sgt);
 

@@ -14,7 +14,7 @@ Use the same routine for SQL. Locate the input table, trace one calculation by h
 
 ## Where to start
 
-Read [Stage 01 setup](01_PROJECT_SETUP.md) for the original row and counter examples and [Stage 02 data engineering](05_DATA_ENGINEERING.md) for the database. The current lesson is [Stage 03 EDA and statistics](06_EDA_AND_STATISTICS.md). Use [project progress](../PROJECT_PROGRESS.md) to identify the approved stage and the [output register](../OUTPUT_FILE_REGISTER.md) to locate real files.
+Read [Stage 01 setup](01_PROJECT_SETUP.md) for the row and counter examples, [Stage 02 data engineering](05_DATA_ENGINEERING.md) for the database, and [Stage 03 EDA and statistics](06_EDA_AND_STATISTICS.md) for the exploratory findings. The current lesson is [Stage 04 feature engineering](07_FEATURE_ENGINEERING.md). Use [project progress](../PROJECT_PROGRESS.md) to identify the approved stage and the [output register](../OUTPUT_FILE_REGISTER.md) to locate real files.
 
 | Stage | Skill you should be able to demonstrate independently |
 |---|---|

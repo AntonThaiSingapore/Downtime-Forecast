@@ -23,19 +23,15 @@ def save(fig, directory: Path, filename: str):
 
 def state_mix(rows, directory):
     fig, ax = plt.subplots(figsize=(10, 4.4), layout="constrained")
-    fields = ("production_ms", "idle_ms", "scheduled_ms", "unscheduled_ms", "performance_loss_ms", "unknown")
-    labels = (*STATE_LABELS, "Unknown")
-    colors = ("#007C78", "#A6BED1", "#63728D", "#BD474A", "#CF8B27", "#E1E5E9")
+    fields = ("production_ms", "idle_ms", "scheduled_ms", "unscheduled_ms", "performance_loss_ms")
+    colors = ("#007C78", "#A6BED1", "#63728D", "#BD474A", "#CF8B27")
     left = np.zeros(len(rows))
-    for field, label, color in zip(fields, labels, colors):
-        portions = np.array([
-            100 * (r["imputed_ms"] + r["uncovered_ms"] if field == "unknown" else r[field]) / r["exposure_ms"]
-            for r in rows
-        ])
+    for field, label, color in zip(fields, STATE_LABELS, colors):
+        portions = np.array([100 * r[field] / r["exposure_ms"] for r in rows])
         ax.barh([r["equipment_id"] for r in rows], portions, left=left, color=color, label=label)
         left += portions
     ax.invert_yaxis()
-    ax.set(xlim=(0, 100), xlabel="Share of machine exposure (%)", title="Machine time by observed state and coverage")
+    ax.set(xlim=(0, 100), xlabel="Share of machine exposure (%)", title="Machine time by state")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.21), ncols=3, frameon=False)
     save(fig, directory, "state_mix.png")
 
@@ -61,12 +57,12 @@ def monthly_trends(rows, directory):
         series = [r for r in rows if r["equipment_id"] == machine]
         ax.plot(
             [r["month_sgt"] for r in series],
-            [r["operational_pct_observed"] for r in series],
+            [r["operational_pct"] for r in series],
             marker=".", color=color, label=machine,
         )
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-    ax.set(ylabel="Share of observed time (%)", xlabel="Month (SGT)", title="Monthly operational downtime")
+    ax.set(ylabel="Share of machine time (%)", xlabel="Month (SGT)", title="Monthly operational downtime")
     ax.grid(axis="y", alpha=0.25)
     ax.legend(frameon=False, ncols=5)
     save(fig, directory, "monthly_operational_downtime.png")
@@ -79,7 +75,7 @@ def transition_matrix(rows, directory):
     image = ax.imshow(counts, cmap="Blues")
     ax.set_xticks(range(len(STATE_NAMES)), STATE_LABELS, rotation=25, ha="right")
     ax.set_yticks(range(len(STATE_NAMES)), STATE_LABELS)
-    ax.set(xlabel="Next observed state", ylabel="Previous observed state", title="Fleet state transitions")
+    ax.set(xlabel="Next state", ylabel="Previous state", title="Fleet state transitions")
     for i, row in enumerate(counts):
         for j, count in enumerate(row):
             color = "white" if image.norm(count) > 0.6 else "#273849"
@@ -110,13 +106,13 @@ def sensitivity_chart(rows, directory):
 
 
 def daily_patterns(days, correlations, directory):
-    labels = ("Coverage", "Production", "Operational\n downtime", "Alarms/hour", "Cartons/hour")
+    labels = ("Production", "Operational\n downtime", "Alarms/hour", "Cartons/hour")
     lookup = {(r["metric"], r["other_metric"]): r["pearson_r"] for r in correlations if r["equipment_id"] == "fleet"}
     matrix = np.array([[lookup.get((a, b)) for b in DAILY_METRICS] for a in DAILY_METRICS], dtype=float)
     fig, (hist, ax) = plt.subplots(1, 2, figsize=(11, 4.8), layout="constrained")
-    distribution = [r["operational_pct_observed"] for r in days if r["operational_pct_observed"] is not None]
+    distribution = [r["operational_pct"] for r in days if r["operational_pct"] is not None]
     hist.hist(distribution, bins=np.arange(0, 105, 5), color="#007C78", edgecolor="white")
-    hist.set(xlabel="Operational downtime (% of observed time)", ylabel="Machine-days", title="Daily distribution")
+    hist.set(xlabel="Operational downtime (% of machine time)", ylabel="Machine-days", title="Daily distribution")
     image = ax.imshow(matrix, cmap="RdBu_r", vmin=-1, vmax=1)
     ax.set_xticks(range(len(labels)), labels, rotation=35, ha="right")
     ax.set_yticks(range(len(labels)), labels)

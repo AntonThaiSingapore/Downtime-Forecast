@@ -10,31 +10,31 @@ Estimate near-term operational disruption risk for five packaging machines, `s_1
 
 | Input | Role |
 |---|---|
-| `data/raw/raw_data.csv` | Primary working snapshot for data engineering, features, labels, and replay. |
-| `data/raw/raw_data_original.csv` | Preserved original intervals for comparisons and source traceability. |
+| `data/raw/raw_data.csv` | Authoritative machine log for data engineering, features, labels, and replay. |
 | `data/raw/sequences_1h_data.csv` | Published hourly reference for exploratory comparisons. |
 | `SQL/calculate_output.sql` | Existing SQLite calculation of adjacent output-counter changes by machine. |
 | `SQL/clean_output_outliers.sql` | Existing SQLite audit and exclusion of reviewed counter discontinuities. |
 
-Use source interval timestamps with their recorded UTC offsets and an SGT calendar for presentation and replay. Preserve the original timestamp strings and row provenance. Use half-open intervals `[start, end)` and millisecond boundaries to count a duration once. Uncovered time and gap-filled idle marked `is_imputed=true` are Unknown as observations. Keep the historical flags and previous cleaning decisions traceable in processed results.
+Use source interval timestamps with their recorded UTC offsets and an SGT calendar for presentation and replay. Preserve the timestamp strings and working CSV line numbers. Use half-open intervals `[start, end)` and millisecond boundaries to count a duration once. Use the state in every row of `raw_data.csv`. The timeline includes the four remaining internal gaps as confirmed idle. An alarm, speed, or counter reading requires a value in the log.
 
 ## Forecast definition
 
-**Operational downtime = observed unscheduled downtime + observed performance loss.** Calculate the two component durations and the combined measure independently of the stored state names. Performance loss can include production at reduced performance. The combined duration measures time exposed to disruption. Carton loss is a separate quantity.
+**Operational downtime = unscheduled downtime + performance loss.** Calculate the two component durations and the combined measure independently of the stored state names. Performance loss can include production at reduced performance. The combined duration measures time exposed to disruption. Carton loss is a separate quantity.
 
-For a prediction time \(t\) and horizon \(H\), total the portions of the two states inside \([t,t+H)\). The target is **1** when the total reaches **600 seconds**, **0** for a fully observed window below that threshold, and **Unknown** when valid future state coverage is incomplete. Check the 60- and 120-minute windows independently. The contribution of an ongoing event begins at \(t\).
+For a prediction time \(t\) and horizon \(H\), total the portions of the two states inside \([t,t+H)\). For a fully classified window, the target is **1** when the total reaches **600 seconds** and **0** below that threshold. Use **Unknown** when the machine timeline provides only part of the future window. Check the 60- and 120-minute windows independently. The contribution of an ongoing event begins at \(t\).
 
-As a worked example, 360 seconds of unscheduled downtime plus 255 seconds of performance loss gives 615 seconds of operational downtime. In a fully observed window that is a positive label. The earlier downtime-only definition gives 360 seconds for the same window. Rebuild and compare the labels before evaluating models.
+As a worked example, 360 seconds of unscheduled downtime plus 255 seconds of performance loss gives 615 seconds of operational downtime. In a fully classified window that is a positive label. The earlier downtime-only definition gives 360 seconds for the same window. Rebuild and compare the labels before evaluating models.
 
 ## Prediction and validation design
 
-- Run scheduled forecasts at the quarter-hour and event forecasts on a machine state change or alarm activation, change, or clearance. Publish one forecast per machine and timestamp if triggers coincide.
-- Determine eligibility and features from observations available at the issue time. Future observation coverage decides whether the outcome can be scored.
+- Run scheduled forecasts at the quarter-hour and event forecasts on a machine state change or a change between recorded alarm values. Publish one forecast per machine and timestamp if triggers coincide.
+- Determine eligibility and features from evidence available at the issue time. A complete future window within the assigned partition is required to score an outcome.
 - Use separate horizon-specific labels and report model performance by machine, issue state, and trigger. Quantify missing-label selection bias and dependence between overlapping windows.
 - Use chronological splits with December 1–10, 2021 inside the independent test period. The planning baseline is training through August 2021, model comparison in September, probability calibration and alert-policy selection in October, and independent testing in November–December. Verify split suitability against the rebuilt examples and keep each label window inside its assigned split.
 - Build historical prevalence and persistence baselines. Compare logistic regression, random forest and one gradient-boosting model. Compare pooled and machine-specific models and alert cutoffs. Freeze the chosen models, preprocessing, calibration and alert cutoffs before independent testing.
 - Keep 10 minutes as the business threshold. Compare alternate durations of 5, 15, 20, and 30 minutes on validation. The alert cutoff is a separate probability setting selected with validation data.
 - Start with a compact feature set. Evaluate lookbacks of 15, 30, 60, 120, 180, 360, and 1,440 minutes in subsequent feature comparisons. Document units, time boundaries, source columns, missingness, and availability for each implemented feature.
+- The Stage 04 table contains historical inputs at each eligible machine and forecast origin. Use `equipment_id, origin_ms` to join to Stage 05 outcomes. The [feature dictionary](docs/FEATURE_DICTIONARY.md) describes the availability rules and calculated inputs.
 
 ## Portfolio application
 

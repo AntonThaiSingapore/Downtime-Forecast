@@ -19,22 +19,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REPORT = Path("outputs/data_quality/stage_01_workspace_check.json")
 MACHINES = ["s_1", "s_2", "s_3", "s_4", "s_5"]
 EXPECTED_INPUTS = {
-    "data/raw/raw_data_original.csv": {
-        "rows": 429_394,
-        "columns": 10,
-        "imputed_rows": 0,
-        "sha256": "b52561a399d714aa3b084520d6bf86d66c1d2f010fc8cbe1d85b2332806fcb72",
-    },
     "data/raw/raw_data.csv": {
         "rows": 431_106,
         "columns": 12,
-        "imputed_rows": 1_716,
         "sha256": "c5936792aba8cd819884b3ebea42838ab68eb683cdfa3900faaf0776bcbfedb2",
     },
     "data/raw/sequences_1h_data.csv": {
         "rows": 23_376,
         "columns": 164,
-        "imputed_rows": 0,
         "sha256": "3488092fa9ec552967f8851df25c1d51fefa60be21091d4bfca342ed4c002691",
     },
 }
@@ -47,7 +39,6 @@ def inspect_csv(path: Path) -> dict:
         fingerprint = hashlib.file_digest(source, "sha256").hexdigest()
 
     row_count = 0
-    imputed_count = 0
     machines = set()
     with path.open(newline="", encoding="utf-8-sig") as source:
         rows = csv.reader(source)
@@ -55,7 +46,6 @@ def inspect_csv(path: Path) -> dict:
         if len(set(header)) != len(header) or "equipment_ID" not in header:
             raise ValueError(f"{path.name}: expected unique columns including equipment_ID")
         machine_index = header.index("equipment_ID")
-        imputed_index = header.index("is_imputed") if "is_imputed" in header else None
 
         # The CSV header occupies line 1. The first data record is on line 2.
         for line, row in enumerate(rows, start=2):
@@ -63,18 +53,12 @@ def inspect_csv(path: Path) -> dict:
                 raise ValueError(f"{path.name} line {line}: expected {len(header)} fields, found {len(row)}")
             machines.add(row[machine_index])
             row_count += 1
-            if imputed_index is not None:
-                flag = row[imputed_index]
-                if flag not in {"true", "false"}:
-                    raise ValueError(f"{path.name} line {line}: invalid is_imputed value {flag!r}")
-                imputed_count += flag == "true"
 
     return {
         "rows": row_count,
         "columns": len(header),
         "column_names": header,
         "machines": sorted(machines),
-        "imputed_rows": imputed_count,
         "size_bytes": path.stat().st_size,
         "sha256": fingerprint,
     }
