@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 · Stage 05
+
+- Built one- and two-hour labels and partitioned the archived origins chronologically.
+- Audited label exclusions, overlap, and September sensitivity. Verified full label availability for the held-out December replay.
+- Reconciled all outcome rows with independent SQL and verified 34 tests. Added the target engineering lesson and practice queries.
+
 ## 2026-12-20 · Stage 04
 
 - Built scheduled and event-driven feature rows from the authoritative machine timeline.

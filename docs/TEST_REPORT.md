@@ -1,5 +1,19 @@
 # Test report
 
+## Stage 05 target engineering
+
+| Check | Result | Evidence |
+|---|---|---|
+| Prior stages and target boundary fixtures | Pass | 26 earlier tests and eight [target tests](../tests/test_target_engineering.py). |
+| Key reconciliation | Pass | An independent SQL set comparison matched every Stage 04 origin with both Stage 05 horizons. |
+| Full outcome reconciliation | Pass | Independent DuckDB interval totals matched all 1,471,060 rows for coverage, disruption components, binary outcome, split and status. |
+| Coverage and chronological splits | Pass | Integer millisecond coverage, exact threshold equality, partial horizons, ongoing events, exclusive split boundaries, and January origins verified. |
+| Replay outcomes | Pass | 13,587 complete test outcomes at each horizon and zero replay origins outside test. |
+| Worked verification and practice build | Pass | Six [practice queries](../SQL/stage_05_examples.sql) and a separate build with 1,247 validation origins and 2,494 outcomes. |
+| Model training and performance | Not Run | Stage 06 and subsequent validation. |
+
+Run `.venv/bin/python -m unittest discover -s tests -v` for all 34 tests. [Target audit](../outputs/data_quality/stage_05_target_audit.json), [target engineering lesson](../learning/08_TARGET_ENGINEERING.md)
+
 ## Stage 04 feature engineering
 
 | Check | Result | Evidence |
@@ -11,9 +25,9 @@
 | Real-machine worked example | Pass | Four [practice queries](../SQL/stage_04_examples.sql) reconciled 227.110 disruption seconds, 2,258 output cartons over 2,244.490 measured seconds, and the latest speed at the chosen origin. |
 | Replay feature origins | Pass | 960 scheduled or combined origins for each machine during December 1–10, with 13,587 total hybrid origins. |
 | Separate earlier date-range build | Pass | 501 origins and 71 columns with 15- and 60-minute basic lookbacks. |
-| Outcome labels and fitted models | Not Run | Assigned to Stages 05 and 06. |
+| Outcome labels and fitted models at the Stage 04 checkpoint | Not Run | Assigned to Stages 05 and 06. |
 
-The full build records its parameters, source fingerprint, key counts, and artifact hash in the [feature audit](../outputs/data_quality/stage_04_feature_audit.json). Run `.venv/bin/python -m unittest discover -s tests -v` to verify all 26 automated tests.
+The full build records its parameters, source fingerprint, key counts, and artifact hash in the [feature audit](../outputs/data_quality/stage_04_feature_audit.json). The Stage 04 test run passed 26 automated tests.
 
 ## Stage 03 exploratory data analysis
 

@@ -20,7 +20,7 @@ flowchart LR
 
 DuckDB is a database stored in a local file and queried with SQL. The Stage 02 database stores the equipment intervals and derives state, counter, and alarm views. Parquet stores the typed interval export for analysis. DBGate can open the file for independent SQL practice. [Database schema](DATABASE_SCHEMA.md), [SQL lesson](../learning/04_SQL_AND_DUCKDB.md)
 
-Stage 04 reads the same views and produces one Parquet feature row per eligible machine and forecast timestamp. The timestamp and machine ID are the join key for the future outcomes in Stage 05. [Feature dictionary](FEATURE_DICTIONARY.md), [feature lesson](../learning/07_FEATURE_ENGINEERING.md)
+Stage 04 produces one historical feature row per eligible machine and forecast timestamp. Stage 05 keeps two separate future outcomes for each key, with split and outcome status. Each model's dataset joins one horizon to its historical inputs. [Feature dictionary](FEATURE_DICTIONARY.md), [target lesson](../learning/08_TARGET_ENGINEERING.md)
 
 The ML pipeline runs on the local computer. Training uses earlier periods. A frozen model produces the historical prediction and explanation files. The dashboard reads those compact files and reproduces the two forecast triggers as its clock advances. For example, an alarm logged at 10:17 can update its machine before the regular 10:30 forecast.
 
@@ -36,13 +36,13 @@ Create folders when their stage has a useful file for them.
 |---|---|---|
 | `data/raw/` | Authoritative machine log and hourly reference. | Present |
 | `data/processed/` | Validated and derived data produced from the raw inputs. | Present |
-| `data/features/` | Point-in-time features and future forecast labels in reproducible datasets. | Features present from Stage 04 |
+| `data/features/` | Point-in-time features and future forecast labels in reproducible datasets. | Stages 04–05 present |
 | `data/database/` | Local DuckDB database for DBGate and SQL inspection. | Present |
 | `SQL/` | Readable SQL queries, including the existing SQLite cleanup scripts. | Present |
 | `src/` | Python code, starting with the workspace check. | Present |
 | `src/data_engineering/` | CSV ingestion, timestamp conversion, state intervals, and counter processing. | Present |
 | `src/eda/` | Read-only aggregate SQL, exploratory windows, statistics and chart generation. | Present |
-| `src/feature_engineering/` | Historical rolling features and future target construction. | Feature build present from Stage 04 |
+| `src/feature_engineering/` | Historical rolling features and future target construction. | Stages 04–05 present |
 | `src/machine_learning/` | Model training, calibration, comparisons, and evaluation. | Stages 06–07 |
 | `src/explainability/` and `src/anomaly_detection/` | Feature contribution and unusual-pattern calculations. | Stage 08 |
 | `src/copilot/` | Evidence retrieval and reusable analytical tools. | Stage 11 |
@@ -50,7 +50,8 @@ Create folders when their stage has a useful file for them.
 | `models/` | Versioned trained models and associated preprocessing. | Stage 06 |
 | `outputs/data_quality/` | Workspace and data integrity reports. | Present |
 | `outputs/eda/`, `outputs/charts/`, `outputs/reports/` | Measured analyses, visuals and project reports. | Present from Stage 03 |
-| `outputs/predictions/`, `outputs/evaluation/` | Predictions, error analysis and measured model results. | Stages 06–07 |
+| `outputs/evaluation/` | Target availability, duration sensitivity, and later model evaluation. | Stage 05 tables present |
+| `outputs/predictions/` | Fitted model predictions. | Stages 06–07 |
 | `outputs/shap/`, `outputs/anomaly/` | Explanations and anomaly outputs. | Stage 08 |
 | `outputs/replay/` | Versioned compact data prepared for the historical demo. | Stage 10 |
 | `web/` | Next.js dashboard, replay interface, and API routes. | Stages 09–11 |

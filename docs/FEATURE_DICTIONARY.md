@@ -11,7 +11,7 @@ The [feature table](../data/features/stage_04_features.parquet) has one row per 
 | `origin_sgt` | The same time in Singapore time. For example, 16:45 UTC on January 1 becomes 00:45 SGT on January 2. |
 | `trigger_type` | `scheduled`, `event`, or `both`. The 15-minute grid and the machine's state or recorded alarm changes supply the candidate times. Use this field to compare forecast cohorts. |
 
-A row is eligible when the machine has a known state at time \(t\). The origin can be close to the end of the available timeline. Stage 05 will determine outcome availability for each future horizon. In this historical replay, the authoritative interval's state and alarm are available at its start, and a measurement from a completed interval is available at its end. [Origin code](../src/feature_engineering/state_features.py#L18), [measurement queries](../src/feature_engineering/build_features.py#L27)
+A row is eligible when the machine has a known state at time \(t\). The origin can be close to the end of the available timeline. Stage 05 records outcome availability separately for each horizon. In this historical replay, the authoritative interval's state and alarm are available at its start, and a measurement from a completed interval is available at its end. [Origin code](../src/feature_engineering/state_features.py#L18), [target lesson](../learning/08_TARGET_ENGINEERING.md)
 
 ## Current state and recency
 

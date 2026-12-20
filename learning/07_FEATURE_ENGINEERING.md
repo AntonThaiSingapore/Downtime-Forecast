@@ -144,4 +144,4 @@ You should be able to trace one row to its machine timeline, reconstruct a durat
 
 ## 13. What is the next step?
 
-Stage 05 joins the features to independently constructed one- and two-hour outcomes by machine and forecast time. It will apply the 600-second target and check each future window against its chronological partition. Review this feature stage before approving that work.
+Stage 05 constructs one- and two-hour outcomes at the same machine and forecast keys. The [target lesson](08_TARGET_ENGINEERING.md) shows how to join one horizon and verify the 600-second target and chronological boundaries.

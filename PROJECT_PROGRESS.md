@@ -2,7 +2,7 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-**Stage 04 complete on 2026-12-20. Stage 05 awaits Anton's confirmation.**
+**Stage 05 complete on 2026-12-20. Stage 06 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
@@ -10,7 +10,7 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 02 | Data engineering and DuckDB | **Complete.** Built the local database, typed Parquet, audit, six new tests, and eight verified SQL examples. |
 | 03 | Exploratory data analysis | **Complete.** Rebuilt eleven tables, six charts, and the pre-test target comparison using the authoritative machine timeline. Eight analytical tests pass. |
 | 04 | Feature engineering | **Complete.** Verified 735,530 forecast origins, 146 columns, seven basic lookbacks, a feature dictionary, and an independent SQL walkthrough. |
-| 05 | Forecast target engineering | Pending. Rebuild both horizon labels using combined operational downtime. |
+| 05 | Forecast target engineering | **Complete.** Verified 1,471,060 outcome rows, chronological splits, September sensitivity, and complete replay labels for both horizons. |
 | 06 | Machine Learning training | Pending. Fit baselines and candidate models after feature and target verification. |
 | 07 | Model validation and comparison | Pending. Select and freeze the model, calibration, and alert policy before independent testing. |
 | 08 | Explainable AI and anomaly detection | Pending. Produce model explanations and separate unusual-pattern scores. |
@@ -80,7 +80,6 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 - **Outputs.** [Feature Parquet](data/features/stage_04_features.parquet), [feature audit](outputs/data_quality/stage_04_feature_audit.json), and [output register](OUTPUT_FILE_REGISTER.md).
 - **Decisions.** Aggregate state and event history over 15, 30, 60, 120, 180, 360, and 1,440 minutes. Use a configurable 60-minute detailed window and a 30-minute half-life for speed smoothing. Keep features missing when their required history or measurements are unavailable.
 - **Learning.** Recreate the `s_1` 00:45 SGT row and practise reducing the lookback list. [Stage 04 lesson](learning/07_FEATURE_ENGINEERING.md), [feature dictionary](docs/FEATURE_DICTIONARY.md)
-- **Next step.** After review, construct one- and two-hour labels and chronological partitions in Stage 05. Keep the December 1–10 replay origins in the independent test partition.
 
 | Stage 04 check | Result | Evidence |
 |---|---|---|
@@ -89,3 +88,21 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | Availability, missing values, and future-record edits | Pass | Eight Stage 04 tests and 18 earlier tests |
 | Separate build with two lookbacks | Pass | 501 origins and 71 columns for one SGT day |
 | Stage 03 window regressions | Pass | Both published EDA target tables reproduced |
+
+## Stage 05 handoff
+
+- **Completed work.** Constructed one- and two-hour targets from the authoritative timeline using accumulated unscheduled downtime and performance loss at the inclusive 600-second cutoff. Kept two outcome rows for each of the 735,530 Stage 04 forecast origins.
+- **Splits and exclusions.** Training ends August 31, validation uses September, calibration uses October, and testing uses November–December 2021 SGT. Every December 1–10 replay origin has both labels in test. The in-study exclusions are 165 one-hour and 378 two-hour outcomes. Another 990 January origins have an outside-study status for both horizons.
+- **Target comparison.** September positive shares at 10 minutes are 14.94% and 28.71% for downtime only and 50.16% and 66.67% for the combined outcome at one hour and two hours respectively. [Sensitivity CSV](outputs/evaluation/stage_05_label_sensitivity.csv)
+- **Code.** [Target runner](src/feature_engineering/build_targets.py), [window and split rules](src/feature_engineering/target_windows.py), [audit SQL](SQL/stage_05_audit.sql), and [practice SQL](SQL/stage_05_examples.sql).
+- **Outputs.** [Target Parquet](data/features/stage_05_targets.parquet), [label counts](outputs/evaluation/stage_05_label_counts.csv), [target audit](outputs/data_quality/stage_05_target_audit.json), and [output register](OUTPUT_FILE_REGISTER.md).
+- **Learning.** [Stage 05 lesson](learning/08_TARGET_ENGINEERING.md) explains the target math, gives six SQL checks, and includes exercises and interview questions.
+- **Next step.** After review, fit the Stage 06 baselines and candidate models. Join a single labeled horizon to Stage 04 by machine and origin and select the historical feature columns explicitly.
+
+| Stage 05 check | Result | Evidence |
+|---|---|---|
+| Full build and origin join | Pass | All 735,530 keys have one row per horizon |
+| Independent SQL outcome reconciliation | Pass | All 1,471,060 rows matched for split, coverage, components, target, and status |
+| Target cutoff, incomplete time, split boundaries, source integrity | Pass | Eight Stage 05 tests and 26 earlier tests |
+| Separate one-day validation build | Pass | 1,247 origins, 2,494 outcomes, and 49/115 boundary exclusions |
+| Replay placement and availability | Pass | All 13,587 origins have both labels in test |

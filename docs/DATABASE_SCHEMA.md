@@ -15,6 +15,7 @@ erDiagram
     ALARM_EVENTS o|--|{ MACHINE_STATES : "adjacent intervals with the same active alarm"
     MACHINE_SUMMARY ||--|{ MACHINE_STATES : "equipment_id"
     MACHINE_SUMMARY ||--o{ STAGE_04_FEATURES : "equipment_id"
+    STAGE_04_FEATURES ||--|{ STAGE_05_TARGETS : "machine and origin"
 ```
 
 | Object | Kind | One row represents | Key and relationship |
@@ -29,6 +30,7 @@ erDiagram
 | `production_counters` | View | The current reading and its preceding same-machine reading | Logical key `csv_line`. Includes signed source changes, quality, and reliable deltas. |
 | `machine_summary` | View | One machine's exposure and state durations | Logical key `equipment_id`. Sums the disjoint state intervals. |
 | `stage_04_features.parquet` | Local Parquet | One eligible forecast origin and its historical inputs | Unique key `equipment_id, origin_ms`. `origin_sgt` is the Singapore-time display value. |
+| `stage_05_targets.parquet` | Local Parquet | One future horizon for an eligible forecast origin | Unique key `equipment_id, origin_ms, horizon_minutes`. Each Stage 04 key has one row at each horizon. |
 
 A **primary key** uniquely identifies a row. For example, working CSV line 38 can appear once in `validated_intervals`, even when it shares a timestamp with a different machine. A **logical key** identifies rows produced by a view. The build checks that the timeline is contiguous and its state durations sum to machine time.
 
@@ -39,4 +41,4 @@ A **primary key** uniquely identifies a row. For example, working CSV line 38 ca
 - `overlap_ms` returns the duration where an interval and a requested window intersect. Operational downtime sums the overlaps from `downtime` and `performance_loss`.
 - The archive spans describe completed records. For a model at timestamp \(t\), use the observed prefix and clip durations to \(t\). The completed alarm-episode end is retrospective. `available_at_ms` for reliable counter changes is the current interval's closure, an explicit conservative assumption because the source has no ingestion timestamps.
 
-The [data dictionary](DATA_DICTIONARY.md) describes source units and missing values. The [feature dictionary](FEATURE_DICTIONARY.md) defines the generated Parquet columns. The [SQL lesson](../learning/04_SQL_AND_DUCKDB.md) shows how to inspect actual rows and joins.
+The [data dictionary](DATA_DICTIONARY.md) describes source units and missing values. The [feature dictionary](FEATURE_DICTIONARY.md) defines the historical Parquet columns. The [target lesson](../learning/08_TARGET_ENGINEERING.md) describes the future outcome columns and the SQL join.
