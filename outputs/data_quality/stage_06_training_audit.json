@@ -1,0 +1,480 @@
+{
+  "project": "Downtime Risk and Performance Loss Forecast",
+  "stage": "06",
+  "integrity": "Pass",
+  "generated_at_utc": "2026-12-20T14:49:08+00:00",
+  "elapsed_seconds": 116.236,
+  "input_sha256": {
+    "data/features/stage_04_features.parquet": "627ec7e61d597dddabc27ef36d782b63c70db33794a162270cea197ffc287baa",
+    "data/features/stage_05_targets.parquet": "65bb7646136adaceada62a0e468124b9b08c2f83fac14591daed59e73643dcab"
+  },
+  "packages": {
+    "duckdb": "1.5.6",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0",
+    "xgboost": "3.2.0"
+  },
+  "train_split": "train",
+  "comparison_split": "validation",
+  "horizon_minutes": [
+    60,
+    120
+  ],
+  "duration_threshold_ms": 600000,
+  "historical_features": [
+    "current_state",
+    "state_elapsed_seconds",
+    "unscheduled_downtime_seconds_15m",
+    "performance_loss_seconds_15m",
+    "unscheduled_downtime_seconds_60m",
+    "performance_loss_seconds_60m",
+    "downtime_start_count_60m",
+    "alarm_activation_count_60m",
+    "output_cartons_per_hour_60m",
+    "counter_measured_seconds_60m",
+    "latest_reported_speed",
+    "latest_speed_age_seconds"
+  ],
+  "seed": 42,
+  "threads": 4,
+  "settings": {
+    "logistic_regression": {
+      "C": 1.0,
+      "max_iter": 400,
+      "solver": "lbfgs"
+    },
+    "random_forest": {
+      "n_estimators": 80,
+      "max_depth": 12,
+      "min_samples_leaf": 50,
+      "max_samples": 0.6,
+      "max_features": "sqrt"
+    },
+    "xgboost": {
+      "n_estimators": 160,
+      "learning_rate": 0.05,
+      "max_depth": 5,
+      "min_child_weight": 16,
+      "subsample": 0.85,
+      "colsample_bytree": 0.9,
+      "reg_lambda": 2.0,
+      "tree_method": "hist",
+      "device": "cpu",
+      "eval_metric": "logloss"
+    }
+  },
+  "runs": [
+    {
+      "horizon_minutes": 60,
+      "train_origins": 572207,
+      "train_positive": 264598,
+      "validation_origins": 37996,
+      "validation_positive": 19057,
+      "baselines": {
+        "prevalence": 0.4624165730233989,
+        "persistence": {
+          "below_10_minutes": {
+            "training_origins": 304459,
+            "positive": 73846,
+            "probability": 0.24254825772928373
+          },
+          "at_least_10_minutes": {
+            "training_origins": 267697,
+            "positive": 190737,
+            "probability": 0.7125107864488582
+          },
+          "unavailable": {
+            "training_origins": 51,
+            "positive": 15,
+            "probability": 0.29411764705882354
+          }
+        }
+      },
+      "reload_check_origins": 15,
+      "fits": [
+        {
+          "algorithm": "logistic_regression",
+          "scope": "pooled",
+          "rows": 572207,
+          "fit_seconds": 4.124,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "pooled_with_machine",
+          "rows": 572207,
+          "fit_seconds": 4.016,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_1",
+          "rows": 161771,
+          "fit_seconds": 0.767,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_2",
+          "rows": 97118,
+          "fit_seconds": 0.283,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_3",
+          "rows": 55263,
+          "fit_seconds": 0.907,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_4",
+          "rows": 124407,
+          "fit_seconds": 1.022,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_5",
+          "rows": 133648,
+          "fit_seconds": 0.756,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "pooled",
+          "rows": 572207,
+          "fit_seconds": 12.061,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "pooled_with_machine",
+          "rows": 572207,
+          "fit_seconds": 11.285,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_1",
+          "rows": 161771,
+          "fit_seconds": 2.453,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_2",
+          "rows": 97118,
+          "fit_seconds": 1.371,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_3",
+          "rows": 55263,
+          "fit_seconds": 0.581,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_4",
+          "rows": 124407,
+          "fit_seconds": 1.565,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_5",
+          "rows": 133648,
+          "fit_seconds": 1.76,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "pooled",
+          "rows": 572207,
+          "fit_seconds": 3.689,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "pooled_with_machine",
+          "rows": 572207,
+          "fit_seconds": 3.816,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_1",
+          "rows": 161771,
+          "fit_seconds": 0.864,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_2",
+          "rows": 97118,
+          "fit_seconds": 0.544,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_3",
+          "rows": 55263,
+          "fit_seconds": 0.354,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_4",
+          "rows": 124407,
+          "fit_seconds": 0.746,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_5",
+          "rows": 133648,
+          "fit_seconds": 0.779,
+          "convergence_warnings": []
+        }
+      ]
+    },
+    {
+      "horizon_minutes": 120,
+      "train_origins": 572179,
+      "train_positive": 345652,
+      "validation_origins": 37930,
+      "validation_positive": 25289,
+      "baselines": {
+        "prevalence": 0.6040976687365317,
+        "persistence": {
+          "below_10_minutes": {
+            "training_origins": 225487,
+            "positive": 57866,
+            "probability": 0.2566267678402746
+          },
+          "at_least_10_minutes": {
+            "training_origins": 346588,
+            "positive": 287751,
+            "probability": 0.8302393620090713
+          },
+          "unavailable": {
+            "training_origins": 104,
+            "positive": 35,
+            "probability": 0.33653846153846156
+          }
+        }
+      },
+      "reload_check_origins": 15,
+      "fits": [
+        {
+          "algorithm": "logistic_regression",
+          "scope": "pooled",
+          "rows": 572179,
+          "fit_seconds": 1.796,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "pooled_with_machine",
+          "rows": 572179,
+          "fit_seconds": 2.359,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_1",
+          "rows": 161765,
+          "fit_seconds": 0.473,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_2",
+          "rows": 97114,
+          "fit_seconds": 0.238,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_3",
+          "rows": 55256,
+          "fit_seconds": 0.2,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_4",
+          "rows": 124400,
+          "fit_seconds": 0.362,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "logistic_regression",
+          "scope": "per_machine",
+          "equipment_id": "s_5",
+          "rows": 133644,
+          "fit_seconds": 0.486,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "pooled",
+          "rows": 572179,
+          "fit_seconds": 12.865,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "pooled_with_machine",
+          "rows": 572179,
+          "fit_seconds": 12.099,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_1",
+          "rows": 161765,
+          "fit_seconds": 2.596,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_2",
+          "rows": 97114,
+          "fit_seconds": 1.437,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_3",
+          "rows": 55256,
+          "fit_seconds": 0.567,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_4",
+          "rows": 124400,
+          "fit_seconds": 1.522,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "random_forest",
+          "scope": "per_machine",
+          "equipment_id": "s_5",
+          "rows": 133644,
+          "fit_seconds": 1.769,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "pooled",
+          "rows": 572179,
+          "fit_seconds": 3.42,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "pooled_with_machine",
+          "rows": 572179,
+          "fit_seconds": 3.819,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_1",
+          "rows": 161765,
+          "fit_seconds": 0.921,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_2",
+          "rows": 97114,
+          "fit_seconds": 0.635,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_3",
+          "rows": 55256,
+          "fit_seconds": 0.33,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_4",
+          "rows": 124400,
+          "fit_seconds": 0.657,
+          "convergence_warnings": []
+        },
+        {
+          "algorithm": "xgboost",
+          "scope": "per_machine",
+          "equipment_id": "s_5",
+          "rows": 133644,
+          "fit_seconds": 0.709,
+          "convergence_warnings": []
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "models/stage_06/stage_06_models_60m.joblib": {
+      "fitted_pipelines": 21,
+      "size_bytes": 16082256,
+      "sha256": "9075c3587badd611288bd709e043698f78887300c52cf6c2b8dd1872fea2db70"
+    },
+    "models/stage_06/stage_06_models_120m.joblib": {
+      "fitted_pipelines": 21,
+      "size_bytes": 14791692,
+      "sha256": "6f2b9bb2fcde9b68b2faf1d0ae81ddefd4ed0f0d92b07ce79a7b33be06b0b5f2"
+    },
+    "outputs/predictions/stage_06_validation_predictions.parquet": {
+      "rows": 835186,
+      "columns": 10,
+      "size_bytes": 5865818,
+      "sha256": "b5fd7acff46d734f0cabf3dec39dcd531a5a93a31062d173565fdf42c5e6aed9"
+    },
+    "outputs/evaluation/stage_06_validation_metrics.csv": {
+      "rows": 330,
+      "columns": 12,
+      "size_bytes": 50384,
+      "sha256": "ed181edef4e57cdd8cf5542d65c6eb37081b3a091e7b24bcd8009cbe082b2b43"
+    }
+  }
+}

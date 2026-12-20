@@ -2,6 +2,18 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Stage 06 generated outputs
+
+Generated **2026-12-20 14:49:08 UTC** from the Stage 04 feature table and Stage 05 target table. Run `.venv/bin/python -m src.machine_learning.train_models` from the project folder. The [runner](src/machine_learning/train_models.py) fits through August and scores September using the [candidate settings](src/machine_learning/candidate_models.py).
+
+| Filename and location | Format and dimensions | Bytes at generation | Purpose and how to open | Deployment use |
+|---|---|---:|---|---|
+| [stage_06_models_60m.joblib](models/stage_06/stage_06_models_60m.joblib) | Joblib, 21 pipelines and 2 benchmarks | 16,082,256 | Fitted one-hour models, preprocessing and training rates. Inspect with the [Python lesson](learning/09_MODEL_TRAINING.md). | Local candidates for Stage 07. |
+| [stage_06_models_120m.joblib](models/stage_06/stage_06_models_120m.joblib) | Joblib, 21 pipelines and 2 benchmarks | 14,791,692 | Fitted two-hour models, preprocessing and training rates. Inspect with the Python lesson. | Local candidates for Stage 07. |
+| [stage_06_validation_predictions.parquet](outputs/predictions/stage_06_validation_predictions.parquet) | Zstandard Parquet, 835,186 × 10 | 5,865,818 | September probabilities, outcomes and forecast keys. Query with DuckDB and the [practice SQL](SQL/stage_06_examples.sql). | Local validation input. |
+| [stage_06_validation_metrics.csv](outputs/evaluation/stage_06_validation_metrics.csv) | CSV, 330 × 12 | 50,384 | Candidate scores by horizon, fleet, machine, trigger and issue state. Open in VS Code or DuckDB. | Local comparison evidence. |
+| [stage_06_training_audit.json](outputs/data_quality/stage_06_training_audit.json) | JSON, 17 top-level fields | 13,339 | Input and output fingerprints, fitted pipeline counts, baselines, package versions and training settings. Open in VS Code. | Local reproducibility evidence. |
+
 ## Stage 05 generated outputs
 
 Generated **2026-12-20 09:38:48 UTC** from the Stage 04 origin keys and Stage 02 machine-state timeline. Run `.venv/bin/python -m src.feature_engineering.build_targets` from the project folder. The [runner](src/feature_engineering/build_targets.py) uses the [window and split rules](src/feature_engineering/target_windows.py) and [audit SQL](SQL/stage_05_audit.sql).
@@ -92,6 +104,7 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [SQL/stage_02_examples.sql](SQL/stage_02_examples.sql) | Eight checked queries against the generated database. | VS Code and DbGate or DuckDB Python |
 | [SQL/stage_04_examples.sql](SQL/stage_04_examples.sql) | Inspect a feature row and reconcile its state durations, counter brackets and recent speed. | VS Code and DuckDB |
 | [SQL/stage_05_audit.sql](SQL/stage_05_audit.sql) and [SQL/stage_05_examples.sql](SQL/stage_05_examples.sql) | Aggregate outcome counts and check actual labels, split boundaries and the feature join. | VS Code and DuckDB |
+| [SQL/stage_06_examples.sql](SQL/stage_06_examples.sql) | Recompute both benchmarks, inspect an actual forecast, and verify probability error. | VS Code and DuckDB |
 | [learning/00_LEARNING_GUIDE.md](learning/00_LEARNING_GUIDE.md) | Stage roadmap and independent competency checks. | VS Code Markdown Preview |
 | [learning/01_PROJECT_SETUP.md](learning/01_PROJECT_SETUP.md) | Setup commands, walkthrough, exercises, and interview questions. | VS Code Markdown Preview |
 | [docs/APPLICATION_ARCHITECTURE.md](docs/APPLICATION_ARCHITECTURE.md) | Planned architecture and folder map. | VS Code Markdown Preview |
@@ -100,7 +113,8 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [learning/05_DATA_ENGINEERING.md](learning/05_DATA_ENGINEERING.md) | Python build walkthrough, commands, calculations, and exercises. | VS Code Markdown Preview |
 | [learning/07_FEATURE_ENGINEERING.md](learning/07_FEATURE_ENGINEERING.md) and [docs/FEATURE_DICTIONARY.md](docs/FEATURE_DICTIONARY.md) | Feature math, source fields, point-in-time availability, practice commands, and interview exercises. | VS Code Markdown Preview |
 | [learning/08_TARGET_ENGINEERING.md](learning/08_TARGET_ENGINEERING.md) | Target math, measured splits, exclusion audit, practice commands, and interview questions. | VS Code Markdown Preview |
+| [learning/09_MODEL_TRAINING.md](learning/09_MODEL_TRAINING.md) | Benchmark and classifier math, measured September comparisons, practice commands, and interview questions. | VS Code Markdown Preview |
 | [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) and [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) | Data relationships, keys, fields, units, and provenance. | VS Code Markdown Preview |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Verified Stage 02 tests and outstanding GUI check. | VS Code Markdown Preview |
 
-Model files, replay assets, application files, and deployment files will be added as they are produced and verified.
+Replay assets, application files, and deployment files will be added as they are produced and verified.

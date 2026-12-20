@@ -6,7 +6,7 @@ This project studies the next-hour and next-two-hour risk of operational disrupt
 
 ## Current milestone
 
-Stage 05 generated 1,471,060 one- and two-hour outcome rows from 735,530 forecast times. All 34 tests pass. Start with the [target engineering lesson](learning/08_TARGET_ENGINEERING.md) and [target audit](outputs/data_quality/stage_05_target_audit.json). See the [learning roadmap](learning/00_LEARNING_GUIDE.md), [progress tracker](PROJECT_PROGRESS.md), and [output register](OUTPUT_FILE_REGISTER.md).
+Stage 06 fitted the first one- and two-hour model candidates and checked their September results against prevalence and persistence benchmarks. All 40 tests pass. Start with the [model training lesson](learning/09_MODEL_TRAINING.md) and [validation metrics](outputs/evaluation/stage_06_validation_metrics.csv). See the [learning roadmap](learning/00_LEARNING_GUIDE.md), [progress tracker](PROJECT_PROGRESS.md), and [output register](OUTPUT_FILE_REGISTER.md).
 
 ## Rebuild the data and explore it
 
@@ -20,16 +20,17 @@ python -m venv .venv
 .venv/bin/python -m src.eda.run_eda
 .venv/bin/python -m src.feature_engineering.build_features
 .venv/bin/python -m src.feature_engineering.build_targets
+.venv/bin/python -m src.machine_learning.train_models
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Use Python 3.14.6 with the versions pinned in the requirements. Stage 03 explores data before 2021-11-01 00:00 SGT. Stage 04 builds as-of inputs from the archive. Stage 05 reads their origin keys and measures outcomes from the Stage 02 timeline inside the chronological splits. [Command walkthrough and expected output](learning/08_TARGET_ENGINEERING.md)
+Use Python 3.14.6 with the versions pinned in the requirements. Stage 03 explores data before November 2021. Stages 04 and 05 build historical inputs and future outcome labels. Stage 06 joins the approved inputs and outcomes, trains through August, and scores September. [Command walkthrough and expected output](learning/09_MODEL_TRAINING.md)
 
 ## Data and architecture
 
 The authoritative log is `data/raw/raw_data.csv`. The published hourly CSV is used for reference. The model target combines unscheduled downtime and performance loss within each future window. [Project specification](PROJECT_SPEC.md), [data quality findings](docs/DATA_QUALITY_REPORT.md)
 
-The current pipeline imports the CSVs into DuckDB and exports typed intervals, point-in-time features, and future outcome labels to Parquet. Later stages add validated forecasts and evidence files for the historical replay and Copilot. [Database schema](docs/DATABASE_SCHEMA.md), [architecture and folder map](docs/APPLICATION_ARCHITECTURE.md)
+The local pipeline imports the CSVs into DuckDB, exports features and outcomes to Parquet, and builds candidate model bundles. Stage 07 calibrates and evaluates the chosen forecasts before replay and Copilot evidence is produced. [Database schema](docs/DATABASE_SCHEMA.md), [architecture and folder map](docs/APPLICATION_ARCHITECTURE.md)
 
 ## Dataset credit
 

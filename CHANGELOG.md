@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 · Stage 06
+
+- Fitted prevalence and persistence benchmarks, logistic regression, random forests, and XGBoost on the approved training split.
+- Compared pooled, machine-aware pooled, and separate machine models on September and saved the fitted pipelines.
+- Reconciled all validation keys, model reload checks, and fleet ranking and probability metrics. Added the model training lesson and six tests.
+
 ## 2026-12-20 · Stage 05
 
 - Built one- and two-hour labels and partitioned the archived origins chronologically.

@@ -2,7 +2,7 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-**Stage 05 complete on 2026-12-20. Stage 06 awaits Anton's confirmation.**
+**Stage 06 complete on 2026-12-20. Stage 07 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
@@ -11,7 +11,7 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 03 | Exploratory data analysis | **Complete.** Rebuilt eleven tables, six charts, and the pre-test target comparison using the authoritative machine timeline. Eight analytical tests pass. |
 | 04 | Feature engineering | **Complete.** Verified 735,530 forecast origins, 146 columns, seven basic lookbacks, a feature dictionary, and an independent SQL walkthrough. |
 | 05 | Forecast target engineering | **Complete.** Verified 1,471,060 outcome rows, chronological splits, September sensitivity, and complete replay labels for both horizons. |
-| 06 | Machine Learning training | Pending. Fit baselines and candidate models after feature and target verification. |
+| 06 | Machine Learning training | **Complete.** Fitted two benchmark rules and 42 classifier pipelines. Verified September predictions and metrics for both horizons. |
 | 07 | Model validation and comparison | Pending. Select and freeze the model, calibration, and alert policy before independent testing. |
 | 08 | Explainable AI and anomaly detection | Pending. Produce model explanations and separate unusual-pattern scores. |
 | 09 | Dashboard development | Pending. Develop the desktop-first site using verified artifacts. |
@@ -97,7 +97,6 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 - **Code.** [Target runner](src/feature_engineering/build_targets.py), [window and split rules](src/feature_engineering/target_windows.py), [audit SQL](SQL/stage_05_audit.sql), and [practice SQL](SQL/stage_05_examples.sql).
 - **Outputs.** [Target Parquet](data/features/stage_05_targets.parquet), [label counts](outputs/evaluation/stage_05_label_counts.csv), [target audit](outputs/data_quality/stage_05_target_audit.json), and [output register](OUTPUT_FILE_REGISTER.md).
 - **Learning.** [Stage 05 lesson](learning/08_TARGET_ENGINEERING.md) explains the target math, gives six SQL checks, and includes exercises and interview questions.
-- **Next step.** After review, fit the Stage 06 baselines and candidate models. Join a single labeled horizon to Stage 04 by machine and origin and select the historical feature columns explicitly.
 
 | Stage 05 check | Result | Evidence |
 |---|---|---|
@@ -106,3 +105,20 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | Target cutoff, incomplete time, split boundaries, source integrity | Pass | Eight Stage 05 tests and 26 earlier tests |
 | Separate one-day validation build | Pass | 1,247 origins, 2,494 outcomes, and 49/115 boundary exclusions |
 | Replay placement and availability | Pass | All 13,587 origins have both labels in test |
+
+## Stage 06 handoff
+
+- **Completed work.** Fitted historical prevalence and persistence benchmarks and logistic regression, random forest, and XGBoost. Each family was fitted as a fleet model, a fleet model with machine ID, and five separate machine models for each horizon.
+- **Data and decisions.** Used 12 historical fields, fitted preprocessing through August, and compared fixed candidates on September's 37,996 one-hour and 37,930 two-hour labeled origins. The project environment uses local scikit-learn and XGBoost installations because the package index was unreachable. The XGBoost fits use CPU.
+- **Measured result.** The best September average precision was 0.7766 for the one-hour pooled random forest with machine ID and 0.9001 for the two-hour separate XGBoost models. The lowest one-hour Brier score was 0.1707 for the separate random forests. [Validation metrics](outputs/evaluation/stage_06_validation_metrics.csv)
+- **Code.** [Runner](src/machine_learning/train_models.py), [development data](src/machine_learning/training_data.py), [candidate models](src/machine_learning/candidate_models.py), [metrics](src/machine_learning/validation_metrics.py), and [SQL checks](SQL/stage_06_examples.sql).
+- **Outputs.** [60-minute bundle](models/stage_06/stage_06_models_60m.joblib), [120-minute bundle](models/stage_06/stage_06_models_120m.joblib), [September probabilities](outputs/predictions/stage_06_validation_predictions.parquet), and [audit](outputs/data_quality/stage_06_training_audit.json).
+- **Learning.** The [model training lesson](learning/09_MODEL_TRAINING.md) explains the algorithms, shares a worked logistic prediction and includes practice exercises and interview questions.
+- **Next step.** After review, select candidates, use October to calibrate and set the policy, then freeze the models and alert rules for the independent November–December test.
+
+| Stage 06 check | Result | Evidence |
+|---|---|---|
+| Training input and preprocessing checks | Pass | Six Stage 06 tests and 34 earlier tests |
+| Full run and saved pipeline reload | Pass | 42 fitted pipelines and reproduced scores on 15 validation origins per horizon |
+| September keys and independent metric calculations | Pass | Every labeled origin has 11 scores. SQL matched average precision and Brier scores for all 22 horizon–candidate pairs |
+| Separate 60-minute logistic practice run | Pass | Seven fitted pipelines and 189,980 validation scores |

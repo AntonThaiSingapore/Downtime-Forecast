@@ -18,3 +18,4 @@ data/processed/
 data/features/
 data/database/
 models/
+outputs/predictions/stage_06_validation_predictions.parquet

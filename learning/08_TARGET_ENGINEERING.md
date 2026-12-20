@@ -176,4 +176,4 @@ You should be able to construct a future target by clipping and summing machine 
 
 ## 13. What is the next step?
 
-Stage 06 will fit historical prevalence and persistence baselines and train candidate classifiers with the chronological partitions in place. Review this stage and confirm before model training begins.
+Stage 06 fits prevalence and persistence benchmarks and candidate classifiers using the chronological partitions. The [model training lesson](09_MODEL_TRAINING.md) shows how to build them and reproduce the September comparison.

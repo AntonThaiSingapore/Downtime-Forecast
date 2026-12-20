@@ -4,3 +4,11 @@ duckdb==1.5.6
 # Stage 03 uses NumPy for window calculations and Matplotlib for charts.
 numpy==2.5.1
 matplotlib==3.11.1
+
+# Stage 06 uses pandas for model inputs and CPU classifiers for validation.
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+xgboost==3.2.0

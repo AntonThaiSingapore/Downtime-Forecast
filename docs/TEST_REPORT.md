@@ -1,5 +1,19 @@
 # Test report
 
+## Stage 06 model training
+
+| Check | Result | Evidence |
+|---|---|---|
+| Prior stages and model training fixtures | Pass | 34 earlier tests and six [training tests](../tests/test_model_training.py) for chronological inputs, preprocessing, benchmark calculations, routing and metrics. |
+| Model package compatibility | Pass | The WSL project interpreter fitted a small example with scikit-learn and XGBoost. `pip check` passed with the linked local packages. |
+| Full fit and model reload | Pass | 42 fitted pipelines. Reloaded bundles reproduced the scores of all candidate arrangements on 15 validation origins per horizon. |
+| Development provenance and prediction keys | Pass | Verified upstream fingerprints and matched all 11 scores to each of the 75,926 labeled September origins. |
+| Independent probability and ranking checks | Pass | SQL matched Brier score and average precision for all 22 fleet horizon–candidate pairs. |
+| Short practice build | Pass | The one-hour logistic run wrote 189,980 validation scores. |
+| October calibration, alert thresholds, independent test | Not Run | Stage 07. |
+
+Run `.venv/bin/python -m unittest discover -s tests -v` for all 40 tests. [Training audit](../outputs/data_quality/stage_06_training_audit.json), [learning exercises](../learning/09_MODEL_TRAINING.md)
+
 ## Stage 05 target engineering
 
 | Check | Result | Evidence |
@@ -10,9 +24,9 @@
 | Coverage and chronological splits | Pass | Integer millisecond coverage, exact threshold equality, partial horizons, ongoing events, exclusive split boundaries, and January origins verified. |
 | Replay outcomes | Pass | 13,587 complete test outcomes at each horizon and zero replay origins outside test. |
 | Worked verification and practice build | Pass | Six [practice queries](../SQL/stage_05_examples.sql) and a separate build with 1,247 validation origins and 2,494 outcomes. |
-| Model training and performance | Not Run | Stage 06 and subsequent validation. |
+| Model training and performance at the Stage 05 checkpoint | Not Run | Assigned to Stages 06 and 07. |
 
-Run `.venv/bin/python -m unittest discover -s tests -v` for all 34 tests. [Target audit](../outputs/data_quality/stage_05_target_audit.json), [target engineering lesson](../learning/08_TARGET_ENGINEERING.md)
+The Stage 05 test run passed 34 tests. [Target audit](../outputs/data_quality/stage_05_target_audit.json), [target engineering lesson](../learning/08_TARGET_ENGINEERING.md)
 
 ## Stage 04 feature engineering
 
