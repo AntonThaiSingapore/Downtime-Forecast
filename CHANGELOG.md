@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 SGT · Stage 08
+
+- Published calibrated SHAP contributions for 27,174 frozen replay forecasts, a waterfall for the worked example, and global feature importance.
+- Measured permutation importance on October 16–31 and fitted five machine-specific Isolation Forests with separate September cutoffs.
+- Verified 83,752 independent test anomaly scores and added two lessons, five practice queries, and nine automated tests.
+
 ## 2026-12-20 · Stage 07
 
 - Refit the finalist recipes across three expanding folds, calibrated the September finalists on early October, and compared shared and machine-specific late-October alert cutoffs.

@@ -42,9 +42,9 @@ At **00:45 SGT on September 1, 2021**, `s_1` was running and had accumulated **8
 |---|---|
 | [training_data.py · check_inputs](../src/machine_learning/training_data.py#L29) | Confirms the approved Stage 04 and Stage 05 files and target rules. |
 | [training_data.py · load_development](../src/machine_learning/training_data.py#L64) | Joins on machine and origin, projects the historical inputs, verifies time bounds, and selects labeled training and September rows. |
-| [candidate_models.py · make_pipeline](../src/machine_learning/candidate_models.py#L63) | Builds the preprocessing and classifier pipeline for one candidate. |
-| [candidate_models.py · train_bundle](../src/machine_learning/candidate_models.py#L99) | Fits both benchmarks and the three arrangements for each model family. |
-| [candidate_models.py · score_bundle](../src/machine_learning/candidate_models.py#L138) | Scores rows in their original order, including routing each machine to its own pipeline when needed. |
+| [candidate_models.py · make_pipeline](../src/machine_learning/candidate_models.py#L75) | Builds the preprocessing and classifier pipeline for one candidate. |
+| [candidate_models.py · train_bundle](../src/machine_learning/candidate_models.py#L105) | Fits both benchmarks and the three arrangements for each model family. |
+| [candidate_models.py · score_bundle](../src/machine_learning/candidate_models.py#L144) | Scores rows in their original order, including routing each machine to its own pipeline when needed. |
 | [validation_metrics.py](../src/machine_learning/validation_metrics.py#L7) | Calculates ranking and probability metrics for the fleet and defined cohorts. |
 | [train_models.py · run_training](../src/machine_learning/train_models.py#L85) | Runs both horizons, checks saved models, and publishes the measured outputs. |
 

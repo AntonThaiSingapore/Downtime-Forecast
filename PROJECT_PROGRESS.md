@@ -2,7 +2,7 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-**Stage 07 complete on 2026-12-20. Stage 08 awaits Anton's confirmation.**
+**Stage 08 complete on 2026-12-21 SGT. Stage 09 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
@@ -13,7 +13,7 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 05 | Forecast target engineering | **Complete.** Verified 1,471,060 outcome rows, chronological splits, September sensitivity, and complete replay labels for both horizons. |
 | 06 | Machine Learning training | **Complete.** Fitted two benchmark rules and 42 classifier pipelines. Verified September predictions and metrics for both horizons. |
 | 07 | Model validation and comparison | **Complete.** Compared the finalists and both cutoff policies, froze the choices, and verified 167,504 independent test forecasts. |
-| 08 | Explainable AI and anomaly detection | Pending. Produce model explanations and separate unusual-pattern scores. |
+| 08 | Explainable AI and anomaly detection | **Complete.** Verified 27,174 replay explanations, global and permutation importance, three charts, and 83,752 test anomaly scores. |
 | 09 | Dashboard development | Pending. Develop the desktop-first site using verified artifacts. |
 | 10 | Historical replay | Pending. Use the independent December 1–10 period. |
 | 11 | Industrial AI Copilot | Pending. Implement evidence tools and a deterministic fallback. |
@@ -139,3 +139,21 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | Independent test keys and policy | Pass | All 167,504 forecast rows matched the approved outcomes and frozen rule |
 | SQL reconciliation | Pass | Confusion counts, AP, Brier, alert runs, and advance warnings matched independently |
 | Practice rebuild | Pass | Reproduced the metrics within numerical tolerance and every alert decision |
+
+## Stage 08 handoff
+
+- Explained both frozen forecasts for each of the 13,587 replay origins using grouped SHAP on the calibrated probability scale. The explanation sum matched the saved risk for every forecast. [Replay explanations](outputs/shap/stage_08_replay_shap.parquet), [waterfall](outputs/charts/stage_08/shap_waterfall.png)
+- Used 16 training references per fitted model and 64 feature replacement paths per forecast. Current state had the largest average contribution magnitude for both horizons. Late-October permutation importance independently showed how shuffling a feature changed ranking and probability error. [Global summaries](outputs/shap/stage_08_global_shap.csv), [permutation importance](outputs/evaluation/stage_08_permutation_importance.csv)
+- Fitted a separate Isolation Forest per machine on scheduled origins through August. Set each flag at a score above the 95th percentile of its September schedule. The five detectors flagged 1,910 of 13,587 replay origins and 13,567 of 83,752 test origins. [Anomaly summary](outputs/evaluation/stage_08_anomaly_summary.csv)
+- Verified the data and source fingerprints, tested the example against exact Shapley values, and loaded all five saved detectors to reproduce their results. [Audit](outputs/data_quality/stage_08_explanation_audit.json), [verification queries](SQL/stage_08_examples.sql), [test report](docs/TEST_REPORT.md)
+- Read the two lessons to practise reconstructing a risk, interpreting feature importance, and reproducing an anomaly cutoff. [Explainable AI](learning/11_EXPLAINABLE_AI.md), [anomaly detection](learning/12_ANOMALY_DETECTION.md)
+
+| Stage 08 check | Result | Evidence |
+|---|---|---|
+| New tests and upstream regression tests | Pass | Nine Stage 08 tests and 49 earlier tests |
+| Point-in-time SHAP reconciliation | Pass | 27,174 unique replay keys matched the frozen forecasts and reconstructed within floating-point rounding |
+| Global summaries and exact example comparison | Pass | 150 global rows recalculated. The strongest contribution matched for both horizons at the worked example timestamp |
+| Detector reload, cutoff and flag checks | Pass | Five September cutoffs reproduced and all 83,752 scores matched |
+| Isolated practice run | Pass | A 90th-percentile cutoff increased the number of replay flags to 3,731 with the same scores |
+
+Stage 09 will use these outputs to build the desktop dashboard after confirmation.

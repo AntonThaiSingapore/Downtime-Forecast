@@ -46,6 +46,8 @@ The replay uses December 1–10, 2021. Display Day 1–Day 10 and SGT. Initializ
 
 Use feature importance and SHAP to explain model contributions. Use Isolation Forest to score unusual patterns. The Copilot presents recorded facts, calculated statistics, model scores, explanations, and hypotheses for human investigation through structured, read-only tools and a deterministic fallback.
 
+Stage 08 estimates local Shapley contributions on the calibrated probability scale using training references. It aggregates those contributions over replay and measures permutation importance on late October. Per-machine Isolation Forests use scheduled training origins through August and a September anomaly cutoff. The two kinds of scores have separate fields and meanings. [Explanation lesson](learning/11_EXPLAINABLE_AI.md), [anomaly lesson](learning/12_ANOMALY_DETECTION.md)
+
 The scope covers near-term operational risk. Specific component diagnosis and remaining useful life require evidence beyond these logs. Hosting, external publication, paid API activation, and DNS changes are separate approval points.
 
 The proposed repository and Vercel project are `downtime-risk-forecast`. The proposed public domain is `forecast.antonthai.dev`. See the [planned architecture](docs/APPLICATION_ARCHITECTURE.md) and [current progress](PROJECT_PROGRESS.md).

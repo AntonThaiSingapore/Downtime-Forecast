@@ -60,22 +60,28 @@ def fit_baselines(train):
     return {"prevalence": prevalence, "persistence": rates}
 
 
+def make_preprocessor(include_machine, scale_numeric=False):
+    """Prepare the same point-in-time inputs for the fitted estimators."""
+    numeric_steps = [("impute", SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True))]
+    if scale_numeric:
+        numeric_steps.append(("scale", StandardScaler()))
+    categories = ["current_state", "equipment_id"] if include_machine else ["current_state"]
+    return ColumnTransformer([
+        ("numeric", Pipeline(numeric_steps), list(NUMERIC_FEATURES)),
+        ("category", OneHotEncoder(handle_unknown="ignore", sparse_output=False), categories),
+    ])
+
+
 def make_pipeline(algorithm, include_machine, threads):
     """Fit medians, encodings, scaling and the classifier together."""
     parameters = {**MODEL_SETTINGS[algorithm], "random_state": SEED}
-    numeric_steps = [("impute", SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True))]
     if algorithm == "logistic_regression":
-        numeric_steps.append(("scale", StandardScaler()))
         classifier = LogisticRegression(**parameters)
     elif algorithm == "random_forest":
         classifier = RandomForestClassifier(**parameters, n_jobs=threads)
     else:
         classifier = XGBClassifier(**parameters, n_jobs=threads)
-    categories = ["current_state", "equipment_id"] if include_machine else ["current_state"]
-    preprocessor = ColumnTransformer([
-        ("numeric", Pipeline(numeric_steps), list(NUMERIC_FEATURES)),
-        ("category", OneHotEncoder(handle_unknown="ignore", sparse_output=False), categories),
-    ])
+    preprocessor = make_preprocessor(include_machine, scale_numeric=algorithm == "logistic_regression")
     return Pipeline([("preprocess", preprocessor), ("classifier", classifier)])
 
 

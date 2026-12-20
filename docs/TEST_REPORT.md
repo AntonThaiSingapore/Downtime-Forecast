@@ -1,5 +1,19 @@
 # Test report
 
+## Stage 08 explainability and anomaly detection
+
+| Check | Result | Evidence |
+|---|---|---|
+| Automated regression checks | Pass | 58 tests, including nine [Stage 08 checks](../tests/test_explanations.py) for chronological inputs, Shapley arithmetic, grouped features, permutation order, and anomaly cutoffs. |
+| SHAP origin and probability reconciliation | Pass | All 27,174 keys, probabilities, cutoffs, and alert values match Stage 07. The largest additive error was below `7e-16`. All 96 reference keys match known outcomes in the training partition. |
+| Exact explanation example | Pass | Enumerated 8,192 feature subsets per one-hour reference and 4,096 per two-hour reference at `s_1` 10:15 SGT on December 1. The strongest feature matched for both horizons. Maximum sampled-versus-exact differences were 0.257 and 0.559 percentage points. |
+| Global and permutation results | Pass | Independent SQL reproduced 150 global summaries. Late-October permutation comparisons used 21,739 and 21,711 labeled origins, five shuffles per feature, and the frozen models. |
+| Isolation Forest independence and reload | Pass | The five models and September cutoffs were saved before independent scoring. Reloaded models reproduced all five cutoffs and 83,752 scores. |
+| WSL practice and artifact verification | Pass | Five SQL examples returned 2, 25, 10, 5 and 5 rows. The separate 90th-percentile run yielded 3,731 replay flags. Verified 9 input and 10 output fingerprints and inspected all three figures. |
+| XGBoost probability precision | Pass | The first run exposed a float32-to-float64 calibration difference at the SHAP endpoint. Calibrating in float64 restored agreement with Stage 07. The regression test now verifies that conversion. |
+
+Run `.venv/bin/python -m unittest discover -s tests -v` and the five Stage 08 queries through the local DuckDB client. [Explanation audit](../outputs/data_quality/stage_08_explanation_audit.json), [SQL practice](../SQL/stage_08_examples.sql)
+
 ## Stage 07 model validation
 
 | Check | Result | Evidence |

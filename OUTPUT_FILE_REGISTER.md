@@ -2,6 +2,24 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Stage 08 generated outputs
+
+Generated **2026-12-20 16:11:55 UTC**, or **2026-12-21 00:11:55 SGT**. Run `.venv/bin/python -m src.explainability.build_explanations` from the project folder. The runner checks the Stage 04 features, approved training and validation artifacts, and frozen Stage 07 prediction file. [Explainability and anomaly runner](src/explainability/build_explanations.py)
+
+| Filename and location | Format and dimensions | Bytes at generation | Purpose and how to open | Deployment use |
+|---|---|---:|---|---|
+| [stage_08_replay_shap.parquet](outputs/shap/stage_08_replay_shap.parquet) | Zstandard Parquet, 27,174 × 37 | 3,253,506 | Replay forecast, observed inputs, reference and signed contributions. Query with DuckDB. | Local input for time-indexed replay explanations. |
+| [stage_08_shap_reference.csv](outputs/shap/stage_08_shap_reference.csv) | CSV, 96 × 6 | 6,751 | Historical reference keys and their calibrated probabilities. Open in DuckDB or VS Code. | Local explanation provenance. |
+| [stage_08_global_shap.csv](outputs/shap/stage_08_global_shap.csv) | CSV, 150 × 7 | 12,506 | Mean absolute and signed contributions by horizon and fleet or machine. Open in DuckDB or VS Code. | Source for global feature displays. |
+| [stage_08_permutation_importance.csv](outputs/evaluation/stage_08_permutation_importance.csv) | CSV, 25 × 11 | 4,593 | October shuffle losses and standard deviations for two metrics. Open in DuckDB or VS Code. | Source for validation evidence. |
+| [stage_08_isolation_forests.joblib](models/stage_08/stage_08_isolation_forests.joblib) | Joblib, five pipelines and cutoffs | 1,512,728 | Fitted preprocessing and per-machine anomaly models. Inspect using joblib and the anomaly lesson. | Local scoring input. |
+| [stage_08_anomaly_scores.parquet](outputs/anomaly/stage_08_anomaly_scores.parquet) | Zstandard Parquet, 83,752 × 9 | 1,118,304 | One independent test score and flag per machine and origin. Query with DuckDB. | Local input for compact replay preparation. |
+| [stage_08_anomaly_summary.csv](outputs/evaluation/stage_08_anomaly_summary.csv) | CSV, 50 × 7 | 3,701 | Scores and flag rates by period, trigger and machine. Open in DuckDB or VS Code. | Source for validation summaries. |
+| [global_shap.png](outputs/charts/stage_08/global_shap.png) | PNG, 1,440 × 1,360 pixels | 122,195 | Fleet replay contribution magnitudes. Open in an image viewer. | Feature importance figure. |
+| [shap_waterfall.png](outputs/charts/stage_08/shap_waterfall.png) | PNG, 1,600 × 1,440 pixels | 154,172 | Two forecast explanations at one actual replay origin. Open in an image viewer. | Worked example figure. |
+| [anomaly_timeline.png](outputs/charts/stage_08/anomaly_timeline.png) | PNG, 1,600 × 688 pixels | 70,225 | Scores, cutoff, and flags on the example replay day. Open in an image viewer. | Unusual-pattern figure. |
+| [stage_08_explanation_audit.json](outputs/data_quality/stage_08_explanation_audit.json) | JSON, 10 top-level fields | 4,938 | Inputs, approximation settings, save-before-score timing, and output fingerprints. Open in VS Code. | Local reproducibility evidence. |
+
 ## Stage 07 generated outputs
 
 Policy and comparison tables frozen **2026-12-20 15:27:44 UTC**. Test outputs generated **2026-12-20 15:29:57 UTC**. Run `.venv/bin/python -m src.machine_learning.validate_models freeze` and then `.venv/bin/python -m src.machine_learning.validate_models test`. The audited inputs are the Stage 04 features, Stage 05 targets, Stage 06 comparison and model bundles, and the Stage 02 timeline. [Runner](src/machine_learning/validate_models.py), [validation lesson](learning/10_MODEL_VALIDATION.md)
@@ -122,6 +140,7 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [SQL/stage_05_audit.sql](SQL/stage_05_audit.sql) and [SQL/stage_05_examples.sql](SQL/stage_05_examples.sql) | Aggregate outcome counts and check actual labels, split boundaries and the feature join. | VS Code and DuckDB |
 | [SQL/stage_06_examples.sql](SQL/stage_06_examples.sql) | Recompute both benchmarks, inspect an actual forecast, and verify probability error. | VS Code and DuckDB |
 | [SQL/stage_07_episodes.sql](SQL/stage_07_episodes.sql) and [SQL/stage_07_examples.sql](SQL/stage_07_examples.sql) | Identify sustained disruptions and verify the cutoff comparison, test metrics, and alert grouping. | VS Code and DuckDB |
+| [SQL/stage_08_examples.sql](SQL/stage_08_examples.sql) | Reconstruct the worked forecast, inspect the input contributions, and verify anomaly cutoffs. | VS Code and DuckDB |
 | [learning/00_LEARNING_GUIDE.md](learning/00_LEARNING_GUIDE.md) | Stage roadmap and independent competency checks. | VS Code Markdown Preview |
 | [learning/01_PROJECT_SETUP.md](learning/01_PROJECT_SETUP.md) | Setup commands, walkthrough, exercises, and interview questions. | VS Code Markdown Preview |
 | [docs/APPLICATION_ARCHITECTURE.md](docs/APPLICATION_ARCHITECTURE.md) | Planned architecture and folder map. | VS Code Markdown Preview |
@@ -132,6 +151,7 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [learning/08_TARGET_ENGINEERING.md](learning/08_TARGET_ENGINEERING.md) | Target math, measured splits, exclusion audit, practice commands, and interview questions. | VS Code Markdown Preview |
 | [learning/09_MODEL_TRAINING.md](learning/09_MODEL_TRAINING.md) | Benchmark and classifier math, measured September comparisons, practice commands, and interview questions. | VS Code Markdown Preview |
 | [learning/10_MODEL_VALIDATION.md](learning/10_MODEL_VALIDATION.md) | Chronological validation, threshold and calibration math, measured independent results, SQL practice and interview questions. | VS Code Markdown Preview |
+| [learning/11_EXPLAINABLE_AI.md](learning/11_EXPLAINABLE_AI.md) and [learning/12_ANOMALY_DETECTION.md](learning/12_ANOMALY_DETECTION.md) | Explanation and anomaly concepts, actual machine examples, parameters, exercises, and interview preparation. | VS Code Markdown Preview |
 | [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) and [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) | Data relationships, keys, fields, units, and provenance. | VS Code Markdown Preview |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Reproducible checks and results by stage. | VS Code Markdown Preview |
 

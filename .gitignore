@@ -20,3 +20,5 @@ data/database/
 models/
 outputs/predictions/stage_06_validation_predictions.parquet
 outputs/predictions/stage_07_test_predictions.parquet
+outputs/shap/stage_08_replay_shap.parquet
+outputs/anomaly/stage_08_anomaly_scores.parquet

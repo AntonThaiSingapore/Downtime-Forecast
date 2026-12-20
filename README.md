@@ -6,7 +6,7 @@ This project studies the next-hour and next-two-hour risk of operational disrupt
 
 ## Current milestone
 
-Stage 07 froze the one- and two-hour alert policies on October and verified 167,504 forecasts on the November–December test. The December 1–10 replay is part of that test. All 49 tests pass. [Model validation lesson](learning/10_MODEL_VALIDATION.md), [test metrics](outputs/evaluation/stage_07_test_metrics.csv), [progress tracker](PROJECT_PROGRESS.md)
+Stage 08 explains the frozen one- and two-hour forecasts for all 13,587 replay origins and scores unusual patterns with five machine-specific Isolation Forests. All 58 tests pass. [Explainable AI lesson](learning/11_EXPLAINABLE_AI.md), [anomaly detection lesson](learning/12_ANOMALY_DETECTION.md), [progress tracker](PROJECT_PROGRESS.md)
 
 ## Rebuild the data and explore it
 
@@ -23,16 +23,17 @@ python -m venv .venv
 .venv/bin/python -m src.machine_learning.train_models
 .venv/bin/python -m src.machine_learning.validate_models freeze
 .venv/bin/python -m src.machine_learning.validate_models test
+.venv/bin/python -m src.explainability.build_explanations
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Use Python 3.14.6 with the pinned packages. Stages 04 and 05 build historical inputs and future labels. Stage 06 trains through August and scores September. Stage 07 uses October to freeze a policy and then scores November–December. When rebuilding upstream inputs in an existing workspace, use a fresh Stage 07 output directory to keep the recorded freeze available for reference. [Rebuild instructions](learning/10_MODEL_VALIDATION.md#7-how-can-i-run-it-myself), [output register](OUTPUT_FILE_REGISTER.md)
+Use Python 3.14.6 with the pinned packages. Stages 04 and 05 build historical inputs and future labels. Stage 06 trains through August and scores September. Stage 07 uses October to freeze a policy and then scores November–December. Stage 08 reads those verified forecasts and adds SHAP explanations and anomaly scores. When rebuilding upstream inputs in an existing workspace, use a fresh Stage 07 output directory to keep the recorded freeze available for reference. [Rebuild instructions](learning/10_MODEL_VALIDATION.md#7-how-can-i-run-it-myself), [output register](OUTPUT_FILE_REGISTER.md)
 
 ## Data and architecture
 
 The authoritative log is `data/raw/raw_data.csv`. The published hourly CSV is used for reference. The model target combines unscheduled downtime and performance loss within each future window. [Project specification](PROJECT_SPEC.md), [data quality findings](docs/DATA_QUALITY_REPORT.md)
 
-The local pipeline imports the CSVs into DuckDB, exports features and outcomes to Parquet, and builds candidate model bundles. The frozen November–December forecasts and their evaluation now supply the inputs for explainability and the historical replay. [Database schema](docs/DATABASE_SCHEMA.md), [architecture and folder map](docs/APPLICATION_ARCHITECTURE.md)
+The local pipeline imports the CSVs into DuckDB, exports features and outcomes to Parquet, and builds candidate model bundles. The frozen replay forecasts, SHAP contributions, and machine-specific anomaly scores are joined by timestamp for later display. [Database schema](docs/DATABASE_SCHEMA.md), [architecture and folder map](docs/APPLICATION_ARCHITECTURE.md)
 
 ## Dataset credit
 

@@ -14,7 +14,7 @@ Use the same routine for SQL. Locate the input table, trace one calculation by h
 
 ## Where to start
 
-The current lesson covers chronological validation, probability calibration, and frozen alert rules. Start with the training lesson if you want to trace how a model produces its raw score. [Stage 07 model validation](10_MODEL_VALIDATION.md), [Stage 06 model training](09_MODEL_TRAINING.md)
+The current lessons show how to reconstruct a frozen forecast from its inputs and how to interpret a separate unusual-pattern score. The preceding lessons explain how the models and alert rules were fitted. [Stage 08 explainable AI](11_EXPLAINABLE_AI.md), [Stage 08 anomaly detection](12_ANOMALY_DETECTION.md), [Stage 07 validation](10_MODEL_VALIDATION.md), [Stage 06 training](09_MODEL_TRAINING.md)
 
 The earlier lessons cover workspace setup, building the database, exploring the states, and constructing historical features and future targets. [Stage 01 setup](01_PROJECT_SETUP.md), [Stage 02 data engineering](05_DATA_ENGINEERING.md), [Stage 03 EDA](06_EDA_AND_STATISTICS.md), [Stage 04 features](07_FEATURE_ENGINEERING.md), [Stage 05 targets](08_TARGET_ENGINEERING.md)
 

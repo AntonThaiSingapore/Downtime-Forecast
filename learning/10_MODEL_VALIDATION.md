@@ -65,7 +65,7 @@ The same future intervals contributed 572.100 seconds of unscheduled downtime an
 
 ### Scoring from saved models
 
-The model bundles already contain their trained preprocessing and classifiers. `score_classifier` uses the 12 approved historical fields. For the one-hour model it also passes machine ID as a category. For the two-hour model it routes each row to its machine's saved pipeline. Outcome fields are available to the evaluator for scoring. [Classifier routing](../src/machine_learning/candidate_models.py#L122), [input list](../src/machine_learning/training_data.py#L13)
+The model bundles already contain their trained preprocessing and classifiers. `score_classifier` uses the 12 approved historical fields. For the one-hour model it also passes machine ID as a category. For the two-hour model it routes each row to its machine's saved pipeline. Outcome fields are available to the evaluator for scoring. [Classifier routing](../src/machine_learning/candidate_models.py#L128), [input list](../src/machine_learning/training_data.py#L13)
 
 ### Probability calibration
 
@@ -249,4 +249,4 @@ print(apply_cutoffs(forecasts, cutoffs).to_string(index=False))
 
 ## 13. What is the next step?
 
-Stage 08 will explain individual frozen forecasts, compare global feature importance, and score unusual historical patterns. Use the exercises above to check that you can reconstruct a forecast decision before confirming the next stage.
+Stage 08 explains individual frozen forecasts, compares global feature importance, and scores unusual historical patterns. Use the exercises above to check that you can reconstruct a forecast decision, then trace it through the explanation. [Explainable AI](11_EXPLAINABLE_AI.md), [Anomaly detection](12_ANOMALY_DETECTION.md)
