@@ -22,7 +22,7 @@ DuckDB is a database stored in a local file and queried with SQL. The Stage 02 d
 
 Stage 04 produces one historical feature row per eligible machine and forecast timestamp. Stage 05 keeps two separate future outcomes for each key, with split and outcome status. Each model's dataset joins one horizon to its historical inputs. [Feature dictionary](FEATURE_DICTIONARY.md), [target lesson](../learning/08_TARGET_ENGINEERING.md)
 
-The ML pipeline runs locally. Stage 06 writes model bundles fitted through August and September comparison scores. Stage 07 will calibrate and freeze the selected policy for later testing. The dashboard will read compact predictions and evidence prepared for replay. For example, an alarm logged at 10:17 can update its machine before the regular 10:30 forecast. [Stage 06 lesson](../learning/09_MODEL_TRAINING.md)
+The ML pipeline runs locally. Stage 06 writes model bundles fitted through August and September comparison scores. Stage 07 uses October to freeze the calibration and alert cutoffs, then scores November–December, including the replay origins. The dashboard will read compact predictions and evidence prepared for replay. An alarm logged at 10:17 can update its machine before the regular 10:30 forecast. [Stage 07 lesson](../learning/10_MODEL_VALIDATION.md)
 
 The Copilot will retrieve the same timestamped evidence through read-only server-side tools. At a replay time of 10:17, the server uses 10:17 as the upper limit for machine observations. Suggested investigations are tied to facts from the logs. Server-side secrets and usage controls apply to an approved AI integration. The deterministic fallback uses checked calculations and evidence directly.
 
@@ -43,15 +43,15 @@ Create folders when their stage has a useful file for them.
 | `src/data_engineering/` | CSV ingestion, timestamp conversion, state intervals, and counter processing. | Present |
 | `src/eda/` | Read-only aggregate SQL, exploratory windows, statistics and chart generation. | Present |
 | `src/feature_engineering/` | Historical rolling features and future target construction. | Stages 04–05 present |
-| `src/machine_learning/` | Model training, calibration, comparisons, and evaluation. | Stage 06 fitting and comparison present |
+| `src/machine_learning/` | Model training, calibration, comparisons, and evaluation. | Stages 06–07 present |
 | `src/explainability/` and `src/anomaly_detection/` | Feature contribution and unusual-pattern calculations. | Stage 08 |
 | `src/copilot/` | Evidence retrieval and reusable analytical tools. | Stage 11 |
 | `notebooks/` | Exploratory exercises and results that reference tested functions. | Stage 03 as needed |
-| `models/` | Trained models and associated preprocessing. | Stage 06 candidate bundles present |
+| `models/` | Trained models, preprocessing and the frozen alert policy. | Stages 06–07 present |
 | `outputs/data_quality/` | Workspace and data integrity reports. | Present |
 | `outputs/eda/`, `outputs/charts/`, `outputs/reports/` | Measured analyses, visuals and project reports. | Present from Stage 03 |
-| `outputs/evaluation/` | Target availability, duration sensitivity, and model metrics. | Stages 05–06 tables present |
-| `outputs/predictions/` | Fitted model predictions. | Stage 06 September scores present |
+| `outputs/evaluation/` | Target availability, duration sensitivity, and model metrics. | Stages 05–07 tables present |
+| `outputs/predictions/` | Fitted model predictions. | September comparison and independent test scores present |
 | `outputs/shap/`, `outputs/anomaly/` | Explanations and anomaly outputs. | Stage 08 |
 | `outputs/replay/` | Versioned compact data prepared for the historical demo. | Stage 10 |
 | `web/` | Next.js dashboard, replay interface, and API routes. | Stages 09–11 |

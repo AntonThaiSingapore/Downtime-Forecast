@@ -14,7 +14,9 @@ Use the same routine for SQL. Locate the input table, trace one calculation by h
 
 ## Where to start
 
-Read [Stage 01 setup](01_PROJECT_SETUP.md) for the source examples, [Stage 02 data engineering](05_DATA_ENGINEERING.md) for the database, [Stage 03 EDA](06_EDA_AND_STATISTICS.md) for the exploratory findings, [Stage 04 features](07_FEATURE_ENGINEERING.md) for the historical inputs, and [Stage 05 targets](08_TARGET_ENGINEERING.md) for the outcomes. The current lesson is [Stage 06 model training](09_MODEL_TRAINING.md). Use [project progress](../PROJECT_PROGRESS.md) and the [output register](../OUTPUT_FILE_REGISTER.md) to locate the verified files.
+The current lesson covers chronological validation, probability calibration, and frozen alert rules. Start with the training lesson if you want to trace how a model produces its raw score. [Stage 07 model validation](10_MODEL_VALIDATION.md), [Stage 06 model training](09_MODEL_TRAINING.md)
+
+The earlier lessons cover workspace setup, building the database, exploring the states, and constructing historical features and future targets. [Stage 01 setup](01_PROJECT_SETUP.md), [Stage 02 data engineering](05_DATA_ENGINEERING.md), [Stage 03 EDA](06_EDA_AND_STATISTICS.md), [Stage 04 features](07_FEATURE_ENGINEERING.md), [Stage 05 targets](08_TARGET_ENGINEERING.md)
 
 | Stage | Skill you should be able to demonstrate independently |
 |---|---|

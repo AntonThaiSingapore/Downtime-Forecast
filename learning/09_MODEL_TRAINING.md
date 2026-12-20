@@ -41,10 +41,10 @@ At **00:45 SGT on September 1, 2021**, `s_1` was running and had accumulated **8
 | File and section | Role |
 |---|---|
 | [training_data.py · check_inputs](../src/machine_learning/training_data.py#L29) | Confirms the approved Stage 04 and Stage 05 files and target rules. |
-| [training_data.py · load_development](../src/machine_learning/training_data.py#L45) | Joins on machine and origin, projects the historical inputs, verifies time bounds, and selects labeled training and September rows. |
+| [training_data.py · load_development](../src/machine_learning/training_data.py#L64) | Joins on machine and origin, projects the historical inputs, verifies time bounds, and selects labeled training and September rows. |
 | [candidate_models.py · make_pipeline](../src/machine_learning/candidate_models.py#L63) | Builds the preprocessing and classifier pipeline for one candidate. |
 | [candidate_models.py · train_bundle](../src/machine_learning/candidate_models.py#L99) | Fits both benchmarks and the three arrangements for each model family. |
-| [candidate_models.py · score_bundle](../src/machine_learning/candidate_models.py#L122) | Scores rows in their original order, including routing each machine to its own pipeline when needed. |
+| [candidate_models.py · score_bundle](../src/machine_learning/candidate_models.py#L138) | Scores rows in their original order, including routing each machine to its own pipeline when needed. |
 | [validation_metrics.py](../src/machine_learning/validation_metrics.py#L7) | Calculates ranking and probability metrics for the fleet and defined cohorts. |
 | [train_models.py · run_training](../src/machine_learning/train_models.py#L85) | Runs both horizons, checks saved models, and publishes the measured outputs. |
 
@@ -72,7 +72,7 @@ cd "/home/anton/Downtime Forecast"
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The first command fits the models through August and scores September. The full run took about two minutes here using four threads. Expect `Training integrity: Pass`, `Validation scores: 835,186.`, and **40 passing tests**. The runner prints the horizon, family and machine as fits proceed.
+The first command fits the models through August and scores September. The full run took about two minutes here using four threads. Expect `Training integrity: Pass` and `Validation scores: 835,186.` The full repository test command also runs checks added in later stages. The runner prints the horizon, family and machine as fits proceed.
 
 For a shorter practice run of one horizon and one model family, write to a separate directory.
 
@@ -191,4 +191,4 @@ You should be able to explain the difference between learning a historical base 
 
 ## 13. What is the next step?
 
-Stage 07 compares the candidates across the chronological cohorts, calibrates scores and selects an alert policy using October, then freezes the choices before independent testing in November–December. Confirm this stage when you are ready for that comparison.
+Stage 07 uses October to calibrate scores and choose an alert policy, then freezes both decisions before independent testing in November–December. [Model validation lesson](10_MODEL_VALIDATION.md)

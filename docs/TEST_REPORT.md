@@ -1,5 +1,19 @@
 # Test report
 
+## Stage 07 model validation
+
+| Check | Result | Evidence |
+|---|---|---|
+| Stages 01–07 automated checks | Pass | 49 tests, including nine [Stage 07 tests](../tests/test_model_validation.py) for the chronological boundaries, cutoff ties, unknown outcomes, runs, and episode warnings. |
+| Independent holdout and policy integrity | Pass | Freeze recorded at 15:27:44 UTC and independent scoring began at 15:29:53 UTC on December 20, 2026. Verified the freeze and 13 input and output fingerprints. |
+| Test origins and prediction rules | Pass | 167,504 unique keys, 27,174 replay predictions and matching outcomes. Verified calibration, cutoffs and alert decisions against the saved parameters on every row. |
+| Metric and chart reconciliation | Pass | Independent SQL matched the confusion counts, AP, Brier, and reliability-bin counts and means. Inspected the 1,530 × 714 reliability figure. |
+| Alert grouping and lead times | Pass | SQL reproduced both horizons' test alert runs and the episode warning counts and lead times for both test slices. |
+| Fresh output root | Pass | Rebuilt the freeze and test. All alert decisions matched. Differences in saved probabilities were below `1e-15`. |
+| Validation audit serialization | Pass | The first test run encountered a NumPy integer while writing the JSON audit. Counted forecast opportunities as native Python integers, added the serialization check, and reran successfully with the original frozen policy. |
+
+Run `.venv/bin/python -m unittest discover -s tests -v` for the 49 checks and use the lesson to run the five verification queries. [Validation audit](../outputs/data_quality/stage_07_validation_audit.json), [WSL exercises](../learning/10_MODEL_VALIDATION.md)
+
 ## Stage 06 model training
 
 | Check | Result | Evidence |
@@ -10,9 +24,9 @@
 | Development provenance and prediction keys | Pass | Verified upstream fingerprints and matched all 11 scores to each of the 75,926 labeled September origins. |
 | Independent probability and ranking checks | Pass | SQL matched Brier score and average precision for all 22 fleet horizon–candidate pairs. |
 | Short practice build | Pass | The one-hour logistic run wrote 189,980 validation scores. |
-| October calibration, alert thresholds, independent test | Not Run | Stage 07. |
+| October calibration, alert thresholds, independent test | Not Run | See the Stage 07 checks above. |
 
-Run `.venv/bin/python -m unittest discover -s tests -v` for all 40 tests. [Training audit](../outputs/data_quality/stage_06_training_audit.json), [learning exercises](../learning/09_MODEL_TRAINING.md)
+Stage 06 finished with 40 passing tests. [Training audit](../outputs/data_quality/stage_06_training_audit.json), [learning exercises](../learning/09_MODEL_TRAINING.md)
 
 ## Stage 05 target engineering
 

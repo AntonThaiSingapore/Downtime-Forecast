@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 · Stage 07
+
+- Refit the finalist recipes across three expanding folds, calibrated the September finalists on early October, and compared shared and machine-specific late-October alert cutoffs.
+- Froze the horizon-specific classifier, calibration and cutoffs before independent November–December testing. Verified 167,504 forecasts, including 27,174 from the replay.
+- Published test metrics, probability calibration, alert workload, and advance warning results. Added a validation lesson, five practice queries, and nine tests.
+
 ## 2026-12-20 · Stage 06
 
 - Fitted prevalence and persistence benchmarks, logistic regression, random forests, and XGBoost on the approved training split.

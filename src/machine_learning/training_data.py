@@ -42,21 +42,28 @@ def check_inputs(root):
     return audit, fingerprints
 
 
-def load_development(connection, root, horizon, audit):
-    """Join the saved keys and extract the approved feature columns for development."""
+def read_model_rows(connection, root, horizon, splits, labeled_only):
+    """Project the approved historical inputs for the requested chronological split."""
     history = ", ".join(f"f.{name}" for name in NUMERIC_FEATURES)
     frame = connection.execute(f"""
         SELECT f.equipment_id, f.origin_ms, f.origin_sgt, f.trigger_type, f.current_state,
                {history}, f.operational_seconds_{horizon}m AS past_disruption_seconds,
-               t.split, t.window_end_ms, t.target
+               t.split, t.window_end_ms, t.target, t.outcome_status
         FROM read_parquet(?) AS f
         JOIN read_parquet(?) AS t USING (equipment_id, origin_ms)
         WHERE t.horizon_minutes = ?
-          AND t.split IN ('train', 'validation') AND t.outcome_status = 'labeled' AND t.target IS NOT NULL
+          AND t.split IN (SELECT UNNEST(?::VARCHAR[]))
+          AND (NOT ? OR (t.outcome_status = 'labeled' AND t.target IS NOT NULL))
         ORDER BY f.origin_ms, f.equipment_id
-    """, [str(root / FEATURE_PATH), str(root / TARGET_PATH), horizon]).fetchdf()
+    """, [str(root / FEATURE_PATH), str(root / TARGET_PATH), horizon, list(splits), labeled_only]).fetchdf()
     if frame.duplicated(["equipment_id", "origin_ms"]).any():
-        raise ValueError("The development join returned duplicate forecast origins")
+        raise ValueError("The model join returned duplicate forecast origins")
+    return frame
+
+
+def load_development(connection, root, horizon, audit):
+    """Assign the labeled inputs to the verified training and September sets."""
+    frame = read_model_rows(connection, root, horizon, ("train", "validation"), labeled_only=True)
 
     counts = {
         row["split"]: (row["labeled"], row["positive"])

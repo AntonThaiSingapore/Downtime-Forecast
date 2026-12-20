@@ -17,6 +17,7 @@ erDiagram
     MACHINE_SUMMARY ||--o{ STAGE_04_FEATURES : "equipment_id"
     STAGE_04_FEATURES ||--|{ STAGE_05_TARGETS : "machine and origin"
     STAGE_05_TARGETS ||--o{ STAGE_06_VALIDATION_PREDICTIONS : "machine, origin, and horizon"
+    STAGE_05_TARGETS ||--o| STAGE_07_TEST_PREDICTIONS : "machine, origin, and horizon"
 ```
 
 | Object | Kind | One row represents | Key and relationship |
@@ -33,6 +34,7 @@ erDiagram
 | `stage_04_features.parquet` | Local Parquet | One eligible forecast origin and its historical inputs | Unique key `equipment_id, origin_ms`. `origin_sgt` is the Singapore-time display value. |
 | `stage_05_targets.parquet` | Local Parquet | One future horizon for an eligible forecast origin | Unique key `equipment_id, origin_ms, horizon_minutes`. Each Stage 04 key has one row at each horizon. |
 | `stage_06_validation_predictions.parquet` | Local Parquet | One candidate's probability at a labeled September origin | Unique key `equipment_id, origin_ms, horizon_minutes, algorithm, scope`. |
+| `stage_07_test_predictions.parquet` | Local Parquet | One frozen forecast at an independent test origin and horizon | Unique key `equipment_id, origin_ms, horizon_minutes`. Includes raw and calibrated probabilities, applicable cutoff, alert, nullable target, and replay flag. |
 
 A **primary key** uniquely identifies a row. For example, working CSV line 38 can appear once in `validated_intervals`, even when it shares a timestamp with a different machine. A **logical key** identifies rows produced by a view. The build checks that the timeline is contiguous and its state durations sum to machine time.
 

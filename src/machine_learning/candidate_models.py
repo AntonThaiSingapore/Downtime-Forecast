@@ -119,6 +119,22 @@ def train_bundle(train, horizon, algorithms, threads):
     }, fits
 
 
+def score_classifier(bundle, frame, algorithm, scope):
+    """Apply a single fitted candidate to the historical inputs in row order."""
+    fits = bundle["models"][algorithm]
+    features = bundle["features"]
+    if scope == "pooled":
+        return fits[scope].predict_proba(frame[features])[:, 1]
+    if scope == "pooled_with_machine":
+        return fits[scope].predict_proba(frame[[*features, "equipment_id"]])[:, 1]
+    output = np.full(len(frame), np.nan)
+    for machine, pipeline in fits["per_machine"].items():
+        rows = frame["equipment_id"] == machine
+        if rows.any():
+            output[rows.to_numpy()] = pipeline.predict_proba(frame.loc[rows, features])[:, 1]
+    return output
+
+
 def score_bundle(bundle, frame):
     """Yield candidate probabilities aligned with the original forecast rows."""
     baselines = bundle["baselines"]
@@ -129,15 +145,6 @@ def score_bundle(bundle, frame):
         persistence[groups == group] = row["probability"]
     yield "persistence", "pooled", persistence
 
-    for algorithm, fits in bundle["models"].items():
-        features = bundle["features"]
-        yield algorithm, "pooled", fits["pooled"].predict_proba(frame[features])[:, 1]
-        yield algorithm, "pooled_with_machine", fits["pooled_with_machine"].predict_proba(
-            frame[[*features, "equipment_id"]]
-        )[:, 1]
-        output = np.full(len(frame), np.nan)
-        for machine, pipeline in fits["per_machine"].items():
-            rows = frame["equipment_id"] == machine
-            if rows.any():
-                output[rows.to_numpy()] = pipeline.predict_proba(frame.loc[rows, features])[:, 1]
-        yield algorithm, "per_machine", output
+    for algorithm in bundle["models"]:
+        for scope in ("pooled", "pooled_with_machine", "per_machine"):
+            yield algorithm, scope, score_classifier(bundle, frame, algorithm, scope)

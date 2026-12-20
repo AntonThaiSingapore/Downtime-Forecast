@@ -2,7 +2,7 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-**Stage 06 complete on 2026-12-20. Stage 07 awaits Anton's confirmation.**
+**Stage 07 complete on 2026-12-20. Stage 08 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
@@ -12,7 +12,7 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 04 | Feature engineering | **Complete.** Verified 735,530 forecast origins, 146 columns, seven basic lookbacks, a feature dictionary, and an independent SQL walkthrough. |
 | 05 | Forecast target engineering | **Complete.** Verified 1,471,060 outcome rows, chronological splits, September sensitivity, and complete replay labels for both horizons. |
 | 06 | Machine Learning training | **Complete.** Fitted two benchmark rules and 42 classifier pipelines. Verified September predictions and metrics for both horizons. |
-| 07 | Model validation and comparison | Pending. Select and freeze the model, calibration, and alert policy before independent testing. |
+| 07 | Model validation and comparison | **Complete.** Compared the finalists and both cutoff policies, froze the choices, and verified 167,504 independent test forecasts. |
 | 08 | Explainable AI and anomaly detection | Pending. Produce model explanations and separate unusual-pattern scores. |
 | 09 | Dashboard development | Pending. Develop the desktop-first site using verified artifacts. |
 | 10 | Historical replay | Pending. Use the independent December 1–10 period. |
@@ -122,3 +122,20 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | Full run and saved pipeline reload | Pass | 42 fitted pipelines and reproduced scores on 15 validation origins per horizon |
 | September keys and independent metric calculations | Pass | Every labeled origin has 11 scores. SQL matched average precision and Brier scores for all 22 horizon–candidate pairs |
 | Separate 60-minute logistic practice run | Pass | Seven fitted pipelines and 189,980 validation scores |
+
+## Stage 07 handoff
+
+- **Completed work.** Compared the pooled and separate finalists on three expanding folds. Used October 1–15 for calibration and October 16–31 for the shared and machine-specific cutoff comparison. Saved the policy and its source fingerprints before scoring November–December.
+- **Frozen choices.** The one-hour pooled random forest uses machine ID and five alert cutoffs. The separate two-hour XGBoost models share a fleet cutoff of 42.72%. The October comparison used F1 to select the cutoff arrangement for each September winner. [Frozen policy](models/stage_07/stage_07_frozen_policy.json)
+- **Measured results.** Test precision was 68.48% and 83.71%, with recall of 94.51% and 94.59% for the one- and two-hour outcomes. Calibration slightly increased test Brier error at both horizons. All 13,587 December 1–10 origins have both forecasts and known outcomes. [Test and replay metrics](outputs/evaluation/stage_07_test_metrics.csv)
+- **Workload.** The one-hour test alerts formed 2,731 runs, with 1,430 all-negative runs. The two-hour test alerts formed 1,582 runs, with 556 all-negative runs. The frozen forecasts gave advance warning for 1,059 and 1,115 of 1,162 eligible sustained new episodes. [Workload and lead time](outputs/evaluation/stage_07_test_workload.csv)
+- **Code and outputs.** [Validation runner](src/machine_learning/validate_models.py), [cutoff and calibration code](src/machine_learning/alert_policy.py), [workload evaluation](src/machine_learning/alert_evaluation.py), [practice SQL](SQL/stage_07_examples.sql), and [output register](OUTPUT_FILE_REGISTER.md).
+- **Learning.** The [model validation lesson](learning/10_MODEL_VALIDATION.md) walks through a December replay forecast, reproduces metrics in SQL, and includes four exercises and interview questions.
+- **Next stage.** After confirmation, use the frozen forecasts to explain model contributions and evaluate unusual historical patterns.
+
+| Stage 07 check | Result | Evidence |
+|---|---|---|
+| Chronological gates, thresholds and alert logic | Pass | Nine Stage 07 tests and 40 earlier tests |
+| Independent test keys and policy | Pass | All 167,504 forecast rows matched the approved outcomes and frozen rule |
+| SQL reconciliation | Pass | Confusion counts, AP, Brier, alert runs, and advance warnings matched independently |
+| Practice rebuild | Pass | Reproduced the metrics within numerical tolerance and every alert decision |

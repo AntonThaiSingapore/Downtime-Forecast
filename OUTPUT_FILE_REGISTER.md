@@ -2,6 +2,22 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Stage 07 generated outputs
+
+Policy and comparison tables frozen **2026-12-20 15:27:44 UTC**. Test outputs generated **2026-12-20 15:29:57 UTC**. Run `.venv/bin/python -m src.machine_learning.validate_models freeze` and then `.venv/bin/python -m src.machine_learning.validate_models test`. The audited inputs are the Stage 04 features, Stage 05 targets, Stage 06 comparison and model bundles, and the Stage 02 timeline. [Runner](src/machine_learning/validate_models.py), [validation lesson](learning/10_MODEL_VALIDATION.md)
+
+| Filename and location | Format and dimensions | Bytes at generation | Purpose and how to open | Deployment use |
+|---|---|---:|---|---|
+| [stage_07_frozen_policy.json](models/stage_07/stage_07_frozen_policy.json) | JSON, 12 top-level fields | 6,204 | Selected models, calibration and cutoffs, plus the alternatives and verified input references. Open in VS Code. | Local scoring and explainability input. |
+| [stage_07_expanding_folds.csv](outputs/evaluation/stage_07_expanding_folds.csv) | CSV, 12 × 13 | 2,172 | June–August scores and counts for two finalists per horizon. Open in DuckDB or VS Code. | Local comparison evidence. |
+| [stage_07_policy_comparison.csv](outputs/evaluation/stage_07_policy_comparison.csv) | CSV, 48 × 39 | 18,802 | October policy comparison by horizon, candidate, fleet and machine. Open in DuckDB or VS Code. | Local validation evidence. |
+| [stage_07_test_predictions.parquet](outputs/predictions/stage_07_test_predictions.parquet) | Zstandard Parquet, 167,504 × 17 | 3,323,621 | Independent forecasts with probabilities, cutoffs, alerts, replay flag and retrospective outcomes. Query with DuckDB. | Local input for compact replay preparation. |
+| [stage_07_test_metrics.csv](outputs/evaluation/stage_07_test_metrics.csv) | CSV, 60 × 28 | 19,576 | Test and replay classification, ranking, probability and availability metrics. Open in DuckDB or VS Code. | Source for validation summaries. |
+| [stage_07_test_workload.csv](outputs/evaluation/stage_07_test_workload.csv) | CSV, 24 × 17 | 3,071 | Alert runs and new episode warnings by period, horizon, fleet and machine. Open in DuckDB or VS Code. | Source for validation summaries. |
+| [stage_07_calibration_bins.csv](outputs/evaluation/stage_07_calibration_bins.csv) | CSV, 80 × 11 | 9,179 | Raw and calibrated probability bands with observed rates. Open in DuckDB or VS Code. | Source for validation charts. |
+| [calibration.png](outputs/charts/stage_07/calibration.png) | PNG, 1,530 × 714 pixels | 137,347 | Raw and calibrated probability reliability on the test. Open in an image viewer. | Local validation figure. |
+| [stage_07_validation_audit.json](outputs/data_quality/stage_07_validation_audit.json) | JSON, 12 top-level fields | 7,777 | Timing, split settings, fleet summaries and file fingerprints. Open in VS Code. | Local reproducibility evidence. |
+
 ## Stage 06 generated outputs
 
 Generated **2026-12-20 14:49:08 UTC** from the Stage 04 feature table and Stage 05 target table. Run `.venv/bin/python -m src.machine_learning.train_models` from the project folder. The [runner](src/machine_learning/train_models.py) fits through August and scores September using the [candidate settings](src/machine_learning/candidate_models.py).
@@ -105,6 +121,7 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [SQL/stage_04_examples.sql](SQL/stage_04_examples.sql) | Inspect a feature row and reconcile its state durations, counter brackets and recent speed. | VS Code and DuckDB |
 | [SQL/stage_05_audit.sql](SQL/stage_05_audit.sql) and [SQL/stage_05_examples.sql](SQL/stage_05_examples.sql) | Aggregate outcome counts and check actual labels, split boundaries and the feature join. | VS Code and DuckDB |
 | [SQL/stage_06_examples.sql](SQL/stage_06_examples.sql) | Recompute both benchmarks, inspect an actual forecast, and verify probability error. | VS Code and DuckDB |
+| [SQL/stage_07_episodes.sql](SQL/stage_07_episodes.sql) and [SQL/stage_07_examples.sql](SQL/stage_07_examples.sql) | Identify sustained disruptions and verify the cutoff comparison, test metrics, and alert grouping. | VS Code and DuckDB |
 | [learning/00_LEARNING_GUIDE.md](learning/00_LEARNING_GUIDE.md) | Stage roadmap and independent competency checks. | VS Code Markdown Preview |
 | [learning/01_PROJECT_SETUP.md](learning/01_PROJECT_SETUP.md) | Setup commands, walkthrough, exercises, and interview questions. | VS Code Markdown Preview |
 | [docs/APPLICATION_ARCHITECTURE.md](docs/APPLICATION_ARCHITECTURE.md) | Planned architecture and folder map. | VS Code Markdown Preview |
@@ -114,7 +131,8 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [learning/07_FEATURE_ENGINEERING.md](learning/07_FEATURE_ENGINEERING.md) and [docs/FEATURE_DICTIONARY.md](docs/FEATURE_DICTIONARY.md) | Feature math, source fields, point-in-time availability, practice commands, and interview exercises. | VS Code Markdown Preview |
 | [learning/08_TARGET_ENGINEERING.md](learning/08_TARGET_ENGINEERING.md) | Target math, measured splits, exclusion audit, practice commands, and interview questions. | VS Code Markdown Preview |
 | [learning/09_MODEL_TRAINING.md](learning/09_MODEL_TRAINING.md) | Benchmark and classifier math, measured September comparisons, practice commands, and interview questions. | VS Code Markdown Preview |
+| [learning/10_MODEL_VALIDATION.md](learning/10_MODEL_VALIDATION.md) | Chronological validation, threshold and calibration math, measured independent results, SQL practice and interview questions. | VS Code Markdown Preview |
 | [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) and [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) | Data relationships, keys, fields, units, and provenance. | VS Code Markdown Preview |
-| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Verified Stage 02 tests and outstanding GUI check. | VS Code Markdown Preview |
+| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Reproducible checks and results by stage. | VS Code Markdown Preview |
 
 Replay assets, application files, and deployment files will be added as they are produced and verified.
