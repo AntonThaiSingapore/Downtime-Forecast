@@ -103,9 +103,9 @@ def invalid_row_counts(connection: duckdb.DuckDBPyConnection) -> dict[str, int]:
     return dict(zip((column[0] for column in cursor.description), cursor.fetchone()))
 
 
-def query_records(connection: duckdb.DuckDBPyConnection, sql: str) -> list[dict]:
+def query_records(connection: duckdb.DuckDBPyConnection, sql: str, parameters: list | None = None) -> list[dict]:
     """Turn a query result into named records for the JSON audit."""
-    result = connection.execute(sql)
+    result = connection.execute(sql, parameters)
     names = [column[0] for column in result.description]
     return [dict(zip(names, row)) for row in result.fetchall()]
 

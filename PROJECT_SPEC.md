@@ -48,6 +48,8 @@ Use feature importance and SHAP to explain model contributions. Use Isolation Fo
 
 Stage 08 estimates local Shapley contributions on the calibrated probability scale using training references. It aggregates those contributions over replay and measures permutation importance on late October. Per-machine Isolation Forests use scheduled training origins through August and a September anomaly cutoff. The two kinds of scores have separate fields and meanings. [Explanation lesson](learning/11_EXPLAINABLE_AI.md), [anomaly lesson](learning/12_ANOMALY_DETECTION.md)
 
+Stage 09 delivers the local desktop dashboard at a verified Day 1 snapshot. Downtime Risk ranks machines by their saved one- or two-hour risk. Investigation, forecast history, explanations and validation trace the saved data and source rows. Retrospective outcomes are available in a separate view for windows that have ended by the snapshot. [Dashboard lesson](learning/13_APPLICATION_ARCHITECTURE.md)
+
 The scope covers near-term operational risk. Specific component diagnosis and remaining useful life require evidence beyond these logs. Hosting, external publication, paid API activation, and DNS changes are separate approval points.
 
 The proposed repository and Vercel project are `downtime-risk-forecast`. The proposed public domain is `forecast.antonthai.dev`. See the [planned architecture](docs/APPLICATION_ARCHITECTURE.md) and [current progress](PROJECT_PROGRESS.md).

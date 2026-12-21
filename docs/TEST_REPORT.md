@@ -1,5 +1,18 @@
 # Test report
 
+## Stage 09 desktop dashboard
+
+| Check | Result | Evidence |
+|---|---|---|
+| Python snapshot and regression checks | Pass | 63 tests, including five [snapshot checks](../tests/test_dashboard_snapshot.py) for horizon issue time, anomaly time, the alert cutoff, and future evidence. |
+| Independent SQL verification | Pass | Three [practice queries](../SQL/stage_09_examples.sql) reproduced the ten shown forecasts and their cutoffs, the `s_1` anomaly score, and all retrospective outcome counts. |
+| Snapshot generation and practice time change | Pass | Default export includes 382 history forecast rows, 131 events, and 170 matured records. An isolated 12:00 SGT snapshot gives `s_1` a 70.66% two-hour risk. |
+| Dependencies, TypeScript and production build | Pass | An isolated `npm ci` installed the lockfile successfully from the populated cache. `npm run typecheck` and `npm run build` passed on Node 24.22.3 and Next.js 16.5.3. The TypeScript compiler API resolved an empty CLI configuration response during the Next.js build. |
+| Desktop browser interactions | Pass | Chromium tested all 15 machine routes, the expected unknown-machine 404, and selection, filtering, open event details, mature outcomes, explanation controls and validation charts. |
+| Mobile browser layout | Pass | Chromium at 390px showed both risk columns and alerts without page overflow and successfully changed the forecast horizon. |
+
+The preview ran on loopback in WSL. [Desktop screenshot](../outputs/screenshots/stage_09_fleet_desktop.png), [mobile screenshot](../outputs/screenshots/stage_09_fleet_mobile.png), [snapshot audit](../outputs/data_quality/stage_09_snapshot_audit.json), [learning walkthrough](../learning/13_APPLICATION_ARCHITECTURE.md)
+
 ## Stage 08 explainability and anomaly detection
 
 | Check | Result | Evidence |

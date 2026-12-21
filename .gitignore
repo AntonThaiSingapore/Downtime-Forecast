@@ -10,6 +10,8 @@ __pycache__/
 !.env.example
 web/node_modules/
 web/.next/
+web/next-env.d.ts
+web/*.tsbuildinfo
 .vercel/
 
 # Keep the local CSV inputs and larger regenerated datasets out of Git.

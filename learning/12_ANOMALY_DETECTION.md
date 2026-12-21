@@ -147,4 +147,4 @@ You can explain why an unusual point often has a shorter path in an isolation tr
 
 ## 13. What is the next step?
 
-After confirmation, the desktop dashboard can show downtime risk and unusual-pattern scores with their own labels and link each reading to its timestamped evidence.
+The desktop dashboard shows downtime risk and unusual-pattern scores with their own labels and links to the machine evidence. [Dashboard lesson](13_APPLICATION_ARCHITECTURE.md)

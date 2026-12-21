@@ -39,6 +39,7 @@ erDiagram
 | `stage_07_test_predictions.parquet` | Local Parquet | One frozen forecast at an independent test origin and horizon | Unique key `equipment_id, origin_ms, horizon_minutes`. Includes raw and calibrated probabilities, applicable cutoff, alert, nullable target, and replay flag. |
 | `stage_08_replay_shap.parquet` | Local Parquet | One explanation for a frozen replay forecast | Unique key `equipment_id, origin_ms, horizon_minutes`. The reference probability plus all applicable `shap_` columns reconstructs calibrated probability. |
 | `stage_08_anomaly_scores.parquet` | Local Parquet | One anomaly score for a machine at an independent test origin | Unique key `equipment_id, origin_ms`. A flag means the anomaly score exceeds the machine's September cutoff. |
+| `stage_09_snapshot.json` | Dashboard JSON | One historical clock value with five machine records and measured validation data | `machines` keys by `equipment_id`. Forecasts keep the horizon and original origin. Source events are clipped to `clock.at_ms`, and retrospective outcomes require `window_end_ms <= clock.at_ms`. |
 
 A **primary key** uniquely identifies a row. For example, working CSV line 38 can appear once in `validated_intervals`, even when it shares a timestamp with a different machine. A **logical key** identifies rows produced by a view. The build checks that the timeline is contiguous and its state durations sum to machine time.
 

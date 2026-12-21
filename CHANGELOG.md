@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 SGT · Stage 09
+
+- Built seven desktop-first dashboard views using a verified historical Day 1 snapshot and the frozen model artifacts.
+- Added fleet ranking, interactive machine investigation, forecast and retrospective views, feature attribution, and validation charts.
+- Passed the production build and desktop and mobile interaction checks. Added a WSL walkthrough, three SQL queries, and five focused snapshot tests.
+
 ## 2026-12-21 SGT · Stage 08
 
 - Published calibrated SHAP contributions for 27,174 frozen replay forecasts, a waterfall for the worked example, and global feature importance.

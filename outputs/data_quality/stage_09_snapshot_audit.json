@@ -1,0 +1,68 @@
+{
+  "stage": "09",
+  "integrity": "Pass",
+  "generated_at_utc": "2026-12-21T12:44:37.425124+00:00",
+  "clock": {
+    "day": 1,
+    "at_ms": 1638324900000,
+    "since_ms": 1638314100000,
+    "timezone": "Asia/Singapore"
+  },
+  "input_sha256": {
+    "data/features/stage_04_features.parquet": "627ec7e61d597dddabc27ef36d782b63c70db33794a162270cea197ffc287baa",
+    "data/features/stage_05_targets.parquet": "65bb7646136adaceada62a0e468124b9b08c2f83fac14591daed59e73643dcab",
+    "outputs/evaluation/stage_06_validation_metrics.csv": "ed181edef4e57cdd8cf5542d65c6eb37081b3a091e7b24bcd8009cbe082b2b43",
+    "models/stage_06/stage_06_models_60m.joblib": "9075c3587badd611288bd709e043698f78887300c52cf6c2b8dd1872fea2db70",
+    "models/stage_06/stage_06_models_120m.joblib": "6f2b9bb2fcde9b68b2faf1d0ae81ddefd4ed0f0d92b07ce79a7b33be06b0b5f2",
+    "data/database/downtime_forecast.duckdb": "61911f0122f67d663f326fcdb70ab5fcd61eabda3fcba47cf142c3a5b8d2b2db",
+    "models/stage_07/stage_07_frozen_policy.json": "6b7eeb854586c751a4d52df517d1a4b37eaef72cb25ecc72f64ff948c8a399bd",
+    "outputs/data_quality/stage_07_validation_audit.json": "e756edbe6a5c70aa0aca767d9470e77c9b2d69381e318a04a99cb0e01cd5b17c",
+    "outputs/predictions/stage_07_test_predictions.parquet": "0cf1032a5c08a1be8494af9d46f5a4ebd9b562d5eafc966d17069a458819f732",
+    "outputs/shap/stage_08_replay_shap.parquet": "21a5eb76365a3711cb5be36c72f78e76717857d3a3f855a021c9bf687fc43752",
+    "outputs/anomaly/stage_08_anomaly_scores.parquet": "aacae8e44d2a447412f4ce7423ef9876e4e8b266d3a2b2ed6e7e95635fc031d3",
+    "outputs/shap/stage_08_global_shap.csv": "e8ef8eabc3ae16df60732d63860978f04ccc2d1e80414c0d9469b45b43c8feb5",
+    "outputs/evaluation/stage_08_permutation_importance.csv": "c201695055ae79f8f00e74824d7b7dd8bc7d78bd936c3e149c4ad2d13bb65159",
+    "outputs/evaluation/stage_07_test_metrics.csv": "bb3012f6849f6acd471d0aefc2ee150d2280da1f0d7d58ef207f5e91da199a38",
+    "outputs/evaluation/stage_07_test_workload.csv": "67c6ccf392e34cfd89e19475dd2461bc64a273bdff3d11cbaa32b238be1d0a83",
+    "outputs/evaluation/stage_07_calibration_bins.csv": "a8ec3f765be4a73dad4535e0c97458b331a106d9fa1d488724a75b4c03d4437b",
+    "outputs/evaluation/stage_07_policy_comparison.csv": "59411a31e95feacbaacd227efd023258bb5116acc463a38b246ccbd7ab722906"
+  },
+  "counts": [
+    {
+      "equipment_id": "s_1",
+      "history_forecasts": 78,
+      "event_rows": 27,
+      "matured_outcomes": 40
+    },
+    {
+      "equipment_id": "s_2",
+      "history_forecasts": 26,
+      "event_rows": 1,
+      "matured_outcomes": 14
+    },
+    {
+      "equipment_id": "s_3",
+      "history_forecasts": 26,
+      "event_rows": 1,
+      "matured_outcomes": 14
+    },
+    {
+      "equipment_id": "s_4",
+      "history_forecasts": 70,
+      "event_rows": 23,
+      "matured_outcomes": 23
+    },
+    {
+      "equipment_id": "s_5",
+      "history_forecasts": 182,
+      "event_rows": 79,
+      "matured_outcomes": 79
+    }
+  ],
+  "artifacts": {
+    "web/data/stage_09_snapshot.json": {
+      "size_bytes": 290292,
+      "sha256": "37ae3628f2a896803b8235e443f21f09cba5075b1836fd1ddc5d421fd0f24d32"
+    }
+  }
+}

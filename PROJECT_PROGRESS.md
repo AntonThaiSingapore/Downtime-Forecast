@@ -2,7 +2,7 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-**Stage 08 complete on 2026-12-21 SGT. Stage 09 awaits Anton's confirmation.**
+**Stage 09 complete on 2026-12-21 SGT. Stage 10 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
@@ -14,7 +14,7 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 06 | Machine Learning training | **Complete.** Fitted two benchmark rules and 42 classifier pipelines. Verified September predictions and metrics for both horizons. |
 | 07 | Model validation and comparison | **Complete.** Compared the finalists and both cutoff policies, froze the choices, and verified 167,504 independent test forecasts. |
 | 08 | Explainable AI and anomaly detection | **Complete.** Verified 27,174 replay explanations, global and permutation importance, three charts, and 83,752 test anomaly scores. |
-| 09 | Dashboard development | Pending. Develop the desktop-first site using verified artifacts. |
+| 09 | Dashboard development | **Complete.** Seven dashboard views, a verified Day 1 preview, and desktop and mobile browser checks. |
 | 10 | Historical replay | Pending. Use the independent December 1–10 period. |
 | 11 | Industrial AI Copilot | Pending. Implement evidence tools and a deterministic fallback. |
 | 12 | Integration testing | Pending. Verify replay, data, API, and frontend behaviour together. |
@@ -157,3 +157,18 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | Isolated practice run | Pass | A 90th-percentile cutoff increased the number of replay flags to 3,731 with the same scores |
 
 Stage 09 will use these outputs to build the desktop dashboard after confirmation.
+
+## Stage 09 handoff
+
+- Built the Overview, Downtime Risk, Investigation, Forecasts, Explainable AI, Validation, and Methodology views in Next.js. The fleet page ranks machines by the selected horizon and opens timestamped evidence for each machine. [Dashboard source](web/app/downtime-risk/page.tsx), [desktop screenshot](outputs/screenshots/stage_09_fleet_desktop.png)
+- The preview uses Day 1 at 10:15 SGT. All five machine states and ten current forecasts are available. For two hours, three machines exceed the frozen cutoff, led by `s_4` at 93.27%. Selecting `s_1` at one hour shows 39.24% against its 29.43% cutoff. [Snapshot audit](outputs/data_quality/stage_09_snapshot_audit.json), [SQL checks](SQL/stage_09_examples.sql)
+- Exported 382 history forecasts, 131 source event rows, and 170 retrospectively eligible outcomes. Open intervals are clipped at the snapshot and their closure-time readings stay unavailable. The validation page reads measured metrics and curves from held-out labels. [Exporter](src/dashboard/build_snapshot.py), [output register](OUTPUT_FILE_REGISTER.md)
+- Verified the production build, the 15 per-machine browser routes, interactive controls, and a 390-pixel mobile layout. Windows or Linux browsers can use the local loopback preview while it is running. [Test report](docs/TEST_REPORT.md), [mobile screenshot](outputs/screenshots/stage_09_fleet_mobile.png)
+- The lesson covers data flow, route files, React controls, independent SQL checks and four exercises. The next confirmed stage will build the rolling clock and playback over all ten days. [Application architecture lesson](learning/13_APPLICATION_ARCHITECTURE.md)
+
+| Stage 09 check | Result | Evidence |
+|---|---|---|
+| Snapshot boundaries and earlier regressions | Pass | 63 Python checks and independent SQL verification against the frozen forecasts and outcomes |
+| Next.js build and type checks | Pass | React and TypeScript compile and prerender the dashboard routes |
+| Desktop and mobile interaction | Pass | Tested horizon, machine, alert, event, forecast and validation controls in Chromium |
+| Noon practice snapshot | Pass | Isolated export measured 70.66% two-hour risk for `s_1` |

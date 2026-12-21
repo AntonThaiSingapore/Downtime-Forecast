@@ -26,6 +26,8 @@ The ML pipeline runs locally. Stage 06 writes model bundles fitted through Augus
 
 Stage 08 adds the reference probability and signed SHAP contributions to each replay forecast. Isolation Forest adds one separate score and cutoff per machine and forecast time. Join forecast explanations by machine, timestamp and horizon. Join the anomaly score by machine and timestamp. A forecast contribution can refer to downtime duration, alarm frequency or a recorded measurement. The state timeline remains the evidence for what occurred. [Stage 08 schema](DATABASE_SCHEMA.md), [explanation lesson](../learning/11_EXPLAINABLE_AI.md)
 
+Stage 09 exports a single verified Day 1 preview. The Python builder reads DuckDB and the audited Parquet and CSV outputs. Next.js pre-renders the dashboard routes using that JSON and client components handle machine selection, horizon, and cohort filters. Retrospective outcomes mature at the end of their windows and appear in their own view. Stage 10 will extend this timestamp contract to a moving clock and all ten days. [Snapshot builder](../src/dashboard/build_snapshot.py), [dashboard lesson](../learning/13_APPLICATION_ARCHITECTURE.md)
+
 The Copilot will retrieve the same timestamped evidence through read-only server-side tools. At a replay time of 10:17, the server uses 10:17 as the upper limit for machine observations. Suggested investigations are tied to facts from the logs. Server-side secrets and usage controls apply to an approved AI integration. The deterministic fallback uses checked calculations and evidence directly.
 
 Hosting, including compatibility and resource limits, will be checked against the actual application and artifact sizes during the deployment stage.
@@ -47,6 +49,7 @@ Create folders when their stage has a useful file for them.
 | `src/feature_engineering/` | Historical rolling features and future target construction. | Stages 04–05 present |
 | `src/machine_learning/` | Model training, calibration, comparisons, and evaluation. | Stages 06–07 present |
 | `src/explainability/` and `src/anomaly_detection/` | Feature contribution and unusual-pattern calculations. | Stage 08 present |
+| `src/dashboard/` | Export the timestamp-safe dashboard preview with verified data and summaries. | Stage 09 present |
 | `src/copilot/` | Evidence retrieval and reusable analytical tools. | Stage 11 |
 | `notebooks/` | Exploratory exercises and results that reference tested functions. | Stage 03 as needed |
 | `models/` | Trained models, preprocessing and frozen forecast and anomaly cutoffs. | Stages 06–08 present |
@@ -56,7 +59,8 @@ Create folders when their stage has a useful file for them.
 | `outputs/predictions/` | Fitted model predictions. | September comparison and independent test scores present |
 | `outputs/shap/`, `outputs/anomaly/` | Explanations and anomaly outputs. | Stage 08 present |
 | `outputs/replay/` | Versioned compact data prepared for the historical demo. | Stage 10 |
-| `web/` | Next.js dashboard, replay interface, and API routes. | Stages 09–11 |
+| `web/` | Next.js dashboard, replay interface, and API routes. | Stage 09 local dashboard present |
+| `web/data/` | Compact dashboard input with forecast, evidence and validation records. | Stage 09 snapshot present |
 | `tests/` | Automated checks that verify project behaviour. | Present |
 | `docs/` | Technical references for the application and data. | Present |
 | `learning/` | Stage lessons, code walkthroughs, exercises and interview practice. | Present |

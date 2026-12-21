@@ -2,6 +2,17 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Stage 09 generated outputs
+
+The dashboard snapshot was generated **2026-12-21 12:44:37 UTC**, or **20:44:37 SGT**. Run `.venv/bin/python -m src.dashboard.build_snapshot` from the project folder. The browser screenshots were captured during the final local preview checks at about **20:55 SGT**. [Snapshot builder](src/dashboard/build_snapshot.py), [dashboard lesson](learning/13_APPLICATION_ARCHITECTURE.md)
+
+| Filename and location | Format and dimensions | Bytes at generation | Purpose and how to open | Deployment use |
+|---|---|---:|---|---|
+| [stage_09_snapshot.json](web/data/stage_09_snapshot.json) | JSON, five machine records and validation summaries | 290,292 | Verified forecast, explanation, anomaly, timeline, and completed outcome data for Day 1 at 10:15 SGT. Load in Next.js or inspect in VS Code. | Local dashboard input. |
+| [stage_09_snapshot_audit.json](outputs/data_quality/stage_09_snapshot_audit.json) | JSON, 7 top-level fields | 3,130 | Snapshot time, 17 input fingerprints, per-machine row counts, and output fingerprint. Open in VS Code. | Local reproducibility evidence. |
+| [stage_09_fleet_desktop.png](outputs/screenshots/stage_09_fleet_desktop.png) | PNG, 1,440 × 1,136 pixels | 168,399 | Desktop browser capture with the default two-hour horizon. Open in an image viewer. | Portfolio and QA evidence. |
+| [stage_09_fleet_mobile.png](outputs/screenshots/stage_09_fleet_mobile.png) | PNG, 390 × 2,003 pixels | 138,425 | Mobile browser capture after switching to the one-hour horizon. Open in an image viewer. | Responsive QA evidence. |
+
 ## Stage 08 generated outputs
 
 Generated **2026-12-20 16:11:55 UTC**, or **2026-12-21 00:11:55 SGT**. Run `.venv/bin/python -m src.explainability.build_explanations` from the project folder. The runner checks the Stage 04 features, approved training and validation artifacts, and frozen Stage 07 prediction file. [Explainability and anomaly runner](src/explainability/build_explanations.py)
@@ -141,6 +152,7 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [SQL/stage_06_examples.sql](SQL/stage_06_examples.sql) | Recompute both benchmarks, inspect an actual forecast, and verify probability error. | VS Code and DuckDB |
 | [SQL/stage_07_episodes.sql](SQL/stage_07_episodes.sql) and [SQL/stage_07_examples.sql](SQL/stage_07_examples.sql) | Identify sustained disruptions and verify the cutoff comparison, test metrics, and alert grouping. | VS Code and DuckDB |
 | [SQL/stage_08_examples.sql](SQL/stage_08_examples.sql) | Reconstruct the worked forecast, inspect the input contributions, and verify anomaly cutoffs. | VS Code and DuckDB |
+| [SQL/stage_09_examples.sql](SQL/stage_09_examples.sql) | Verify the displayed fleet probabilities, one machine’s anomaly score, and completed retrospective windows. | VS Code and DuckDB |
 | [learning/00_LEARNING_GUIDE.md](learning/00_LEARNING_GUIDE.md) | Stage roadmap and independent competency checks. | VS Code Markdown Preview |
 | [learning/01_PROJECT_SETUP.md](learning/01_PROJECT_SETUP.md) | Setup commands, walkthrough, exercises, and interview questions. | VS Code Markdown Preview |
 | [docs/APPLICATION_ARCHITECTURE.md](docs/APPLICATION_ARCHITECTURE.md) | Planned architecture and folder map. | VS Code Markdown Preview |
@@ -152,6 +164,7 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [learning/09_MODEL_TRAINING.md](learning/09_MODEL_TRAINING.md) | Benchmark and classifier math, measured September comparisons, practice commands, and interview questions. | VS Code Markdown Preview |
 | [learning/10_MODEL_VALIDATION.md](learning/10_MODEL_VALIDATION.md) | Chronological validation, threshold and calibration math, measured independent results, SQL practice and interview questions. | VS Code Markdown Preview |
 | [learning/11_EXPLAINABLE_AI.md](learning/11_EXPLAINABLE_AI.md) and [learning/12_ANOMALY_DETECTION.md](learning/12_ANOMALY_DETECTION.md) | Explanation and anomaly concepts, actual machine examples, parameters, exercises, and interview preparation. | VS Code Markdown Preview |
+| [learning/13_APPLICATION_ARCHITECTURE.md](learning/13_APPLICATION_ARCHITECTURE.md) | Dashboard data flow, TSX and Python walkthrough, WSL commands, independent verification, exercises and interview questions. | VS Code Markdown Preview |
 | [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) and [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) | Data relationships, keys, fields, units, and provenance. | VS Code Markdown Preview |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Reproducible checks and results by stage. | VS Code Markdown Preview |
 
