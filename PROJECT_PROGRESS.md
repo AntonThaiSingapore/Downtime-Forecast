@@ -176,7 +176,7 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 ## Stage 10 handoff
 
 - Exported 8,843 state intervals and 27,174 frozen forecasts from the December 1–10 independent test slice. The compressed archive is 4,499,012 bytes and an isolated rebuild reproduced it byte for byte. [Replay audit](outputs/data_quality/stage_10_replay_audit.json), [output register](OUTPUT_FILE_REGISTER.md)
-- Playback begins at the current Singapore time on Day 1 at 1×. Each browser can play, pause, restart and jump at 1×, 10×, 60× or 600×. The replay pauses at the end of Day 10. [Clock controls](web/components/replay-bar.tsx), [replay lesson](learning/HISTORICAL_REPLAY.md)
+- Playback begins at the current Singapore time on Day 1 at 1×. Pause freezes the current frame, and Jump opens a selected time for inspection. Run reloads Day 1 at the browser's current Singapore time and continues at the selected speed of 1×, 10×, 60× or 600×. The replay pauses at the end of Day 10. [Clock controls](web/components/replay-bar.tsx), [replay lesson](learning/HISTORICAL_REPLAY.md)
 - The endpoint returns evidence through the requested timestamp. Open intervals are clipped at the clock, closure-time counter and speed values remain unavailable until closure, and outcomes mature only once their windows have ended. [Replay route](web/app/api/replay/route.ts), [evidence selection](web/lib/replay-view.ts)
 - Verified the `s_1` transition at Day 1 10:15:58.418 SGT. It moves from production to unscheduled downtime and the two-hour forecast changes from 71.37% to 79.47% at the same timestamp. [SQL checks](SQL/stage_10_examples.sql), [desktop capture](outputs/screenshots/stage_10_replay_desktop.png)
 - Stage 11 will use the replay time and machine evidence to build the Industrial AI Copilot after confirmation. [Verified tests](docs/TEST_REPORT.md)
@@ -186,4 +186,4 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 | Export and chronological data gates | Pass | Four independent SQL queries, verified test counts and identical rebuild |
 | Automated replay checks | Pass | Eight replay tests and 63 Python regression tests |
 | Production build and archive tracing | Pass | Next.js prerendered the application pages and included the private replay archive for the dynamic route |
-| Desktop and mobile playback | Pass | Chromium verified all ten days, elapsed duration, event/outcome boundaries, two isolated visitors, speed controls and end/restart |
+| Desktop and mobile playback | Pass | Chromium verified all ten days, event and outcome boundaries, two isolated visitors, four speeds, the end pause, and Run loading the current Singapore time after Pause or Jump |

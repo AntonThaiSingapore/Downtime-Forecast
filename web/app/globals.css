@@ -42,10 +42,7 @@ button, input { color: inherit; }
 .side-nav a[aria-current] { color: #dbfbf0; background: #204740; box-shadow: inset 3px 0 #59d1af; font-weight: 620; }
 .side-nav a[aria-current] svg { color: #76dec1; }
 .sidebar-footer { margin-top: auto; border-top: 1px solid #34505b; padding: 16px 6px 0; }
-.sidebar-clock { display: flex; align-items: center; gap: 9px; color: #a6c0ca; font-size: 11px; }
-.sidebar-clock strong { color: #edf6f7; display: block; font-weight: 550; font-size: 12px; }
-.sidebar-clock span { display: block; margin-top: 2px; }
-.sidebar-footer a { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; color: #d9e7ed; font-size: 12px; }
+.sidebar-footer a { display: flex; justify-content: space-between; align-items: center; color: #d9e7ed; font-size: 12px; }
 .sidebar-footer a:hover { color: #80e7c9; }
 .workspace { min-width: 0; }
 .replay-bar { padding: 12px 31px; background: var(--paper); border-bottom: 1px solid var(--line); }
@@ -53,9 +50,7 @@ button, input { color: inherit; }
 .replay-bar__row { justify-content: space-between; flex-wrap: wrap; gap: 12px 15px; }
 .replay-clock { gap: 9px; }
 .replay-clock svg { color: var(--teal); }
-.replay-clock strong, .replay-clock time { display: block; white-space: nowrap; }
-.replay-clock strong { font-size: 13px; }
-.replay-clock time { color: var(--muted); font-size: 11px; font-family: var(--font-geist-mono), monospace; }
+.replay-clock time { white-space: nowrap; font-size: 12px; font-family: var(--font-geist-mono), monospace; }
 .replay-play, .replay-jump { flex-wrap: wrap; }
 .replay-play button:disabled { cursor: default; opacity: .55; }
 .replay-jump select, .replay-jump input { color: var(--ink); background: #f8fbfb; border: 1px solid #d9e7e5; border-radius: 7px; padding: 6px 8px; min-height: 35px; font-size: 12px; }

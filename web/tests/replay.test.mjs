@@ -3,7 +3,7 @@ import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import test from "node:test"
 import { gunzipSync } from "node:zlib"
-import { advanceReplay, initialReplayTime, jumpTime, replayDay, replayDayCount, speeds } from "../lib/replay-clock.ts"
+import { advanceReplay, currentTimeOnDayOne, jumpTime, replayDay, replayDayCount, speeds } from "../lib/replay-clock.ts"
 import { replayFrame, upperBound } from "../lib/replay-view.ts"
 
 const file = name => new URL(`../data/${name}`, import.meta.url)
@@ -21,9 +21,9 @@ test("the archive matches the published digest and covers all machines and days"
   assert.equal(archive.machines.reduce((n, machine) => n + machine.forecasts.length, 0), 13587)
 })
 
-test("a visitor starts on Day 1 at the current Singapore time", () => {
-  assert.equal(initialReplayTime(manifest, Date.UTC(2026, 11, 23, 2, 15, 17, 123)), atDayOne("10:15:17") + 123)
-  assert.equal(initialReplayTime(manifest, Date.UTC(2026, 11, 23, 16)), manifest.start_ms)
+test("the current Singapore time maps to Day 1, including midnight", () => {
+  assert.equal(currentTimeOnDayOne(manifest, Date.UTC(2026, 11, 23, 2, 15, 17, 123)), atDayOne("10:15:17") + 123)
+  assert.equal(currentTimeOnDayOne(manifest, Date.UTC(2026, 11, 23, 16)), manifest.start_ms)
 })
 
 test("elapsed real time scales with speed and clips on the last millisecond of Day 10", () => {

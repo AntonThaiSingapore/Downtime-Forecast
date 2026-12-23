@@ -2,7 +2,7 @@
 
 ## 1. What are we building?
 
-Replay all five packaging machines over ten days of the verified December 2021 test period. The dashboard opens on Day 1 at the current Singapore time and starts at 1×. You can pause, restart at the beginning of Day 1, jump to a day and time, or change the playback speed.
+Replay all five packaging machines over ten days of the verified December 2021 test period. The dashboard opens on Day 1 at the current Singapore time and starts at 1×. Pause freezes the current frame. Run loads Day 1 at the browser's current Singapore time and advances at the selected speed. Jump opens a day and time for inspection.
 
 ## 2. Why do we need it?
 
@@ -12,7 +12,7 @@ A fixed dashboard tells an engineer what was visible at one moment. A replay sho
 
 ### A clock in Singapore time
 
-The manifest stores the original start and end in epoch milliseconds. Each browser maps the current Singapore time of day to Day 1. The replay uses 24-hour days at UTC+8. The dashboard displays Day 1 through Day 10 and SGT.
+The manifest stores the original start and end in epoch milliseconds. On startup and when you press Run, the browser reads `Date.now()`. The function `currentTimeOnDayOne` adds the Singapore offset, takes the remainder within a 24-hour day, and adds that time of day to the start of Day 1. The dashboard displays Day 1 through Day 10 and SGT. [Clock conversion](../web/lib/replay-clock.ts#L11)
 
 When playing, multiply elapsed real time by the selected speed. Suppose you start at 10:15:00 and wait two seconds at 60×. The replay clock advances to 10:17:00. The calculation uses elapsed time from a monotonic timer, so a slow request does not make the clock advance by an incorrect number of ticks.
 
@@ -47,9 +47,9 @@ The new alarm code is `A_028`. The stop ends at **10:16:02.318 SGT**, 3.900 seco
 | [build_replay.py · read_forecasts](../src/dashboard/build_replay.py#L40) | Joins the saved forecasts, SHAP values, anomaly scores and test outcomes. |
 | [build_replay.py · pack_machine_forecasts](../src/dashboard/build_replay.py#L60) | Shares the historical inputs between both forecast horizons and verifies the saved policy. |
 | [stage_10_replay_intervals.sql](../SQL/stage_10_replay_intervals.sql) | Preserves the original event start, closure and source CSV row for the replay. |
-| [replay-clock.ts](../web/lib/replay-clock.ts#L11) | Calculates the initial Day 1 clock, speed and jump time. |
-| [replay-provider.tsx](../web/components/replay-provider.tsx#L24) | Maintains one browser's clock and cancels requests that a newer jump supersedes. |
-| [replay-bar.tsx](../web/components/replay-bar.tsx#L12) | Provides day and time navigation, playback, speed and restart controls. |
+| [replay-clock.ts](../web/lib/replay-clock.ts#L11) | Calculates Day 1 at the browser's current Singapore time, applies playback speed, and converts jump times. |
+| [replay-provider.tsx](../web/components/replay-provider.tsx#L91) | Freezes the frame on Pause and requests the current-time frame on Run. |
+| [replay-bar.tsx](../web/components/replay-bar.tsx#L12) | Provides Run, Pause, Jump and the speed controls. |
 | [Replay API route](../web/app/api/replay/route.ts#L8) | Checks the requested epoch and serves the corresponding historical evidence. |
 | [replay-view.ts · replayFrame](../web/lib/replay-view.ts#L127) | Selects the current state and forecast for every machine and gates events and outcomes by time. |
 
@@ -59,7 +59,7 @@ The Python export reads the Stage 07 test rows and Stage 08 model outputs along 
 
 The route loads that immutable archive and uses binary search to find the last event or forecast at or before the requested time. Binary search finds the boundary without scanning all ten days for every refresh. A rolling three-hour history supplies the detail views. The last-hour disruption in the fleet card uses observed downtime and performance loss up to the current clock. The waterfall keeps the feature values from the forecast's original issue time. [Evidence selection](../web/lib/replay-view.ts)
 
-During play, the browser requests an updated frame at most twice per real second and displays the time of the frame it received. An existing request finishes before the next polling request. A jump cancels the pending request and pauses at the new time. At high speeds, short intervals can pass between two screen updates. The event log and forecast history preserve their original timestamps. The last valid instant is one millisecond before the end boundary, which appears as **Day 10 · 23:59:59 SGT** and pauses automatically.
+While running, the browser requests an updated frame at most twice per real second and displays the time of the frame it received. An existing request finishes before the next polling request. Pause cancels any pending update and holds the last displayed frame. Jump loads a paused frame for the chosen time. Run fetches Day 1 at the current Singapore time, then starts the clock once that frame arrives. Forecasts come from their saved issue times, while the route calculates observed durations relative to the requested time. At high speeds, short intervals can pass between two screen updates. The event log and forecast history preserve their original timestamps. The last valid instant is one millisecond before the end boundary, which appears as **Day 10 · 23:59:59 SGT** and pauses automatically.
 
 ## 7. How can I run it myself?
 
@@ -117,7 +117,7 @@ You can trace the replay clock from wall time through the appropriate forecast a
 
 1. Calculate how much simulated time passes in seven real seconds at 10× and at 600×.
 2. Jump to Day 1 at 10:16:01, select `s_1`, and explain why its alarm is visible while the open event's speed is unavailable.
-3. Jump to Day 10 at 23:59:58, choose 600× and press Play. Verify the end message and what happens when you press Restart.
+3. Press Pause and record the clock and current machine risk. Wait ten seconds and check both values. Jump to Day 4 at 10:30, then press Run and compare the displayed time with the current Singapore time.
 4. Build a second archive in a temporary directory and verify that it matches the registered archive.
 
 ```bash
@@ -131,7 +131,7 @@ cmp web/data/replay/stage_10_replay_v1.json.gz \
 
 1. The clock advances 70 seconds at 10× and 70 minutes at 600×, subject to the Day 10 boundary.
 2. Alarm `A_028` is recorded at the start of the interval. The interval's speed becomes available at closure, at 10:16:02.318.
-3. The replay pauses on the final tick displayed as Day 10 23:59:59 SGT. Restart returns to Day 1 00:00:00 SGT and waits for Play.
+3. Pause holds both values. Jump shows the chosen moment on Day 4. Run loads the latest saved forecast and elapsed durations at the browser's current Singapore time on Day 1, then advances from that moment.
 4. On the verified WSL build, `cmp` produces no output and exits successfully. Both archives have the same bytes. The new audit records a different generation time.
 
 ## 12. Technical interview preparation

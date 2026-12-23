@@ -44,7 +44,7 @@ npm run build
 npm run start -- --port 3119
 ```
 
-The local dashboard opens on Day 1 at the current Singapore time. Use the playback controls to pause, restart, or jump to a different day. [Downtime Risk dashboard](http://127.0.0.1:3119/downtime-risk), [desktop screenshot](outputs/screenshots/stage_10_replay_desktop.png), [WSL walkthrough](learning/HISTORICAL_REPLAY.md#7-how-can-i-run-it-myself)
+The local dashboard opens on Day 1 at the current Singapore time. **Pause** freezes the dashboard, and **Run** returns to the browser's current Singapore time on Day 1 and refreshes the data. Use **Jump** to inspect a specific day and time. [Downtime Risk dashboard](http://127.0.0.1:3119/downtime-risk), [desktop screenshot](outputs/screenshots/stage_10_replay_desktop.png), [WSL walkthrough](learning/HISTORICAL_REPLAY.md#7-how-can-i-run-it-myself)
 
 ## Data and architecture
 

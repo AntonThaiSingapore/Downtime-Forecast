@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
-  Activity, ArrowUpRight, BookOpen, ChartNoAxesCombined, Clock3,
+  Activity, ArrowUpRight, BookOpen, ChartNoAxesCombined,
   Gauge, LayoutDashboard, ScanLine, Workflow, Wrench,
 } from "lucide-react"
 
@@ -40,7 +40,6 @@ export function Navigation() {
       </div>)}
     </nav>
     <div className="sidebar-footer">
-      <div className="sidebar-clock"><Clock3 size={17} aria-hidden /><div><strong>10 replay days · SGT</strong><span>Historical packaging-machine logs</span></div></div>
       <a href="https://antonthai.dev" target="_blank" rel="noreferrer">Anton Thai <ArrowUpRight size={14} aria-hidden /></a>
     </div>
   </aside>

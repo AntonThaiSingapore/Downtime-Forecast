@@ -5,6 +5,7 @@
 - Exported ten approved historical days with 8,843 state intervals and 27,174 frozen forecasts in a compressed replay archive.
 - Added independent visitor clocks, four playback speeds, day and time jumps, automatic end pause, and timestamp-gated evidence across the dashboard.
 - Verified the original event boundary, forecast and outcome maturity, mobile controls and browser session isolation. Added the replay lesson and eight automated replay tests.
+- Simplified the dashboard controls. Pause freezes the clock and data, and Run reloads Day 1 at the browser's current Singapore time with the forecasts and calculations for that instant.
 
 ## 2026-12-21 SGT · Stage 09
 

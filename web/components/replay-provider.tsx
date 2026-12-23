@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
-import { advanceReplay, initialReplayTime, type Speed } from "@/lib/replay-clock"
+import { advanceReplay, currentTimeOnDayOne, type Speed } from "@/lib/replay-clock"
 import type { ReplayFrame, ReplayManifest } from "@/lib/replay-types"
 
 const FRAME_MS = 500
@@ -13,7 +13,7 @@ type ReplayControls = {
   pending: boolean
   error: string | null
   speed: Speed
-  play: () => void
+  run: () => void
   pause: () => void
   seek: (at: number) => void
   retry: () => void
@@ -74,7 +74,7 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
   }, [lastTime])
 
   useEffect(() => {
-    void load(initialReplayTime(manifest, Date.now()), true)
+    void load(currentTimeOnDayOne(manifest, Date.now()), true)
     const timer = window.setInterval(() => {
       const active = anchor.current
       if (!active || request.current) return
@@ -94,17 +94,15 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
     setPlaying(false)
   }
 
-  function play() {
-    if (applied.current == null || applied.current >= lastTime || pending || error) return
-    anchor.current = { at: applied.current, wall: performance.now(), speed: speedRef.current }
-    setPlaying(true)
+  function run() {
+    seek(currentTimeOnDayOne(manifest, Date.now()), true)
   }
 
-  function seek(at: number) {
+  function seek(at: number, autoplay = false) {
     pause()
     setPending(true)
     setError(null)
-    void load(at)
+    void load(at, autoplay)
   }
 
   function changeSpeed(next: Speed) {
@@ -117,8 +115,8 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
   }
 
   return <ReplayContext.Provider value={{
-    manifest, frame, playing, pending, error, speed, play, pause, seek, changeSpeed,
-    retry: () => seek(lastRequested.current ?? initialReplayTime(manifest, Date.now())),
+    manifest, frame, playing, pending, error, speed, run, pause, seek, changeSpeed,
+    retry: () => seek(lastRequested.current ?? currentTimeOnDayOne(manifest, Date.now())),
   }}>{children}</ReplayContext.Provider>
 }
 

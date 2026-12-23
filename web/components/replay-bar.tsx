@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Clock3, Pause, Play, RotateCcw } from "lucide-react"
+import { Clock3, Pause, Play } from "lucide-react"
 import { replayDayCount, jumpTime, speeds } from "@/lib/replay-clock"
 import { formatReplayClock } from "@/lib/format"
 import { useReplay } from "./replay-provider"
@@ -10,14 +10,13 @@ import { Segment } from "./ui"
 const speedOptions = speeds.map(value => ({ value, label: `${value}×` }))
 
 export function ReplayBar() {
-  const { manifest, frame, playing, pending, error, speed, play, pause, seek, retry, changeSpeed } = useReplay()
+  const { manifest, frame, playing, pending, error, speed, run, pause, seek, retry, changeSpeed } = useReplay()
   const [draft, setDraft] = useState<{ day: number; time: string } | null>(null)
   const [jumpError, setJumpError] = useState("")
   const clock = frame?.clock
   const finished = clock?.at_ms === manifest.end_ms - 1
   const dayCount = replayDayCount(manifest)
   const chosen = draft ?? { day: clock?.day ?? 1, time: clock ? formatReplayClock(clock.at_ms) : "00:00:00" }
-  const status = error ? "Unavailable" : pending ? "Loading" : finished ? "Replay ended" : playing ? "Playing" : "Paused"
 
   function jump(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -31,28 +30,24 @@ export function ReplayBar() {
     seek(at)
   }
 
-  function restart() {
+  function runFromBrowserTime() {
     setJumpError("")
     setDraft(null)
-    seek(manifest.start_ms)
+    run()
   }
 
-  return <section className="replay-bar" aria-label="Historical replay controls">
+  return <section className="replay-bar" aria-label="Playback controls">
     <div className="replay-bar__row">
       <div className="replay-clock">
         <Clock3 size={19} aria-hidden />
-        <div><strong>Historical replay</strong>
-          <time data-testid="replay-clock">{clock ? `Day ${clock.day} · ${formatReplayClock(clock.at_ms)} SGT` : "Singapore time"}</time></div>
+        <time data-testid="replay-clock">{clock ? `Day ${clock.day} · ${formatReplayClock(clock.at_ms)} SGT` : "Singapore time"}</time>
       </div>
       <div className="replay-play">
-        <span className="pill state-idle replay-status" role="status">{status}</span>
-        <button type="button" className="button primary" onClick={playing ? pause : play}
-          disabled={pending || Boolean(error) || finished || !clock}>
+        {finished && !pending && !error ? <span className="pill state-idle" role="status">Replay ended</span> : null}
+        <button type="button" className="button primary" onClick={playing ? pause : runFromBrowserTime}
+          disabled={pending || Boolean(error) || !clock}>
           {playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}
-          {playing ? "Pause" : "Play"}
-        </button>
-        <button type="button" className="button secondary" onClick={restart}>
-          <RotateCcw size={14} aria-hidden />Restart
+          {playing ? "Pause" : "Run"}
         </button>
         <Segment value={speed} onChange={changeSpeed} options={speedOptions} label="Playback speed" />
       </div>

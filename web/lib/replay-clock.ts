@@ -8,7 +8,7 @@ export function replayDayCount(range: ReplayManifest) {
   return Math.round((range.end_ms - range.start_ms) / DAY_MS)
 }
 
-export function initialReplayTime(range: ReplayManifest, now: number) {
+export function currentTimeOnDayOne(range: ReplayManifest, now: number) {
   const timeOfDay = ((now + range.offset_ms) % DAY_MS + DAY_MS) % DAY_MS
   return range.start_ms + timeOfDay
 }

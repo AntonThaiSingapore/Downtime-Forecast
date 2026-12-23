@@ -22,4 +22,4 @@
 - Build the Copilot around read-only structured-data tools, traceable evidence, and a deterministic fallback. Ground claims in observed or calculated evidence and label hypotheses. Equipment documents, alarm meanings, root causes, and maintenance procedures require verified sources.
 - Keep full data and large ML artifacts local. Use compact precomputed replay assets. Use server-side credentials when an AI integration is approved.
 - Get Anton's approval before external publication, paid service activation, production deployment, or DNS changes. Work on this showcase's files and project resources within the approved stage.
-- Put dataset attribution in the repository documentation. Use “historical packaging-machine logs” in the public interface and retain the original timestamps for traceability.
+- Put dataset attribution in the repository documentation and retain the original timestamps for traceability.
