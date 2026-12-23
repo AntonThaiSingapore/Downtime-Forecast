@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { Fingerprint } from "lucide-react"
-import { contributions, featureLabels, formatClock, formatPercent, formatPoints } from "@/lib/format"
-import type { Forecast, GlobalShap, Horizon, Machine, Permutation } from "@/lib/types"
+import { contributions, featureLabels, formatEvidenceClock, formatPercent, formatPoints } from "@/lib/format"
+import type { Clock, Forecast, GlobalShap, Horizon, Machine, Permutation } from "@/lib/types"
 import { ActionLink, HorizonToggle, MachineLinks, PageTitle, PanelTitle, Segment } from "./ui"
 
 export type ExplanationData = Pick<Machine, "equipment_id" | "forecasts" | "anomaly">
@@ -42,8 +42,8 @@ function Waterfall({ forecast, machine }: { forecast: Forecast; machine: string 
   </>
 }
 
-export function Explanations({ machine, ids, global, permutation }: {
-  machine: ExplanationData; ids: string[]; global: GlobalShap[]; permutation: Permutation[];
+export function Explanations({ machine, ids, clock, global, permutation }: {
+  machine: ExplanationData; ids: string[]; clock: Clock; global: GlobalShap[]; permutation: Permutation[];
 }) {
   const [horizon, setHorizon] = useState<Horizon>(120)
   const [scope, setScope] = useState<"fleet" | "machine">("fleet")
@@ -59,7 +59,7 @@ export function Explanations({ machine, ids, global, permutation }: {
       action={<MachineLinks ids={ids} machine={machine.equipment_id} section="explainability" />} />
     <div className="split-grid explanation-grid">
       <section className="panel">
-        <PanelTitle title="Forecast waterfall" detail={forecast ? `Issued at ${formatClock(forecast.origin_ms)} SGT · signed SHAP` : undefined}
+        <PanelTitle title="Forecast waterfall" detail={forecast ? `Issued at ${formatEvidenceClock(forecast.origin_ms, clock, true)} SGT · signed SHAP` : undefined}
           action={<HorizonToggle value={horizon} onChange={setHorizon} />} />
         {forecast ? <Waterfall forecast={forecast} machine={machine.equipment_id} /> : <div className="empty">Explanation unavailable.</div>}
       </section>
@@ -69,7 +69,7 @@ export function Explanations({ machine, ids, global, permutation }: {
           {anomaly ? <div className="anomaly-box">
             <span className="summary-icon violet"><Fingerprint size={21} aria-hidden /></span>
             <div><strong>{anomaly.anomaly_score.toFixed(3)}</strong><span className={`pill ${anomaly.is_anomaly ? "alert" : "clear"}`}>
-              {anomaly.is_anomaly ? "Flagged" : "Below cutoff"}</span><p>Machine cutoff {anomaly.anomaly_cutoff.toFixed(3)} · {formatClock(anomaly.origin_ms)} SGT</p></div>
+              {anomaly.is_anomaly ? "Flagged" : "Below cutoff"}</span><p>Machine cutoff {anomaly.anomaly_cutoff.toFixed(3)} · {formatEvidenceClock(anomaly.origin_ms, clock)} SGT</p></div>
           </div> : <p className="empty">Anomaly score unavailable.</p>}
           <div className="panel-actions"><ActionLink secondary href={`/investigation/${machine.equipment_id}`}>Inspect recorded evidence</ActionLink></div>
         </section>

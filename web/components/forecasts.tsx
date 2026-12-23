@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { algorithmName, duration, formatClock, formatPercent, inputAvailability, scopeName, triggerName } from "@/lib/format"
+import { algorithmName, duration, formatClock, formatEvidenceClock, formatPercent, inputAvailability, scopeName, triggerName } from "@/lib/format"
 import type { Clock, Horizon, Machine } from "@/lib/types"
 import { ActionLink, AlertBadge, HorizonToggle, MachineLinks, PageTitle, PanelTitle, Segment } from "./ui"
 import { Plot } from "./plot"
@@ -38,25 +38,25 @@ export function Forecasts({ machine, ids, clock }: { machine: ForecastData; ids:
         <div className="ticket-risk"><strong>{formatPercent(current?.probability, 2)}</strong><AlertBadge alert={current?.alert} /></div>
         {current ? <dl className="detail-list">
           <div><dt>Alert cutoff</dt><dd>{formatPercent(current.threshold, 2)}</dd></div>
-          <div><dt>Forecast origin</dt><dd>{formatClock(current.origin_ms, true)} SGT</dd></div>
-          <div><dt>Forecast window ends</dt><dd>{formatClock(current.origin_ms + horizon * 60000)} SGT</dd></div>
+          <div><dt>Forecast origin</dt><dd>{formatEvidenceClock(current.origin_ms, clock, true)} SGT</dd></div>
+          <div><dt>Forecast window ends</dt><dd>{formatEvidenceClock(current.origin_ms + horizon * 60000, clock)} SGT</dd></div>
           <div><dt>Trigger</dt><dd>{triggerName(current.trigger_type)}</dd></div>
           <div><dt>Historical inputs</dt><dd>{inputAvailability(current)}</dd></div>
           <div><dt>Counter time · last hour</dt><dd>{duration(current.counter_measured_seconds_60m)}</dd></div>
           <div><dt>Recorded speed</dt><dd>{current.latest_reported_speed == null ? "Unavailable" : "Available at issue"}</dd></div>
-        </dl> : <p className="empty">No forecast was issued by this snapshot.</p>}
+        </dl> : <p className="empty">A current forecast is unavailable at this replay time.</p>}
         <ActionLink secondary href={`/explainability/${machine.equipment_id}`}>Explain probability</ActionLink>
       </section>
     </div>
     <section className="panel">
       <PanelTitle title={view === "issued" ? "Prediction history" : "Completed forecast outcomes"}
-        detail={view === "issued" ? "Scheduled and event-driven updates through the snapshot" : "Outcomes for windows that ended by the snapshot"}
+        detail={view === "issued" ? "Scheduled and event-driven updates through the replay clock" : "Outcomes for windows that have ended"}
         action={<Segment label="Forecast display" value={view} options={[...times]} onChange={setView} />} />
       {view === "issued" ? <>
         <div className="table-scroll"><table>
           <thead><tr><th scope="col">Issued (SGT)</th><th scope="col">Probability</th><th scope="col">Cutoff</th><th scope="col">Trigger</th><th scope="col">Alert</th></tr></thead>
           <tbody>{past.toReversed().map(row => <tr key={row.origin_ms}>
-            <td className="mono">{formatClock(row.origin_ms, true)}</td><td>{formatPercent(row.probability, 2)}</td><td>{formatPercent(row.threshold, 2)}</td>
+            <td className="mono">{formatEvidenceClock(row.origin_ms, clock, true)}</td><td>{formatPercent(row.probability, 2)}</td><td>{formatPercent(row.threshold, 2)}</td>
             <td>{triggerName(row.trigger_type)}</td><td><AlertBadge alert={row.alert} /></td>
           </tr>)}</tbody>
         </table></div>
@@ -66,7 +66,7 @@ export function Forecasts({ machine, ids, clock }: { machine: ForecastData; ids:
           <thead><tr><th scope="col">Issued (SGT)</th><th scope="col">Window ended</th><th scope="col">Risk</th>
             <th scope="col">Recorded disruption</th><th scope="col">Outcome</th></tr></thead>
           <tbody>{outcomes.map(row => <tr key={row.origin_ms}>
-            <td className="mono">{formatClock(row.origin_ms, true)}</td><td>{formatClock(row.window_end_ms)}</td>
+            <td className="mono">{formatEvidenceClock(row.origin_ms, clock, true)}</td><td>{formatEvidenceClock(row.window_end_ms, clock)}</td>
             <td>{formatPercent(row.probability, 2)}</td><td>{duration(row.operational_downtime_ms == null ? null : row.operational_downtime_ms / 1000)}</td>
             <td>{row.target == null ? "Unknown" : row.target === 1 ? "At least 10 min" : "Below 10 min"}</td>
           </tr>)}</tbody>

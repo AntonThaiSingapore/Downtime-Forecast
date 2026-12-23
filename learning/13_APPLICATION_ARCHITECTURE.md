@@ -2,7 +2,7 @@
 
 ## 1. What are we building?
 
-Build a local website where an engineer can open Downtime Risk, see all five packaging machines, select a forecast horizon, and investigate the recorded evidence. The Stage 09 preview opens at Day 1, 10:15 Singapore time. It uses saved historical results from the approved models.
+Build a local website where an engineer can open Downtime Risk, see all five packaging machines, select a forecast horizon, and investigate the recorded evidence. The Stage 09 preview used Day 1 at 10:15 Singapore time. In the current replay, jump to that moment to reproduce the example with the same saved results. [Historical replay](HISTORICAL_REPLAY.md)
 
 ## 2. Why do we need it?
 
@@ -31,7 +31,7 @@ Open the investigation and expand the most recent event. The interval started at
 | [build_snapshot.py · machine_data](../src/dashboard/build_snapshot.py#L129) | Reads risk, anomaly, production and event evidence for each machine. |
 | [build_snapshot.py · verify_snapshot](../src/dashboard/build_snapshot.py#L201) | Checks the exported time boundaries and alert decisions before writing the snapshot. |
 | [layout.tsx](../web/app/layout.tsx) | Defines the shared desktop shell and passes the snapshot clock to the navigation. |
-| [fleet-monitor.tsx](../web/components/fleet-monitor.tsx#L28) | Ranks and filters machines and updates the selected machine and forecast drivers. |
+| [fleet-monitor.tsx](../web/components/fleet-monitor.tsx#L31) | Ranks and filters machines and updates the selected machine and forecast drivers. |
 | [Machine route](../web/app/[section]/[machine]/page.tsx) | Selects the machine and hands relevant fields to the investigation, forecast, or explanation view. |
 | [investigation.tsx](../web/components/investigation.tsx#L15) | Shows the timeline, measurements, alarm Pareto, and expandable event rows. |
 | [forecasts.tsx](../web/components/forecasts.tsx#L12) | Shows saved probabilities, cutoffs, forecast triggers, and completed outcomes. |
@@ -126,4 +126,4 @@ stage09_practice_dir=$(mktemp -d /tmp/downtime-stage09-practice.XXXXXX)
 
 ## 13. What is the next step?
 
-Stage 10 will expand the snapshot into a ten-day replay with an independent session clock, time navigation and playback speeds. The dashboard already uses timestamped evidence and the same forecast keys needed for those updates.
+Stage 10 expands the snapshot into a ten-day replay with an independent session clock, time navigation and playback speeds. [Historical replay lesson](HISTORICAL_REPLAY.md)

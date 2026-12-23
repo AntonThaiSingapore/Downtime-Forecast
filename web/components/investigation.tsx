@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Activity, ChevronDown, Clock3, Radio, Timer } from "lucide-react"
-import { alarmsLabel, duration, formatClock, formatCount, stateName, stateNames } from "@/lib/format"
+import { alarmsLabel, duration, formatClock, formatCount, formatEvidenceClock, stateName, stateNames } from "@/lib/format"
 import type { Clock, Machine, MachineState } from "@/lib/types"
 import { ActionLink, MachineLinks, PageTitle, PanelTitle, Segment, StateBadge } from "./ui"
 
@@ -32,14 +32,14 @@ export function Investigation({ machine, ids, clock }: { machine: InvestigationD
       <div className="summary-card"><span className="summary-icon teal"><Activity size={17} aria-hidden /></span>
         <div><p>Current state</p><StateBadge state={machine.state?.state} /></div></div>
       <div className="summary-card"><span className="summary-icon indigo"><Timer size={17} aria-hidden /></span>
-        <div><p>Time in current state</p><strong>{duration(machine.state ? (clock.at_ms - machine.state.state_start_ms) / 1000 : null)}</strong></div></div>
+        <div><p>Time in current state</p><strong>{duration(machine.state ? (clock.at_ms - machine.state.state_start_ms) / 1000 : null, true)}</strong></div></div>
       <div className="summary-card"><span className="summary-icon amber"><Radio size={17} aria-hidden /></span>
         <div><p>Active alarm</p><strong>{alarmsLabel(machine.state?.logged_alarm)}</strong></div></div>
       <div className="summary-card"><span className="summary-icon violet"><Clock3 size={17} aria-hidden /></span>
         <div><p>Combined disruption in view</p><strong>{duration(downtime)}</strong></div></div>
     </div>
     <section className="panel">
-      <PanelTitle title="Operating timeline" detail={`${formatClock(clock.since_ms)}–${formatClock(clock.at_ms)} SGT · Day ${clock.day}`}
+      <PanelTitle title="Operating timeline" detail={`${formatEvidenceClock(clock.since_ms, clock)}–${formatClock(clock.at_ms)} SGT · Day ${clock.day}`}
         action={<ActionLink secondary href={`/forecasts/${machine.equipment_id}`}>View forecasts</ActionLink>} />
       {range > 0 ? <div className="timeline">
         <div className="timeline-track" role="img" aria-label="Recorded states during the selected three-hour window">
@@ -48,12 +48,12 @@ export function Investigation({ machine, ids, clock }: { machine: InvestigationD
             const width = Math.max(0, event.observed_end_ms - left) / range
             return width > 0 ? <span key={event.start_ms} className={`timeline-span state-${event.state}`}
               style={{ left: `${100 * (left - clock.since_ms) / range}%`, width: `${100 * width}%` }}
-              title={`${stateName(event.state)} · ${formatClock(left)}–${formatClock(event.observed_end_ms)}`} /> : null
+              title={`${stateName(event.state)} · ${formatEvidenceClock(left, clock)}–${formatEvidenceClock(event.observed_end_ms, clock)}`} /> : null
           })}
         </div>
         <div className="timeline-ticks">{[0, 1, 2, 3].map(tick => <span key={tick}>{formatClock(clock.since_ms + tick * range / 3)}</span>)}</div>
         <div className="timeline-legend">{(Object.keys(stateNames) as MachineState[]).map(state => <StateBadge state={state} key={state} />)}</div>
-      </div> : <p className="empty">The snapshot is at the start of Day 1.</p>}
+      </div> : <p className="empty">The replay is at the start of Day 1.</p>}
     </section>
 
     <div className="split-grid">
@@ -63,7 +63,7 @@ export function Investigation({ machine, ids, clock }: { machine: InvestigationD
           <thead><tr><th scope="col">Starts (SGT)</th><th scope="col">Cartons</th><th scope="col">Downtime</th>
             <th scope="col">Perf. loss</th><th scope="col">Combined</th></tr></thead>
           <tbody>{machine.bins.map(row => <tr key={row.start_ms}>
-            <td>{formatClock(row.start_ms)}</td><td>{formatCount(row.cartons)}</td><td>{duration(row.downtime_seconds)}</td>
+            <td>{formatEvidenceClock(row.start_ms, clock)}</td><td>{formatCount(row.cartons)}</td><td>{duration(row.downtime_seconds)}</td>
             <td>{duration(row.loss_seconds)}</td><td>{duration(row.downtime_seconds == null || row.loss_seconds == null
               ? null : row.downtime_seconds + row.loss_seconds)}</td>
           </tr>)}</tbody>
@@ -89,10 +89,10 @@ export function Investigation({ machine, ids, clock }: { machine: InvestigationD
           }} />} />
         {shown.length ? <div className="event-list">
           {shown.map(event => <details key={event.start_ms}>
-            <summary><span className="mono">{formatClock(event.start_ms, true)}</span><StateBadge state={event.state} />
+            <summary><span className="mono">{formatEvidenceClock(event.start_ms, clock, true)}</span><StateBadge state={event.state} />
               <span>{alarmsLabel(event.logged_alarm)}</span><ChevronDown size={16} aria-hidden /></summary>
             <dl className="event-detail">
-              <div><dt>Through (SGT)</dt><dd>{formatClock(event.observed_end_ms, true)}{event.closed ? "" : " · open"}</dd></div>
+              <div><dt>Through (SGT)</dt><dd>{formatEvidenceClock(event.observed_end_ms, clock, true)}{event.closed ? "" : " · open"}</dd></div>
               <div><dt>Source CSV line</dt><dd>{formatCount(event.csv_line)}</dd></div>
               <div><dt>Input counter</dt><dd>{formatCount(event.pi)}</dd></div>
               <div><dt>Output counter</dt><dd>{formatCount(event.po)}</dd></div>
@@ -109,7 +109,7 @@ export function Investigation({ machine, ids, clock }: { machine: InvestigationD
         <PanelTitle title="Recent state transitions" />
         {machine.transitions.length ? <div className="table-scroll"><table><thead><tr><th scope="col">Time (SGT)</th><th scope="col">From</th><th scope="col">To</th></tr></thead>
           <tbody>{machine.transitions.slice(0, 10).map(row => <tr key={row.transition_ms}>
-            <td>{formatClock(row.transition_ms, true)}</td><td>{stateName(row.previous_state)}</td><td>{stateName(row.new_state)}</td>
+            <td>{formatEvidenceClock(row.transition_ms, clock, true)}</td><td>{stateName(row.previous_state)}</td><td>{stateName(row.new_state)}</td>
           </tr>)}</tbody></table></div> : <p className="empty">No state changes in this window.</p>}
       </section>
     </div>

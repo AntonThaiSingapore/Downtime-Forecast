@@ -2,7 +2,7 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-**Stage 09 complete on 2026-12-21 SGT. Stage 10 awaits Anton's confirmation.**
+**Stage 10 complete on 2026-12-23 SGT. Stage 11 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
@@ -15,7 +15,7 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 07 | Model validation and comparison | **Complete.** Compared the finalists and both cutoff policies, froze the choices, and verified 167,504 independent test forecasts. |
 | 08 | Explainable AI and anomaly detection | **Complete.** Verified 27,174 replay explanations, global and permutation importance, three charts, and 83,752 test anomaly scores. |
 | 09 | Dashboard development | **Complete.** Seven dashboard views, a verified Day 1 preview, and desktop and mobile browser checks. |
-| 10 | Historical replay | Pending. Use the independent December 1–10 period. |
+| 10 | Historical replay | **Complete.** All five machines, ten historical days, browser-owned clocks, timestamp-gated evidence, and four playback speeds. |
 | 11 | Industrial AI Copilot | Pending. Implement evidence tools and a deterministic fallback. |
 | 12 | Integration testing | Pending. Verify replay, data, API, and frontend behaviour together. |
 | 13 | GitHub and Vercel deployment | Pending. Git access, published project configuration, and external actions require review at that stage. |
@@ -172,3 +172,18 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 | Next.js build and type checks | Pass | React and TypeScript compile and prerender the dashboard routes |
 | Desktop and mobile interaction | Pass | Tested horizon, machine, alert, event, forecast and validation controls in Chromium |
 | Noon practice snapshot | Pass | Isolated export measured 70.66% two-hour risk for `s_1` |
+
+## Stage 10 handoff
+
+- Exported 8,843 state intervals and 27,174 frozen forecasts from the December 1–10 independent test slice. The compressed archive is 4,499,012 bytes and an isolated rebuild reproduced it byte for byte. [Replay audit](outputs/data_quality/stage_10_replay_audit.json), [output register](OUTPUT_FILE_REGISTER.md)
+- Playback begins at the current Singapore time on Day 1 at 1×. Each browser can play, pause, restart and jump at 1×, 10×, 60× or 600×. The replay pauses at the end of Day 10. [Clock controls](web/components/replay-bar.tsx), [replay lesson](learning/HISTORICAL_REPLAY.md)
+- The endpoint returns evidence through the requested timestamp. Open intervals are clipped at the clock, closure-time counter and speed values remain unavailable until closure, and outcomes mature only once their windows have ended. [Replay route](web/app/api/replay/route.ts), [evidence selection](web/lib/replay-view.ts)
+- Verified the `s_1` transition at Day 1 10:15:58.418 SGT. It moves from production to unscheduled downtime and the two-hour forecast changes from 71.37% to 79.47% at the same timestamp. [SQL checks](SQL/stage_10_examples.sql), [desktop capture](outputs/screenshots/stage_10_replay_desktop.png)
+- Stage 11 will use the replay time and machine evidence to build the Industrial AI Copilot after confirmation. [Verified tests](docs/TEST_REPORT.md)
+
+| Stage 10 check | Result | Evidence |
+|---|---|---|
+| Export and chronological data gates | Pass | Four independent SQL queries, verified test counts and identical rebuild |
+| Automated replay checks | Pass | Eight replay tests and 63 Python regression tests |
+| Production build and archive tracing | Pass | Next.js prerendered the application pages and included the private replay archive for the dynamic route |
+| Desktop and mobile playback | Pass | Chromium verified all ten days, elapsed duration, event/outcome boundaries, two isolated visitors, speed controls and end/restart |

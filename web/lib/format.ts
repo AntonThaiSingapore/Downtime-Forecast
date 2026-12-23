@@ -1,4 +1,5 @@
-import { featureKeys, type Feature, type Forecast, type MachineState, type Trigger } from "./types"
+import { DAY_MS } from "./replay-clock"
+import { featureKeys, type Clock, type Feature, type Forecast, type MachineState, type Trigger } from "./types"
 
 const locale = "en-SG"
 const clock = new Intl.DateTimeFormat("en-GB", {
@@ -8,9 +9,23 @@ const preciseClock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Singapore", hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit",
   fractionalSecondDigits: 3,
 })
+const secondsClock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Singapore", hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit",
+})
 const integer = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 })
 
 export const formatClock = (ms: number, precise = false) => (precise ? preciseClock : clock).format(ms)
+export const formatReplayClock = (ms: number) => secondsClock.format(ms)
+
+export function formatEvidenceClock(ms: number, current: Clock, precise = false) {
+  const offset = 8 * 3600_000
+  const day = current.day + Math.floor((ms + offset) / DAY_MS) - Math.floor((current.at_ms + offset) / DAY_MS)
+  const time = formatClock(ms, precise)
+  if (day === current.day) return time
+  if (day < 1) return `Before Day 1 · ${time}`
+  if (day > 10) return `After Day 10 · ${time}`
+  return `Day ${day} · ${time}`
+}
 export const formatCount = (value: number | null | undefined) => value == null ? "Unavailable" : integer.format(value)
 export const formatPercent = (value: number | null | undefined, digits = 1) =>
   value == null ? "Unavailable" : `${(100 * value).toFixed(digits)}%`
@@ -35,12 +50,14 @@ const scopeNames: Record<string, string> = {
 }
 export const scopeName = (scope: string) => scopeNames[scope] ?? scope
 
-export function duration(seconds: number | null | undefined): string {
+export function duration(seconds: number | null | undefined, showElapsedSeconds = false): string {
   if (seconds == null) return "Unavailable"
-  if (seconds < 60) return `${Math.round(seconds)}s`
+  if (seconds < 60) return `${Math.floor(seconds)}s`
   const hours = Math.floor(seconds / 3600)
   const minutes = Math.floor(seconds / 60) % 60
-  return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m ${Math.floor(seconds % 60)}s`
+  const remaining = Math.floor(seconds % 60)
+  if (hours === 0) return `${minutes}m ${remaining}s`
+  return `${hours}h ${minutes}m${showElapsedSeconds ? ` ${remaining}s` : ""}`
 }
 
 export const featureLabels: Record<Feature, string> = {

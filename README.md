@@ -6,7 +6,7 @@ This project studies the next-hour and next-two-hour risk of operational disrupt
 
 ## Current milestone
 
-Stage 09 provides a desktop-first dashboard for a verified Day 1 historical snapshot. It connects five machine states, both forecast horizons, event evidence, SHAP and anomaly scores, and model validation. All 63 Python tests and the Next.js build pass. [Dashboard lesson](learning/13_APPLICATION_ARCHITECTURE.md), [progress tracker](PROJECT_PROGRESS.md)
+Stage 10 replays ten historical days across five machines. The dashboard connects the replay clock to 27,174 frozen forecasts, event evidence, SHAP explanations, and anomaly scores. All 63 Python tests, eight replay tests and the Next.js build pass. [Replay lesson](learning/HISTORICAL_REPLAY.md), [progress tracker](PROJECT_PROGRESS.md)
 
 ## Rebuild the data and explore it
 
@@ -25,6 +25,7 @@ python -m venv .venv
 .venv/bin/python -m src.machine_learning.validate_models test
 .venv/bin/python -m src.explainability.build_explanations
 .venv/bin/python -m src.dashboard.build_snapshot
+.venv/bin/python -m src.dashboard.build_replay
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
@@ -32,23 +33,24 @@ Use Python 3.14.6 with the pinned packages. Stages 04 and 05 build historical in
 
 ## Open the local dashboard
 
-From the project folder in WSL with Node.js and npm on your path, install the pinned dependencies and run the checked preview. Stage 09 was verified with Node 24.
+From the project folder in WSL with Node.js 24 and npm on your path, install the pinned dependencies and run the replay.
 
 ```bash
 cd web
 npm ci
+npm run test:replay
 npm run typecheck
 npm run build
 npm run start -- --port 3119
 ```
 
-Open the local Day 1 preview while the server runs. [Downtime Risk dashboard](http://127.0.0.1:3119/downtime-risk), [desktop screenshot](outputs/screenshots/stage_09_fleet_desktop.png), [WSL walkthrough](learning/13_APPLICATION_ARCHITECTURE.md#7-how-can-i-run-it-myself)
+The local dashboard opens on Day 1 at the current Singapore time. Use the playback controls to pause, restart, or jump to a different day. [Downtime Risk dashboard](http://127.0.0.1:3119/downtime-risk), [desktop screenshot](outputs/screenshots/stage_10_replay_desktop.png), [WSL walkthrough](learning/HISTORICAL_REPLAY.md#7-how-can-i-run-it-myself)
 
 ## Data and architecture
 
 The authoritative log is `data/raw/raw_data.csv`. The published hourly CSV is used for reference. The model target combines unscheduled downtime and performance loss within each future window. [Project specification](PROJECT_SPEC.md), [data quality findings](docs/DATA_QUALITY_REPORT.md)
 
-The local pipeline imports the CSVs into DuckDB, exports features and outcomes to Parquet, and builds candidate model bundles. Stage 09 exports a timestamp-safe JSON snapshot for the dashboard. [Database schema](docs/DATABASE_SCHEMA.md), [architecture and folder map](docs/APPLICATION_ARCHITECTURE.md)
+The local pipeline imports the CSVs into DuckDB, exports features and outcomes to Parquet, and builds candidate model bundles. The replay route reads a fixed, compressed ten-day archive and returns only the machine evidence available through the requested time. [Database schema](docs/DATABASE_SCHEMA.md), [architecture and folder map](docs/APPLICATION_ARCHITECTURE.md)
 
 ## Dataset credit
 

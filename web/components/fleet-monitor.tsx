@@ -7,12 +7,15 @@ import {
 } from "lucide-react"
 import { ActionLink, AlertBadge, HorizonToggle, PageTitle, PanelTitle, Segment, StateBadge } from "./ui"
 import { Plot, seriesColors } from "./plot"
+import { ReplayContent, useReplay } from "./replay-provider"
+import type { ReplayFrame } from "@/lib/replay-types"
 import {
-  alarmsLabel, contributions, duration, formatClock, formatPercent, formatPoints, inputAvailability, triggerName,
+  alarmsLabel, contributions, duration, formatClock, formatEvidenceClock, formatPercent, formatPoints, inputAvailability, triggerName,
 } from "@/lib/format"
-import type { Clock, Horizon, Machine, Risk } from "@/lib/types"
+import type { Clock, Horizon, Risk } from "@/lib/types"
 
-export type MonitorMachine = Pick<Machine, "equipment_id" | "state" | "forecasts" | "anomaly" | "risk_history">
+type MonitorMachine = Pick<ReplayFrame["machines"][number],
+  "equipment_id" | "state" | "forecasts" | "anomaly" | "risk_history" | "recent_disruption_seconds_60m">
 const filters = [{ value: "all", label: "All machines" }, { value: "elevated", label: "Elevated" }] as const
 
 function RiskCell({ risk }: { risk: Risk | undefined }) {
@@ -93,24 +96,23 @@ export function FleetMonitor({ machines, clock }: { machines: MonitorMachine[]; 
           </div>
           <dl className="detail-list">
             <div><dt><Clock3 size={15} aria-hidden />Time in state</dt>
-              <dd>{duration(selected.state ? (clock.at_ms - selected.state.state_start_ms) / 1000 : null)}</dd></div>
+              <dd>{duration(selected.state ? (clock.at_ms - selected.state.state_start_ms) / 1000 : null, true)}</dd></div>
             <div><dt><CircleAlert size={15} aria-hidden />Active alarm</dt><dd>{alarmsLabel(selected.state?.logged_alarm)}</dd></div>
             <div><dt><Activity size={15} aria-hidden />Recent disruption · 1h</dt>
-              <dd>{duration(forecast?.unscheduled_downtime_seconds_60m == null || forecast.performance_loss_seconds_60m == null
-                ? null : forecast.unscheduled_downtime_seconds_60m + forecast.performance_loss_seconds_60m)}</dd></div>
+              <dd>{duration(selected.recent_disruption_seconds_60m)}</dd></div>
             <div><dt><Fingerprint size={15} aria-hidden />Anomaly</dt>
               <dd>{selected.anomaly ? selected.anomaly.is_anomaly ? "Flagged" : "Below cutoff" : "Unavailable"}</dd></div>
             <div><dt><ScanLine size={15} aria-hidden />Historical inputs</dt><dd>{inputAvailability(forecast)}</dd></div>
           </dl>
           <div className="forecast-origin">
-            {forecast ? <>Forecast issued at <strong>{formatClock(forecast.origin_ms)} SGT</strong> · {triggerName(forecast.trigger_type)}</> : "Forecast unavailable at this snapshot"}
+            {forecast ? <>Forecast issued at <strong>{formatEvidenceClock(forecast.origin_ms, clock, true)} SGT</strong> · {triggerName(forecast.trigger_type)}</> : "Forecast unavailable at this replay time"}
           </div>
           <ActionLink href={`/investigation/${selected.equipment_id}`}>Investigate {selected.equipment_id}</ActionLink>
         </> : <p className="empty">Select a machine to inspect its evidence.</p>}
       </section>
 
       <section className="panel trend-panel">
-        <PanelTitle title="Recent risk trends" detail="Historical forecasts up to the snapshot" />
+        <PanelTitle title="Recent risk trends" detail="Historical forecasts up to the replay clock" />
         <Plot domain={[clock.since_ms, clock.at_ms]} formatX={formatClock} label="Forecast risk by machine and Singapore time"
           series={machines.map((machine, index) => ({
             label: machine.equipment_id, color: seriesColors[index], stepAfter: true,
@@ -128,4 +130,11 @@ export function FleetMonitor({ machines, clock }: { machines: MonitorMachine[]; 
       </section>
     </div>
   </>
+}
+
+export function ReplayFleet() {
+  const { frame } = useReplay()
+  return <ReplayContent>
+    {frame ? <FleetMonitor machines={frame.machines} clock={frame.clock} /> : null}
+  </ReplayContent>
 }

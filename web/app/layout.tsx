@@ -2,8 +2,10 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
-import { Navigation, Topbar } from "@/components/navigation"
-import { snapshot } from "@/lib/data"
+import { Navigation } from "@/components/navigation"
+import { ReplayBar } from "@/components/replay-bar"
+import { ReplayProvider } from "@/components/replay-provider"
+import { replayManifest } from "@/lib/replay-manifest"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -16,11 +18,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <body>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="shell">
-        <Navigation clock={snapshot.clock} />
-        <div className="workspace">
-          <Topbar clock={snapshot.clock} />
-          <main id="main-content" className="content">{children}</main>
-        </div>
+        <Navigation />
+        <ReplayProvider manifest={replayManifest}>
+          <div className="workspace">
+            <ReplayBar />
+            <main id="main-content" className="content">{children}</main>
+          </div>
+        </ReplayProvider>
       </div>
     </body>
   </html>

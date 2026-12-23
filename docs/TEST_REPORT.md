@@ -1,5 +1,18 @@
 # Test report
 
+## Stage 10 historical replay
+
+| Check | Result | Evidence |
+|---|---|---|
+| Replay coverage and provenance | Pass | Independent DuckDB matched 8,843 original state intervals, 27,174 saved probabilities and thresholds, and replay anomaly scores. All five archived timelines have complete state coverage under the approved idle classification. |
+| Reproducible archive | Pass | The 4,499,012-byte archive and its manifest matched an isolated rebuild byte for byte. All source and output fingerprints matched. |
+| Forecast and observation boundaries | Pass | Day 1 `s_1` changes state at 10:15:58.418 SGT. Two-hour risk moves from 71.37% to 79.47%. The observed last-hour disruption measures 30.612 seconds at 10:16:01. |
+| Outcome and API bounds | Pass | Independent SQL counted 26,963 outcomes that can mature in the replay and 211 that extend to or beyond the end boundary. Browser requests verified all ten days, closure-time censoring, and time bounds. The private archive path returned 404. |
+| Automated regression checks | Pass | Eight [replay tests](../web/tests/replay.test.mjs) and 63 Python tests. The replay reproduces the Stage 09 example and presents absent state intervals as Unknown. |
+| Build and local browser checks | Pass | TypeScript and the Next.js production build passed. The dynamic route trace includes the compressed archive. Chromium verified current-SGT initialization, playback, route transitions, stale-response cancellation, two independent visitors, mobile controls and Day 10 end/restart. |
+
+[Independent SQL](../SQL/stage_10_examples.sql), [replay audit](../outputs/data_quality/stage_10_replay_audit.json), [desktop capture](../outputs/screenshots/stage_10_replay_desktop.png), [mobile capture](../outputs/screenshots/stage_10_replay_mobile.png)
+
 ## Stage 09 desktop dashboard
 
 | Check | Result | Evidence |

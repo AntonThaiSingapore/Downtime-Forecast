@@ -2,6 +2,18 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Stage 10 generated outputs
+
+The replay archive was generated **2026-12-23 10:12:36 UTC**, or **18:12:36 SGT**. Run `.venv/bin/python -m src.dashboard.build_replay` from the project folder. The final screenshots were captured about **18:29 SGT**. [Replay exporter](src/dashboard/build_replay.py), [replay lesson](learning/HISTORICAL_REPLAY.md)
+
+| Filename and location | Format and dimensions | Bytes at generation | Purpose and how to open | Deployment use |
+|---|---|---:|---|---|
+| [stage_10_replay_v1.json.gz](web/data/replay/stage_10_replay_v1.json.gz) | Gzip JSON, 5 machines, 8,843 intervals, 13,587 two-horizon forecast origins | 4,499,012 | Fixed time-indexed data, including saved explanations and mature outcomes. Read through the replay endpoint or decompress locally. | Private input packaged with the replay route. |
+| [stage_10_manifest.json](web/data/replay/stage_10_manifest.json) | JSON, 8 top-level fields | 725 | Epoch bounds, fleet, feature order and archive fingerprint. Open in VS Code. | Replay configuration. |
+| [stage_10_replay_audit.json](outputs/data_quality/stage_10_replay_audit.json) | JSON, 8 top-level fields | 4,103 | Source/output fingerprints and actual per-machine coverage. Open in VS Code. | Reproducibility evidence. |
+| [stage_10_replay_desktop.png](outputs/screenshots/stage_10_replay_desktop.png) | PNG, 1,440 × 1,136 pixels | 175,604 | Day 1 desktop capture during the `s_1` event. Open in an image viewer. | Portfolio and QA evidence. |
+| [stage_10_replay_mobile.png](outputs/screenshots/stage_10_replay_mobile.png) | PNG, 390 × 2,175 pixels | 150,115 | Day 4 capture with working playback and time navigation at mobile width. Open in an image viewer. | Responsive QA evidence. |
+
 ## Stage 09 generated outputs
 
 The dashboard snapshot was generated **2026-12-21 12:44:37 UTC**, or **20:44:37 SGT**. Run `.venv/bin/python -m src.dashboard.build_snapshot` from the project folder. The browser screenshots were captured during the final local preview checks at about **20:55 SGT**. [Snapshot builder](src/dashboard/build_snapshot.py), [dashboard lesson](learning/13_APPLICATION_ARCHITECTURE.md)
@@ -153,6 +165,7 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [SQL/stage_07_episodes.sql](SQL/stage_07_episodes.sql) and [SQL/stage_07_examples.sql](SQL/stage_07_examples.sql) | Identify sustained disruptions and verify the cutoff comparison, test metrics, and alert grouping. | VS Code and DuckDB |
 | [SQL/stage_08_examples.sql](SQL/stage_08_examples.sql) | Reconstruct the worked forecast, inspect the input contributions, and verify anomaly cutoffs. | VS Code and DuckDB |
 | [SQL/stage_09_examples.sql](SQL/stage_09_examples.sql) | Verify the displayed fleet probabilities, one machine’s anomaly score, and completed retrospective windows. | VS Code and DuckDB |
+| [SQL/stage_10_examples.sql](SQL/stage_10_examples.sql) | Reproduce the daily counts, exact event transition, outcome maturity and rolling disruption totals. | VS Code and DuckDB |
 | [learning/00_LEARNING_GUIDE.md](learning/00_LEARNING_GUIDE.md) | Stage roadmap and independent competency checks. | VS Code Markdown Preview |
 | [learning/01_PROJECT_SETUP.md](learning/01_PROJECT_SETUP.md) | Setup commands, walkthrough, exercises, and interview questions. | VS Code Markdown Preview |
 | [docs/APPLICATION_ARCHITECTURE.md](docs/APPLICATION_ARCHITECTURE.md) | Planned architecture and folder map. | VS Code Markdown Preview |
@@ -165,6 +178,7 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [learning/10_MODEL_VALIDATION.md](learning/10_MODEL_VALIDATION.md) | Chronological validation, threshold and calibration math, measured independent results, SQL practice and interview questions. | VS Code Markdown Preview |
 | [learning/11_EXPLAINABLE_AI.md](learning/11_EXPLAINABLE_AI.md) and [learning/12_ANOMALY_DETECTION.md](learning/12_ANOMALY_DETECTION.md) | Explanation and anomaly concepts, actual machine examples, parameters, exercises, and interview preparation. | VS Code Markdown Preview |
 | [learning/13_APPLICATION_ARCHITECTURE.md](learning/13_APPLICATION_ARCHITECTURE.md) | Dashboard data flow, TSX and Python walkthrough, WSL commands, independent verification, exercises and interview questions. | VS Code Markdown Preview |
+| [learning/HISTORICAL_REPLAY.md](learning/HISTORICAL_REPLAY.md) | Replay clock, historical evidence boundaries, real machine example and independent practice. | VS Code Markdown Preview |
 | [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) and [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) | Data relationships, keys, fields, units, and provenance. | VS Code Markdown Preview |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Reproducible checks and results by stage. | VS Code Markdown Preview |
 

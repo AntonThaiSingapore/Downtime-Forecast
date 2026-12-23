@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "start_ms": 1638288000000,
+  "end_ms": 1639152000000,
+  "timezone": "Asia/Singapore",
+  "offset_ms": 28800000,
+  "machine_ids": [
+    "s_1",
+    "s_2",
+    "s_3",
+    "s_4",
+    "s_5"
+  ],
+  "features": [
+    "current_state",
+    "state_elapsed_seconds",
+    "unscheduled_downtime_seconds_15m",
+    "performance_loss_seconds_15m",
+    "unscheduled_downtime_seconds_60m",
+    "performance_loss_seconds_60m",
+    "downtime_start_count_60m",
+    "alarm_activation_count_60m",
+    "output_cartons_per_hour_60m",
+    "counter_measured_seconds_60m",
+    "latest_reported_speed",
+    "latest_speed_age_seconds"
+  ],
+  "archive_sha256": "57bfca7e16c187d5c95faeed9bbc1f7dede2eeffa8c85c65a38dd91ca9d2d039"
+}

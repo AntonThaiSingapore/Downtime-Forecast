@@ -4,10 +4,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   Activity, ArrowUpRight, BookOpen, ChartNoAxesCombined, Clock3,
-  Factory, Gauge, LayoutDashboard, ScanLine, Workflow, Wrench,
+  Gauge, LayoutDashboard, ScanLine, Workflow, Wrench,
 } from "lucide-react"
-import { formatClock } from "@/lib/format"
-import type { Clock } from "@/lib/types"
 
 const sections = [
   { heading: "Operations", items: [
@@ -23,7 +21,7 @@ const sections = [
   ] },
 ]
 
-export function Navigation({ clock }: { clock: Clock }) {
+export function Navigation() {
   const path = usePathname()
   return <aside className="sidebar">
     <Link className="brand" href="/downtime-risk">
@@ -42,18 +40,8 @@ export function Navigation({ clock }: { clock: Clock }) {
       </div>)}
     </nav>
     <div className="sidebar-footer">
-      <div className="sidebar-clock"><Clock3 size={17} aria-hidden /><div><strong>Day {clock.day} · {formatClock(clock.at_ms)} SGT</strong><span>Historical snapshot</span></div></div>
+      <div className="sidebar-clock"><Clock3 size={17} aria-hidden /><div><strong>10 replay days · SGT</strong><span>Historical packaging-machine logs</span></div></div>
       <a href="https://antonthai.dev" target="_blank" rel="noreferrer">Anton Thai <ArrowUpRight size={14} aria-hidden /></a>
     </div>
   </aside>
-}
-
-export function Topbar({ clock }: { clock: Clock }) {
-  return <div className="topbar">
-    <span className="topbar-title"><Factory size={17} strokeWidth={1.8} aria-hidden />Packaging machine fleet</span>
-    <div className="topbar-context">
-      <span className="snapshot-label"><i aria-hidden="true" />Historical snapshot</span>
-      <span className="topbar-time"><Clock3 size={16} aria-hidden />Day {clock.day} · {formatClock(clock.at_ms)} SGT</span>
-    </div>
-  </div>
 }

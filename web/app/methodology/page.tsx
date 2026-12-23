@@ -12,7 +12,7 @@ export default function Methodology() {
         <div><Database size={21} aria-hidden /><strong>Machine intervals</strong><span>DuckDB normalizes state, alarm and counter observations.</span></div>
         <div><Layers size={21} aria-hidden /><strong>Features and labels</strong><span>Parquet separates past measurements and future outcomes.</span></div>
         <div><Activity size={21} aria-hidden /><strong>Calibrated risks</strong><span>Frozen classifier pipelines score both rolling horizons.</span></div>
-        <div><ScanLine size={21} aria-hidden /><strong>Dashboard evidence</strong><span>A compact snapshot supplies Next.js with verified rows.</span></div>
+        <div><ScanLine size={21} aria-hidden /><strong>Dashboard evidence</strong><span>A fixed replay archive supplies evidence through the selected clock time.</span></div>
       </div>
     </section>
     <div className="split-grid methods-grid">
@@ -34,10 +34,10 @@ export default function Methodology() {
         <div className="prose"><p>The one-hour forecast uses a pooled random forest with machine ID. Separate machine models built with XGBoost provide two-hour risk. SHAP starts at a training reference probability and adds or subtracts percentage points for each input.</p>
           <p>Isolation Forest compares the combined observations to that machine’s history. The anomaly flag uses a separate cutoff based on its September scheduled observations.</p></div></section>
       <section className="panel"><PanelTitle title="Point-in-time evidence" />
-        <div className="prose"><p>The time-indexed snapshot stores both forecast origins and raw event keys. The forecast page reveals retrospective outcomes after their windows have ended. Missing readings are shown as unavailable or unknown.</p>
+        <div className="prose"><p>The ten-day archive stores forecast origins and raw event keys. Each browser controls its own clock in Singapore time. The forecast page reveals retrospective outcomes after their windows have ended. Missing readings are shown as unavailable or unknown.</p>
           <p>The planned Copilot will retrieve timestamped evidence and distinguish recorded findings from hypotheses an engineer can verify.</p></div></section>
       <section className="panel"><PanelTitle title="Reproducible application" />
-        <div className="prose"><p>Python generates the compact application data from fingerprint-checked inputs. The frontend joins machine, timestamp and horizon for forecast evidence and machine and timestamp for anomaly scores.</p>
+        <div className="prose"><p>Python packages the compact replay archive from fingerprint-checked inputs. The replay endpoint applies the selected time before returning machine states, forecasts and source events to the dashboard.</p>
           <p>Local evaluation runs from the project workspace. The deployment stage will serve compact replay files and validate the dashboard against the saved outputs.</p></div></section>
     </div>
   </>
