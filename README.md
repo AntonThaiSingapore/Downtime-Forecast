@@ -6,7 +6,7 @@ This project studies the next-hour and next-two-hour risk of operational disrupt
 
 ## Current milestone
 
-Stage 11 adds the Industrial AI Copilot. Ten read-only tools answer questions about machine risk, alarms, operating history, and model explanations at the dashboard time. The local demo uses deterministic tool selection. An optional live AI integration can select and order verified findings after separate approval. [Copilot lesson](learning/14_INDUSTRIAL_AI_COPILOT.md), [progress tracker](PROJECT_PROGRESS.md)
+Stage 12 verifies the historical replay and Industrial AI Copilot together. DuckDB independently checked the model inputs and both labels for all replay forecast origins. The production APIs matched 100 reference machine snapshots, and Chromium checked the evidence workflow on desktop and mobile. [Integration lesson](learning/15_TESTING_AND_DEBUGGING.md), [data audit](outputs/data_quality/stage_12_integration_audit.json), [progress tracker](PROJECT_PROGRESS.md)
 
 ## Rebuild the data and explore it
 
@@ -48,6 +48,8 @@ npm run start -- --port 3119
 The local dashboard opens on Day 1 at the current Singapore time. **Pause** freezes the dashboard, and **Run** returns to the browser's current Singapore time on Day 1 and refreshes the data. Use **Jump** to inspect a specific day and time. [Downtime Risk dashboard](http://127.0.0.1:3119/downtime-risk), [desktop screenshot](outputs/screenshots/stage_10_replay_desktop.png), [WSL walkthrough](learning/HISTORICAL_REPLAY.md#7-how-can-i-run-it-myself)
 
 To try the Copilot, jump to Day 1 at **10:16:01 SGT**, select `s_1` and **Next 2 hours**, then ask why the forecast probability changed. The answer traces the move from **71.37% to 79.47%** to two original forecasts and the transition at CSV line 122,415. With the preview running, run `npm run test:copilot-api` from `web` to verify the endpoint. [Local Copilot](http://127.0.0.1:3119/copilot), [Copilot screenshot](outputs/screenshots/stage_11_copilot_desktop.png), [independent SQL](SQL/stage_11_examples.sql)
+
+To repeat the full verification, run `.venv/bin/python -m src.dashboard.check_integration` from the project root. From `web`, install the matching Chromium headless build with `npm exec -- playwright-core install --only-shell chromium`, then run `npm run test:integration` while the production preview is running. [WSL test commands](learning/15_TESTING_AND_DEBUGGING.md#7-how-can-i-run-it-myself), [test report](docs/TEST_REPORT.md)
 
 ## Data and architecture
 

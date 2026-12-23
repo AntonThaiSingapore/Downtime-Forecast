@@ -1,0 +1,42 @@
+{
+  "stage": "12",
+  "integrity": "Pass",
+  "generated_at_utc": "2026-12-23T13:49:01.283554+00:00",
+  "source_fingerprints_verified": 21,
+  "verified_rows": {
+    "source_intervals": 8843,
+    "state_transitions": 8787,
+    "alarm_activations": 1953,
+    "origins": 13587,
+    "feature_vectors": 13587,
+    "frozen_forecasts": 27174,
+    "anomaly_scores": 13587,
+    "fresh_labels": 27174,
+    "stored_replay_outcomes": 26963
+  },
+  "trigger_counts": {
+    "event": 8787,
+    "scheduled": 4800
+  },
+  "max_shap_reconstruction_error": 5.551115123125783e-16,
+  "model_reload": [
+    {
+      "horizon_minutes": 60,
+      "rows": 13587,
+      "max_probability_error": 6.661338147750939e-16
+    },
+    {
+      "horizon_minutes": 120,
+      "rows": 13587,
+      "max_probability_error": 0.0
+    }
+  ],
+  "reference_frames": 20,
+  "reference_machine_snapshots": 100,
+  "artifacts": {
+    "web/tests/fixtures/stage_12_replay_expectations.json": {
+      "sha256": "44c22cb6d4347079d4a3660aa241e1dcf818386cd114734b87495d1a9a97a9e2",
+      "bytes": 90808
+    }
+  }
+}

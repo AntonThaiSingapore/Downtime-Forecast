@@ -1,0 +1,2725 @@
+{
+  "archive_sha256": "57bfca7e16c187d5c95faeed9bbc1f7dede2eeffa8c85c65a38dd91ca9d2d039",
+  "samples": [
+    {
+      "name": "day_1_noon",
+      "at_ms": 1638331200000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 67,
+          "recent_disruption_ms": 481508,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.35136902343367504,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.7066448686166644,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638328186808,
+          "csv_line": 122432
+        },
+        "s_2": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 254732,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.7969864499799205,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.9594712621492574,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638331012783,
+          "csv_line": 194043
+        },
+        "s_3": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.006029850369885568,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.02927257388244955,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638288157847,
+          "csv_line": 229746
+        },
+        "s_4": {
+          "mature_outcomes": 56,
+          "recent_disruption_ms": 566323,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.4789721875237627,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.18655630906737244,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638331004612,
+          "csv_line": 321550
+        },
+        "s_5": {
+          "mature_outcomes": 90,
+          "recent_disruption_ms": 483201,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.279838221255708,
+              "threshold": 0.28027822285903503,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.569422880814022,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638330753165,
+          "csv_line": 425605
+        }
+      }
+    },
+    {
+      "name": "day_2_noon",
+      "at_ms": 1638417600000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 22,
+          "recent_disruption_ms": 1833631,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.39332488712448377,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.7075958551117122,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "scheduled_downtime",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638417589167,
+          "csv_line": 122603
+        },
+        "s_2": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 625819,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.8436276133141645,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.9624197495842772,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638417534651,
+          "csv_line": 194235
+        },
+        "s_3": {
+          "mature_outcomes": 18,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.1561893332959879,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.3697217047584126,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638407690515,
+          "csv_line": 229820
+        },
+        "s_4": {
+          "mature_outcomes": 105,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.06048874016612624,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.13673004653535928,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638416134305,
+          "csv_line": 321842
+        },
+        "s_5": {
+          "mature_outcomes": 50,
+          "recent_disruption_ms": 364273,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.22818993077171254,
+              "threshold": 0.28027822285903503,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638417600000,
+              "trigger_type": "scheduled",
+              "probability": 0.516175339985021,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638417209346,
+          "csv_line": 425743
+        }
+      }
+    },
+    {
+      "name": "day_3_noon",
+      "at_ms": 1638504000000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 35,
+          "recent_disruption_ms": 1895848,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.38277229414319747,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.7212629023108814,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638503165758,
+          "csv_line": 122803
+        },
+        "s_2": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 719566,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.8223880252491281,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.9779112940252684,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638503866572,
+          "csv_line": 194436
+        },
+        "s_3": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 3600000,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.960534120161127,
+              "threshold": 0.37380737062680114,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.962867872403016,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "downtime",
+          "logged_alarm": "A_006",
+          "state_start_ms": 1638487203679,
+          "csv_line": 229869
+        },
+        "s_4": {
+          "mature_outcomes": 38,
+          "recent_disruption_ms": 278276,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.14417857781345222,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.08767343172279422,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638502173357,
+          "csv_line": 322143
+        },
+        "s_5": {
+          "mature_outcomes": 18,
+          "recent_disruption_ms": 27367,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.7714631526458312,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638504000000,
+              "trigger_type": "scheduled",
+              "probability": 0.8511847522210301,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638503995593,
+          "csv_line": 425904
+        }
+      }
+    },
+    {
+      "name": "day_4_noon",
+      "at_ms": 1638590400000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 19,
+          "recent_disruption_ms": 1714983,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.3633908226110513,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.7579873889092991,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638588797671,
+          "csv_line": 123081
+        },
+        "s_2": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.0470017572551639,
+              "threshold": 0.4461317619858489,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.1847047459478795,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638588675184,
+          "csv_line": 194576
+        },
+        "s_3": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.023853906434555115,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.04161685450617862,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638566538311,
+          "csv_line": 229956
+        },
+        "s_4": {
+          "mature_outcomes": 102,
+          "recent_disruption_ms": 389363,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.10556716063843617,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.07070680317706401,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "scheduled_downtime",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638589522213,
+          "csv_line": 322348
+        },
+        "s_5": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.12720419594276072,
+              "threshold": 0.28027822285903503,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638590400000,
+              "trigger_type": "scheduled",
+              "probability": 0.26454368119425214,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "scheduled_downtime",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638590304263,
+          "csv_line": 426062
+        }
+      }
+    },
+    {
+      "name": "day_5_noon",
+      "at_ms": 1638676800000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.0023071041068327895,
+              "threshold": 0.29431657171907066,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.0036858899333598056,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638633112657,
+          "csv_line": 123271
+        },
+        "s_2": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.0014199216315188387,
+              "threshold": 0.4461317619858489,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.01880294158013578,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638627902561,
+          "csv_line": 194651
+        },
+        "s_3": {
+          "mature_outcomes": 19,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.05572559569744809,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.16887332952773432,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638671217459,
+          "csv_line": 230051
+        },
+        "s_4": {
+          "mature_outcomes": 62,
+          "recent_disruption_ms": 227168,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.19440942126646574,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.073302363624666,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638676103982,
+          "csv_line": 322594
+        },
+        "s_5": {
+          "mature_outcomes": 25,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.052750935239391214,
+              "threshold": 0.28027822285903503,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638676800000,
+              "trigger_type": "scheduled",
+              "probability": 0.11600328391037801,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638669784171,
+          "csv_line": 426218
+        }
+      }
+    },
+    {
+      "name": "day_6_noon",
+      "at_ms": 1638763200000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 45,
+          "recent_disruption_ms": 184937,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.36059143900090446,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.6946646362068125,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638759885737,
+          "csv_line": 123389
+        },
+        "s_2": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 1055915,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.7799316364406302,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.9558467757137985,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "downtime",
+          "logged_alarm": "A_001",
+          "state_start_ms": 1638763072051,
+          "csv_line": 194673
+        },
+        "s_3": {
+          "mature_outcomes": 43,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.022398000440147996,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.012156278699723074,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "scheduled_downtime",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638758437561,
+          "csv_line": 230132
+        },
+        "s_4": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.0059573554520688686,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.029992552538679915,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638743762208,
+          "csv_line": 322598
+        },
+        "s_5": {
+          "mature_outcomes": 21,
+          "recent_disruption_ms": 1280249,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.4717499732837701,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638763200000,
+              "trigger_type": "scheduled",
+              "probability": 0.6683506569919674,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638763051737,
+          "csv_line": 426300
+        }
+      }
+    },
+    {
+      "name": "day_7_noon",
+      "at_ms": 1638849600000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 31,
+          "recent_disruption_ms": 948619,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.4200317090688859,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.7750983780280547,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638848755924,
+          "csv_line": 123592
+        },
+        "s_2": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 374956,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.5609623935981342,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.9212551596083162,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638848827309,
+          "csv_line": 194782
+        },
+        "s_3": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.0055520609601926165,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.021102195428363647,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638803801559,
+          "csv_line": 230197
+        },
+        "s_4": {
+          "mature_outcomes": 75,
+          "recent_disruption_ms": 197403,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.14101332379250325,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.15139155135887794,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638847174216,
+          "csv_line": 322837
+        },
+        "s_5": {
+          "mature_outcomes": 88,
+          "recent_disruption_ms": 910366,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.6154783537882076,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638849600000,
+              "trigger_type": "scheduled",
+              "probability": 0.7703787293332156,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638849407741,
+          "csv_line": 426498
+        }
+      }
+    },
+    {
+      "name": "day_8_noon",
+      "at_ms": 1638936000000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 17,
+          "recent_disruption_ms": 1042348,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.35031902909418583,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.7865085505996863,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638933538278,
+          "csv_line": 123807
+        },
+        "s_2": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 739796,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.8367939598049284,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.9557809125380137,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638935958949,
+          "csv_line": 195072
+        },
+        "s_3": {
+          "mature_outcomes": 42,
+          "recent_disruption_ms": 548284,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.5548222837680625,
+              "threshold": 0.37380737062680114,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.6907135015786958,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638935774699,
+          "csv_line": 230565
+        },
+        "s_4": {
+          "mature_outcomes": 59,
+          "recent_disruption_ms": 678888,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.19973108320606245,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.12089648831377678,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638934962438,
+          "csv_line": 323063
+        },
+        "s_5": {
+          "mature_outcomes": 18,
+          "recent_disruption_ms": 488340,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.8508176126068375,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638936000000,
+              "trigger_type": "scheduled",
+              "probability": 0.9601849274516144,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638935538120,
+          "csv_line": 426683
+        }
+      }
+    },
+    {
+      "name": "day_9_noon",
+      "at_ms": 1639022400000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 39,
+          "recent_disruption_ms": 1765950,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.31317452714456784,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.6872865054192978,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639020772457,
+          "csv_line": 123963
+        },
+        "s_2": {
+          "mature_outcomes": 17,
+          "recent_disruption_ms": 612637,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.6848731844243001,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.9488541980829993,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639021810857,
+          "csv_line": 195341
+        },
+        "s_3": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 3600000,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.9002098141813076,
+              "threshold": 0.37380737062680114,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.9492868235802996,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "downtime",
+          "logged_alarm": "A_006",
+          "state_start_ms": 1639016825541,
+          "csv_line": 230694
+        },
+        "s_4": {
+          "mature_outcomes": 50,
+          "recent_disruption_ms": 641532,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.1930750530986629,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.1649094338949809,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639020825143,
+          "csv_line": 323333
+        },
+        "s_5": {
+          "mature_outcomes": 20,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.1990247491055884,
+              "threshold": 0.28027822285903503,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639022400000,
+              "trigger_type": "scheduled",
+              "probability": 0.5119826027486375,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639015546611,
+          "csv_line": 426985
+        }
+      }
+    },
+    {
+      "name": "day_10_noon",
+      "at_ms": 1639108800000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 56,
+          "recent_disruption_ms": 3180085,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.47979724877642016,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.8384977137388109,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639108479522,
+          "csv_line": 124188
+        },
+        "s_2": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 189249,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.5475879595645804,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.9313642282699389,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639107936575,
+          "csv_line": 195484
+        },
+        "s_3": {
+          "mature_outcomes": 16,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.06217039481610028,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.21646599904180658,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639101391159,
+          "csv_line": 230824
+        },
+        "s_4": {
+          "mature_outcomes": 55,
+          "recent_disruption_ms": 1308520,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.28764224025072455,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.3406443817860819,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639107421210,
+          "csv_line": 323708
+        },
+        "s_5": {
+          "mature_outcomes": 18,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.031382694154020944,
+              "threshold": 0.28027822285903503,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639108800000,
+              "trigger_type": "scheduled",
+              "probability": 0.047621350142818875,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "idle",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639099847783,
+          "csv_line": 426999
+        }
+      }
+    },
+    {
+      "name": "start",
+      "at_ms": 1638288000000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 0,
+          "recent_disruption_ms": null,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.5679988983803124,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.8494024223631144,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638287609947,
+          "csv_line": 122354
+        },
+        "s_2": {
+          "mature_outcomes": 0,
+          "recent_disruption_ms": null,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.839232414799546,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.8916410471901862,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638287462302,
+          "csv_line": 194013
+        },
+        "s_3": {
+          "mature_outcomes": 0,
+          "recent_disruption_ms": null,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.030446193811936657,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.006062530016489437,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "scheduled_downtime",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638287257847,
+          "csv_line": 229745
+        },
+        "s_4": {
+          "mature_outcomes": 0,
+          "recent_disruption_ms": null,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.9215118336651231,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.9809170374822375,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638287885775,
+          "csv_line": 321399
+        },
+        "s_5": {
+          "mature_outcomes": 0,
+          "recent_disruption_ms": null,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.11909714984816808,
+              "threshold": 0.28027822285903503,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638288000000,
+              "trigger_type": "scheduled",
+              "probability": 0.24112866044854733,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "scheduled_downtime",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638287791896,
+          "csv_line": 425434
+        }
+      }
+    },
+    {
+      "name": "before_stop",
+      "at_ms": 1638324958417,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 38,
+          "recent_disruption_ms": 28030,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.39238824574435244,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.713708865739144,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638323910318,
+          "csv_line": 122414
+        },
+        "s_2": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.0013220342656128773,
+              "threshold": 0.4461317619858489,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.004721305099932182,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638297152038,
+          "csv_line": 194029
+        },
+        "s_3": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.010075157519010756,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.029668305092344784,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638288157847,
+          "csv_line": 229746
+        },
+        "s_4": {
+          "mature_outcomes": 21,
+          "recent_disruption_ms": 1702048,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.7387496830197174,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.9326968160373318,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638324708992,
+          "csv_line": 321520
+        },
+        "s_5": {
+          "mature_outcomes": 76,
+          "recent_disruption_ms": 1360925,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.5015700224918231,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.7105483827244804,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638324751906,
+          "csv_line": 425580
+        }
+      }
+    },
+    {
+      "name": "stop",
+      "at_ms": 1638324958418,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 38,
+          "recent_disruption_ms": 28030,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324958418,
+              "trigger_type": "event",
+              "probability": 0.5735496804637128,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324958418,
+              "trigger_type": "event",
+              "probability": 0.7946951763073701,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "downtime",
+          "logged_alarm": "A_028",
+          "state_start_ms": 1638324958418,
+          "csv_line": 122415
+        },
+        "s_2": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.0013220342656128773,
+              "threshold": 0.4461317619858489,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.004721305099932182,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638297152038,
+          "csv_line": 194029
+        },
+        "s_3": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.010075157519010756,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.029668305092344784,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638288157847,
+          "csv_line": 229746
+        },
+        "s_4": {
+          "mature_outcomes": 21,
+          "recent_disruption_ms": 1702047,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.7387496830197174,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.9326968160373318,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638324708992,
+          "csv_line": 321520
+        },
+        "s_5": {
+          "mature_outcomes": 76,
+          "recent_disruption_ms": 1360924,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.5015700224918231,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.7105483827244804,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638324751906,
+          "csv_line": 425580
+        }
+      }
+    },
+    {
+      "name": "open_stop",
+      "at_ms": 1638324961000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 38,
+          "recent_disruption_ms": 30612,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324958418,
+              "trigger_type": "event",
+              "probability": 0.5735496804637128,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324958418,
+              "trigger_type": "event",
+              "probability": 0.7946951763073701,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "downtime",
+          "logged_alarm": "A_028",
+          "state_start_ms": 1638324958418,
+          "csv_line": 122415
+        },
+        "s_2": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.0013220342656128773,
+              "threshold": 0.4461317619858489,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.004721305099932182,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638297152038,
+          "csv_line": 194029
+        },
+        "s_3": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.010075157519010756,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.029668305092344784,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638288157847,
+          "csv_line": 229746
+        },
+        "s_4": {
+          "mature_outcomes": 21,
+          "recent_disruption_ms": 1699465,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.7387496830197174,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.9326968160373318,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638324708992,
+          "csv_line": 321520
+        },
+        "s_5": {
+          "mature_outcomes": 76,
+          "recent_disruption_ms": 1358342,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.5015700224918231,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.7105483827244804,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638324751906,
+          "csv_line": 425580
+        }
+      }
+    },
+    {
+      "name": "closed_stop",
+      "at_ms": 1638324962318,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 38,
+          "recent_disruption_ms": 31930,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324962318,
+              "trigger_type": "event",
+              "probability": 0.5040149807436148,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324962318,
+              "trigger_type": "event",
+              "probability": 0.7069905656685845,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638324962318,
+          "csv_line": 122416
+        },
+        "s_2": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.0013220342656128773,
+              "threshold": 0.4461317619858489,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.004721305099932182,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638297152038,
+          "csv_line": 194029
+        },
+        "s_3": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.010075157519010756,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.029668305092344784,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638288157847,
+          "csv_line": 229746
+        },
+        "s_4": {
+          "mature_outcomes": 21,
+          "recent_disruption_ms": 1698147,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.7387496830197174,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.9326968160373318,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638324708992,
+          "csv_line": 321520
+        },
+        "s_5": {
+          "mature_outcomes": 76,
+          "recent_disruption_ms": 1357024,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.5015700224918231,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638324900000,
+              "trigger_type": "scheduled",
+              "probability": 0.7105483827244804,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638324751906,
+          "csv_line": 425580
+        }
+      }
+    },
+    {
+      "name": "before_one_hour_outcome",
+      "at_ms": 1638328499999,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 52,
+          "recent_disruption_ms": 2067661,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638328186808,
+              "trigger_type": "event",
+              "probability": 0.7383356874276037,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638328186808,
+              "trigger_type": "event",
+              "probability": 0.9474830350978836,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638328186808,
+          "csv_line": 122432
+        },
+        "s_2": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638327600000,
+              "trigger_type": "scheduled",
+              "probability": 0.04561605332148527,
+              "threshold": 0.4461317619858489,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638327600000,
+              "trigger_type": "scheduled",
+              "probability": 0.24383189151584075,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "scheduled_downtime",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638326127555,
+          "csv_line": 194031
+        },
+        "s_3": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638327600000,
+              "trigger_type": "scheduled",
+              "probability": 0.006029850369885568,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638327600000,
+              "trigger_type": "scheduled",
+              "probability": 0.02927257388244955,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638288157847,
+          "csv_line": 229746
+        },
+        "s_4": {
+          "mature_outcomes": 43,
+          "recent_disruption_ms": 802293,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638327789570,
+              "trigger_type": "event",
+              "probability": 0.7415378870767391,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638327789570,
+              "trigger_type": "event",
+              "probability": 0.8973034296052262,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638327789570,
+          "csv_line": 321532
+        },
+        "s_5": {
+          "mature_outcomes": 92,
+          "recent_disruption_ms": 520818,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638327799695,
+              "trigger_type": "event",
+              "probability": 0.3806232407515185,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638327799695,
+              "trigger_type": "event",
+              "probability": 0.6865805333573248,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638327799695,
+          "csv_line": 425597
+        }
+      }
+    },
+    {
+      "name": "one_hour_outcome",
+      "at_ms": 1638328500000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 54,
+          "recent_disruption_ms": 2067661,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.7144496379912681,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.9517063148908371,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638328186808,
+          "csv_line": 122432
+        },
+        "s_2": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.05545239092066126,
+              "threshold": 0.4461317619858489,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.2513783880472794,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "scheduled_downtime",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638326127555,
+          "csv_line": 194031
+        },
+        "s_3": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.006029850369885568,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.02927257388244955,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638288157847,
+          "csv_line": 229746
+        },
+        "s_4": {
+          "mature_outcomes": 45,
+          "recent_disruption_ms": 802293,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.5984730129492345,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.8862360434026386,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638327789570,
+          "csv_line": 321532
+        },
+        "s_5": {
+          "mature_outcomes": 94,
+          "recent_disruption_ms": 520818,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.2974145513481691,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638328500000,
+              "trigger_type": "scheduled",
+              "probability": 0.5601366247265555,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638327799695,
+          "csv_line": 425597
+        }
+      }
+    },
+    {
+      "name": "before_two_hour_outcome",
+      "at_ms": 1638332099999,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 38,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.35136902343367504,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.7066448686166644,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638328186808,
+          "csv_line": 122432
+        },
+        "s_2": {
+          "mature_outcomes": 13,
+          "recent_disruption_ms": 1129551,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638332012953,
+              "trigger_type": "event",
+              "probability": 0.8466257484229994,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638332012953,
+              "trigger_type": "event",
+              "probability": 0.9526089734149014,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638332012953,
+          "csv_line": 194045
+        },
+        "s_3": {
+          "mature_outcomes": 12,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.006029850369885568,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.02927257388244955,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638288157847,
+          "csv_line": 229746
+        },
+        "s_4": {
+          "mature_outcomes": 50,
+          "recent_disruption_ms": 424641,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.4789721875237627,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638331200000,
+              "trigger_type": "scheduled",
+              "probability": 0.18655630906737244,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638331004612,
+          "csv_line": 321550
+        },
+        "s_5": {
+          "mature_outcomes": 97,
+          "recent_disruption_ms": 812314,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638331714966,
+              "trigger_type": "event",
+              "probability": 0.3661097414962434,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638331714966,
+              "trigger_type": "event",
+              "probability": 0.5861207253930852,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638331714966,
+          "csv_line": 425606
+        }
+      }
+    },
+    {
+      "name": "two_hour_outcome",
+      "at_ms": 1638332100000,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 40,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.3137370315436142,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.6710047402008148,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638328186808,
+          "csv_line": 122432
+        },
+        "s_2": {
+          "mature_outcomes": 15,
+          "recent_disruption_ms": 1129552,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.8479337839049601,
+              "threshold": 0.4461317619858489,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.9513095335925538,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638332012953,
+          "csv_line": 194045
+        },
+        "s_3": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.006029850369885568,
+              "threshold": 0.37380737062680114,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.021102195428363647,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638288157847,
+          "csv_line": 229746
+        },
+        "s_4": {
+          "mature_outcomes": 52,
+          "recent_disruption_ms": 424641,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.14837700643433066,
+              "threshold": 0.3947376077343267,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.09446226631531571,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1638331004612,
+          "csv_line": 321550
+        },
+        "s_5": {
+          "mature_outcomes": 99,
+          "recent_disruption_ms": 812315,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.5101384136575146,
+              "threshold": 0.28027822285903503,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1638332100000,
+              "trigger_type": "scheduled",
+              "probability": 0.6825797932231268,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1638331714966,
+          "csv_line": 425606
+        }
+      }
+    },
+    {
+      "name": "end",
+      "at_ms": 1639151999999,
+      "machines": {
+        "s_1": {
+          "mature_outcomes": 22,
+          "recent_disruption_ms": 2889328,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639151998294,
+              "trigger_type": "event",
+              "probability": 0.5733254657782919,
+              "threshold": 0.29431657171907066,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639151998294,
+              "trigger_type": "event",
+              "probability": 0.9012841009730401,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.8617964472532772
+            }
+          },
+          "state": "performance_loss",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639151998294,
+          "csv_line": 124329
+        },
+        "s_2": {
+          "mature_outcomes": 14,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639151100000,
+              "trigger_type": "scheduled",
+              "probability": 0.005371201990109292,
+              "threshold": 0.4461317619858489,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639151100000,
+              "trigger_type": "scheduled",
+              "probability": 0.002092683448755452,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.6596918172635305
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1639144343202,
+          "csv_line": 195597
+        },
+        "s_3": {
+          "mature_outcomes": 67,
+          "recent_disruption_ms": 1369493,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639151100000,
+              "trigger_type": "scheduled",
+              "probability": 0.46610893213616766,
+              "threshold": 0.37380737062680114,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639151100000,
+              "trigger_type": "scheduled",
+              "probability": 0.5884585767419155,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.36276976191743565
+            }
+          },
+          "state": "production",
+          "logged_alarm": "A_000",
+          "state_start_ms": 1639150192264,
+          "csv_line": 231037
+        },
+        "s_4": {
+          "mature_outcomes": 72,
+          "recent_disruption_ms": 400026,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639151932268,
+              "trigger_type": "event",
+              "probability": 0.6085566354056192,
+              "threshold": 0.3947376077343267,
+              "alert": true,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639151932268,
+              "trigger_type": "event",
+              "probability": 0.9062583450713891,
+              "threshold": 0.42724615420831213,
+              "alert": true,
+              "reference_probability": 0.5403697952598527
+            }
+          },
+          "state": "downtime",
+          "logged_alarm": "A_020",
+          "state_start_ms": 1639151932268,
+          "csv_line": 323790
+        },
+        "s_5": {
+          "mature_outcomes": 28,
+          "recent_disruption_ms": 0,
+          "forecasts": {
+            "60": {
+              "origin_ms": 1639151100000,
+              "trigger_type": "scheduled",
+              "probability": 0.006746550452235195,
+              "threshold": 0.28027822285903503,
+              "alert": false,
+              "reference_probability": 0.4180402014087509
+            },
+            "120": {
+              "origin_ms": 1639151100000,
+              "trigger_type": "scheduled",
+              "probability": 0.01109185231352164,
+              "threshold": 0.42724615420831213,
+              "alert": false,
+              "reference_probability": 0.43696902884960587
+            }
+          },
+          "state": "idle",
+          "logged_alarm": null,
+          "state_start_ms": 1639144165999,
+          "csv_line": 427030
+        }
+      }
+    }
+  ]
+}

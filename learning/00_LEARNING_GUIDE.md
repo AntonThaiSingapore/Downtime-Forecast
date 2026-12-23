@@ -14,7 +14,7 @@ Use the same routine for SQL. Locate the input table, trace one calculation by h
 
 ## Where to start
 
-The current lesson follows a Copilot question from the dashboard clock through a data tool to a cited answer. The preceding lessons trace the historical replay, dashboard, explanations, and model validation. [Stage 11 Industrial AI Copilot](14_INDUSTRIAL_AI_COPILOT.md), [Stage 10 historical replay](HISTORICAL_REPLAY.md), [Stage 09 dashboard](13_APPLICATION_ARCHITECTURE.md), [Stage 08 explainable AI](11_EXPLAINABLE_AI.md), [Stage 08 anomaly detection](12_ANOMALY_DETECTION.md), [Stage 07 validation](10_MODEL_VALIDATION.md)
+The current lesson follows a forecast from independently verified data through the production API and the browser. The preceding lessons trace a Copilot question, the historical replay, dashboard, explanations, and model validation. [Stage 12 integration testing](15_TESTING_AND_DEBUGGING.md), [Stage 11 Industrial AI Copilot](14_INDUSTRIAL_AI_COPILOT.md), [Stage 10 historical replay](HISTORICAL_REPLAY.md), [Stage 09 dashboard](13_APPLICATION_ARCHITECTURE.md), [Stage 08 explainable AI](11_EXPLAINABLE_AI.md), [Stage 08 anomaly detection](12_ANOMALY_DETECTION.md), [Stage 07 validation](10_MODEL_VALIDATION.md)
 
 The earlier lessons cover workspace setup, building the database, exploring the states, and constructing historical features and future targets. [Stage 01 setup](01_PROJECT_SETUP.md), [Stage 02 data engineering](05_DATA_ENGINEERING.md), [Stage 03 EDA](06_EDA_AND_STATISTICS.md), [Stage 04 features](07_FEATURE_ENGINEERING.md), [Stage 05 targets](08_TARGET_ENGINEERING.md)
 

@@ -2,6 +2,15 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Stage 12 generated outputs
+
+Generated **2026-12-23 21:49:01 SGT** by running `.venv/bin/python -m src.dashboard.check_integration` from the project root. The reference snapshot file matched an isolated rebuild byte for byte. [Integration lesson](learning/15_TESTING_AND_DEBUGGING.md)
+
+| Filename and location | Format and dimensions | Bytes at generation | Purpose and how to open | Deployment use |
+|---|---|---:|---|---|
+| [stage_12_integration_audit.json](outputs/data_quality/stage_12_integration_audit.json) | JSON, replay counts and two model reload records | 1,056 | Open in VS Code to inspect the independent source checks and measured comparison errors. | Local QA record. |
+| [stage_12_replay_expectations.json](web/tests/fixtures/stage_12_replay_expectations.json) | JSON, 20 frames and 100 machine snapshots | 90,808 | Compare the real API results with these independently prepared expectations using `npm run test:integration`. | Test input. The production API traces exclude it. |
+
 ## Stage 11 generated outputs
 
 Captured in Chromium at **2026-12-23 21:24 SGT**. Run `npm run build` and `npm run start -- --port 3119` from `web`. Open `/copilot`, jump to Day 1 at 10:16:01 SGT, select `s_1` and the two-hour horizon, then open the cited evidence for the forecast-change or six-hour history question. [Copilot lesson](learning/14_INDUSTRIAL_AI_COPILOT.md)

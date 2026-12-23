@@ -1,7 +1,7 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { ArrowRight, CircleCheck, TriangleAlert } from "lucide-react"
-import { stateName } from "@/lib/format"
+import { stateName, withForecastHorizon } from "@/lib/format"
 import type { Horizon, MachineState } from "@/lib/types"
 
 export function PageTitle({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
@@ -46,8 +46,8 @@ export function ActionLink({ href, children, secondary = false }: { href: string
   return <Link className={secondary ? "button secondary" : "button primary"} href={href}>{children}<ArrowRight size={16} aria-hidden /></Link>
 }
 
-export function MachineLinks({ ids, machine, section }: { ids: string[]; machine: string; section: string }) {
+export function MachineLinks({ ids, machine, section, horizon }: { ids: string[]; machine: string; section: string; horizon: Horizon }) {
   return <nav className="asset-links" aria-label="Choose machine">
-    {ids.map(id => <Link key={id} href={`/${section}/${id}`} aria-current={machine === id ? "page" : undefined}>{id}</Link>)}
+    {ids.map(id => <Link key={id} href={withForecastHorizon(`/${section}/${id}`, horizon)} aria-current={machine === id ? "page" : undefined}>{id}</Link>)}
   </nav>
 }

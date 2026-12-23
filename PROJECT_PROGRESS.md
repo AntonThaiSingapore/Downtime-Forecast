@@ -2,7 +2,7 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-**Stage 11 complete on 2026-12-23 SGT. Stage 12 awaits Anton's confirmation.**
+**Stage 12 complete on 2026-12-23 SGT. Stage 13 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
@@ -17,7 +17,7 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 09 | Dashboard development | **Complete.** Seven dashboard views, a verified Day 1 preview, and desktop and mobile browser checks. |
 | 10 | Historical replay | **Complete.** All five machines, ten historical days, browser-owned clocks, timestamp-gated evidence, and four playback speeds. |
 | 11 | Industrial AI Copilot | **Complete.** Ten evidence tools, cited answers at the replay time, and an optional live integration tested with simulated responses. |
-| 12 | Integration testing | Pending. Verify replay, data, API, and frontend behaviour together. |
+| 12 | Integration testing | **Complete.** Verified the replay data and frozen models, tested production APIs against 100 DuckDB machine snapshots, and checked the desktop and mobile workflows. |
 | 13 | GitHub and Vercel deployment | Pending. Git access, published project configuration, and external actions require review at that stage. |
 | 14 | Final documentation and portfolio integration | Pending. Record measured results, screenshots, and portfolio status when available. |
 
@@ -193,7 +193,7 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 - Added a Copilot page and evidence endpoint. The fleet entry point carries the selected machine and horizon. Each answer holds the original submission time, and replay evidence links restore that time for inspection. [Local Copilot](http://127.0.0.1:3119/copilot), [architecture](docs/COPILOT_ARCHITECTURE.md)
 - The ten analytical tools cover state, fleet, forecast, history, alarms, events, SHAP, anomalies, model information and CSV evidence checks. The local baseline uses deterministic tool selection. Optional live AI selects tools and existing finding IDs through server-side orchestration. [Evidence code](web/lib/copilot/evidence.ts), [agent code](web/lib/copilot/agent.ts)
 - Independently reproduced the `s_1` risk change of 71.3709% to 79.4695%, the +4.0919 pp change in the time-in-state SHAP contribution, 4,323.687 seconds of combined six-hour disruption and the `A_028` source row. [DuckDB examples](SQL/stage_11_examples.sql)
-- The lesson covers how to trace an answer, how tool calling and token limits work, when document retrieval is appropriate, four practice exercises and interview preparation. Stage 12 covers wider integration after confirmation. [Learning walkthrough](learning/14_INDUSTRIAL_AI_COPILOT.md), [desktop capture](outputs/screenshots/stage_11_copilot_desktop.png)
+- The lesson covers how to trace an answer, how tool calling and token limits work, when document retrieval is appropriate, four practice exercises and interview preparation. [Learning walkthrough](learning/14_INDUSTRIAL_AI_COPILOT.md), [desktop capture](outputs/screenshots/stage_11_copilot_desktop.png)
 
 | Stage 11 check | Result | Evidence |
 |---|---|---|
@@ -201,3 +201,17 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 | Desktop, mobile and API | Pass | Three HTTP tests plus Chromium checks of all five machine contexts, source visibility, citations, answer-time continuity and mobile layout. |
 | Existing regressions and production build | Pass | Eight replay tests, 63 Python tests, TypeScript, and archive tracing for `/api/copilot`. |
 | Live provider request | Not Run | The local preview uses the deterministic answer. The live orchestration passed tests with simulated provider replies. |
+
+## Stage 12 handoff
+
+- Recalculated all 12 historical model inputs at 13,587 replay origins and both sets of outcome labels. Matched 8,843 source intervals, 1,953 alarm activations, 8,787 transitions, 27,174 frozen forecasts and 26,963 stored outcomes. Reloaded the frozen models and confirmed every alert, with maximum probability difference of `5.55e-16`. [Data audit](outputs/data_quality/stage_12_integration_audit.json), [independent SQL](SQL/stage_12_integration.sql)
+- Built a reusable production test suite against 20 reference timestamps over all ten days. It checks 100 machine snapshots, the normal pages and evidence routes, and browser interaction on desktop and mobile. [Integration suite](web/tests/integration.test.mjs), [reference snapshots](web/tests/fixtures/stage_12_replay_expectations.json)
+- Corrected the evidence links that opened a page at the default two-hour horizon after a one-hour answer. The `s_1` worked example now carries 57.35%, the selected horizon, and Day 1 10:16:01 SGT through Forecasts and Explainable AI. [Horizon link](web/lib/format.ts#L34), [browser test](web/tests/integration.test.mjs#L146)
+- Verified the clean `web`-only production build and its replay asset traces. The tests use pinned Playwright Chromium. GitHub, hosted Vercel checks, and external live AI remain pending their respective approvals. [Test report](docs/TEST_REPORT.md), [WSL walkthrough](learning/15_TESTING_AND_DEBUGGING.md)
+
+| Stage 12 check | Result | Evidence |
+|---|---|---|
+| Data, time boundaries and saved scores | Pass | 21 source and archive fingerprints, 13,587 input vectors, 27,174 reconstructed labels and re-scored predictions |
+| Application and Python regression suites | Pass | 63 Python tests, 8 replay tests, 10 Copilot tests, 3 Copilot API tests, and 7 production integration tests |
+| Local release baseline | Pass | Fresh dependency install, production build, both API traces, byte-identical archive and expectation rebuilds |
+| Hosted deployment and external live AI | Not Run | Pending the applicable approvals |

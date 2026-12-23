@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 SGT · Stage 12
+
+- Independently checked all replay feature vectors, labels and frozen forecasts, and produced SQL expectations for 100 machine snapshots throughout the ten days.
+- Added a repeatable integration suite for production HTTP routes, evidence availability, desktop investigation, browser clock isolation and 390 px mobile playback.
+- Preserved the selected forecast horizon on evidence links and verified the fix from the Copilot through Forecasts and Explainable AI.
+
 ## 2026-12-23 SGT · Stage 11
 
 - Added the Industrial AI Copilot with ten analytical tools, cited answers pinned to the question timestamp, and links to the corresponding dashboard evidence.

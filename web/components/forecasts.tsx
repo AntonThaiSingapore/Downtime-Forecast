@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { algorithmName, duration, formatClock, formatEvidenceClock, formatPercent, inputAvailability, scopeName, triggerName } from "@/lib/format"
+import { algorithmName, duration, formatClock, formatEvidenceClock, formatPercent, inputAvailability, scopeName, triggerName, withForecastHorizon } from "@/lib/format"
 import type { Clock, Horizon, Machine } from "@/lib/types"
 import { ActionLink, AlertBadge, HorizonToggle, MachineLinks, PageTitle, PanelTitle, Segment } from "./ui"
 import { Plot } from "./plot"
@@ -9,8 +9,8 @@ import { Plot } from "./plot"
 export type ForecastData = Pick<Machine, "equipment_id" | "forecasts" | "risk_history" | "retrospective">
 const times = [{ value: "issued", label: "Forecast history" }, { value: "outcomes", label: "Retrospective outcomes" }] as const
 
-export function Forecasts({ machine, ids, clock }: { machine: ForecastData; ids: string[]; clock: Clock }) {
-  const [horizon, setHorizon] = useState<Horizon>(120)
+export function Forecasts({ machine, ids, clock, initialHorizon }: { machine: ForecastData; ids: string[]; clock: Clock; initialHorizon: Horizon }) {
+  const [horizon, setHorizon] = useState(initialHorizon)
   const [view, setView] = useState<"issued" | "outcomes">("issued")
   const current = machine.forecasts[horizon]
   const past = machine.risk_history.filter(row => row.horizon_minutes === horizon)
@@ -19,7 +19,7 @@ export function Forecasts({ machine, ids, clock }: { machine: ForecastData; ids:
   return <>
     <PageTitle title={`Downtime forecasts · ${machine.equipment_id}`}
       description="Risk of at least ten minutes of accumulated unscheduled downtime and performance loss."
-      action={<MachineLinks ids={ids} machine={machine.equipment_id} section="forecasts" />} />
+      action={<MachineLinks ids={ids} machine={machine.equipment_id} section="forecasts" horizon={horizon} />} />
     <div className="split-grid forecast-grid">
       <section className="panel">
         <PanelTitle title="Probability over time" detail="Issued forecasts in Singapore time"
@@ -45,7 +45,7 @@ export function Forecasts({ machine, ids, clock }: { machine: ForecastData; ids:
           <div><dt>Counter time · last hour</dt><dd>{duration(current.counter_measured_seconds_60m)}</dd></div>
           <div><dt>Recorded speed</dt><dd>{current.latest_reported_speed == null ? "Unavailable" : "Available at issue"}</dd></div>
         </dl> : <p className="empty">A current forecast is unavailable at this replay time.</p>}
-        <ActionLink secondary href={`/explainability/${machine.equipment_id}`}>Explain probability</ActionLink>
+        <ActionLink secondary href={withForecastHorizon(`/explainability/${machine.equipment_id}`, horizon)}>Explain probability</ActionLink>
       </section>
     </div>
     <section className="panel">

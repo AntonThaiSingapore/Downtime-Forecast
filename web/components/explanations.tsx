@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Fingerprint } from "lucide-react"
-import { contributions, featureLabels, formatEvidenceClock, formatPercent, formatPoints } from "@/lib/format"
+import { contributions, featureLabels, formatEvidenceClock, formatPercent, formatPoints, withForecastHorizon } from "@/lib/format"
 import type { Clock, Forecast, GlobalShap, Horizon, Machine, Permutation } from "@/lib/types"
 import { ActionLink, HorizonToggle, MachineLinks, PageTitle, PanelTitle, Segment } from "./ui"
 
@@ -42,10 +42,10 @@ function Waterfall({ forecast, machine }: { forecast: Forecast; machine: string 
   </>
 }
 
-export function Explanations({ machine, ids, clock, global, permutation }: {
-  machine: ExplanationData; ids: string[]; clock: Clock; global: GlobalShap[]; permutation: Permutation[];
+export function Explanations({ machine, ids, clock, global, permutation, initialHorizon }: {
+  machine: ExplanationData; ids: string[]; clock: Clock; global: GlobalShap[]; permutation: Permutation[]; initialHorizon: Horizon;
 }) {
-  const [horizon, setHorizon] = useState<Horizon>(120)
+  const [horizon, setHorizon] = useState(initialHorizon)
   const [scope, setScope] = useState<"fleet" | "machine">("fleet")
   const forecast = machine.forecasts[horizon]
   const ranked = global.filter(row => row.horizon_minutes === horizon &&
@@ -56,7 +56,7 @@ export function Explanations({ machine, ids, clock, global, permutation }: {
   return <>
     <PageTitle title={`Explainable AI · ${machine.equipment_id}`}
       description="Trace the model’s probability to contributing inputs and the separate unusual-pattern score."
-      action={<MachineLinks ids={ids} machine={machine.equipment_id} section="explainability" />} />
+      action={<MachineLinks ids={ids} machine={machine.equipment_id} section="explainability" horizon={horizon} />} />
     <div className="split-grid explanation-grid">
       <section className="panel">
         <PanelTitle title="Forecast waterfall" detail={forecast ? `Issued at ${formatEvidenceClock(forecast.origin_ms, clock, true)} SGT · signed SHAP` : undefined}
@@ -71,7 +71,7 @@ export function Explanations({ machine, ids, clock, global, permutation }: {
             <div><strong>{anomaly.anomaly_score.toFixed(3)}</strong><span className={`pill ${anomaly.is_anomaly ? "alert" : "clear"}`}>
               {anomaly.is_anomaly ? "Flagged" : "Below cutoff"}</span><p>Machine cutoff {anomaly.anomaly_cutoff.toFixed(3)} · {formatEvidenceClock(anomaly.origin_ms, clock)} SGT</p></div>
           </div> : <p className="empty">Anomaly score unavailable.</p>}
-          <div className="panel-actions"><ActionLink secondary href={`/investigation/${machine.equipment_id}`}>Inspect recorded evidence</ActionLink></div>
+          <div className="panel-actions"><ActionLink secondary href={withForecastHorizon(`/investigation/${machine.equipment_id}`, horizon)}>Inspect recorded evidence</ActionLink></div>
         </section>
         <section className="panel">
           <PanelTitle title="Global feature importance" detail="Mean absolute SHAP · replay forecasts"

@@ -1,5 +1,22 @@
 # Test report
 
+## Stage 12 integration testing
+
+| Check | Result | Evidence |
+|---|---|---|
+| Raw lineage and timestamps | Pass | Verified 21 fingerprints and matched 8,843 replay state intervals, 8,787 transitions and 1,953 confirmed alarm activations to DuckDB. |
+| Historical inputs and forecast schedule | Pass | Independently reconstructed all 12 inputs for 13,587 distinct origins. Counted 4,800 scheduled and 8,787 event-triggered origins within the replay. |
+| Target construction and temporal separation | Pass | Recomputed 27,174 future windows from state intervals and matched the selected test labels. 26,963 outcomes can appear by the last replay tick. Browser checks covered both horizon maturity boundaries and open-event counter availability. |
+| Model reload and SHAP reconciliation | Pass | Reloaded both frozen model policies. Maximum absolute probability difference was `5.55e-16` at one hour and `0` at two hours. All cutoffs and alert decisions matched. SHAP reconstructed the archived probabilities within `5.55e-16`. |
+| Production replay and Copilot APIs | Pass | Compared 100 machine snapshots at 20 SQL reference times across all ten days. Checked same-time risk, observed disruption, and source evidence between the two endpoints. All three existing Copilot HTTP tests passed. |
+| Desktop forecast evidence links | Pass | The initial check exposed a one-hour Copilot answer opening a two-hour Forecasts view. The revised links preserve the machine, forecast horizon and answer time through Forecasts, Explainable AI, and Investigation. |
+| Browser timing and mobile layout | Pass | Chromium verified a superseded request, separate visitor clocks, a six-hour answer at 390 px, the four speeds and automatic stop at the final tick. |
+| Local production package | Pass | Fresh `npm ci`, TypeScript and the production build passed from a web-only copy. Verified both replay asset traces, 23 pages, expected route bounds, and byte-identical rebuilds of the archive and SQL reference. |
+| Regression suites | Pass | 63 Python, 8 replay, 10 Copilot, 3 Copilot API, and 7 application integration tests passed. |
+| Hosted deployment and external live AI | Not Run | Stage 12 tested the local production build and deterministic Copilot. The provider remains subject to separate approval. |
+
+[Data audit](../outputs/data_quality/stage_12_integration_audit.json), [production integration suite](../web/tests/integration.test.mjs), [learning walkthrough](../learning/15_TESTING_AND_DEBUGGING.md)
+
 ## Stage 11 Industrial AI Copilot
 
 | Check | Result | Evidence |

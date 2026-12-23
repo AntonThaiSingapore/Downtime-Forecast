@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useSearchParams } from "next/navigation"
 import {
   Activity, ArrowDownRight, ArrowUpRight, ChevronRight, CircleAlert, Clock3, Crosshair,
   Factory, Fingerprint, ScanLine,
@@ -10,7 +11,7 @@ import { Plot, seriesColors } from "./plot"
 import { ReplayContent, useReplay } from "./replay-provider"
 import type { ReplayFrame } from "@/lib/replay-types"
 import {
-  alarmsLabel, contributions, duration, formatClock, formatEvidenceClock, formatPercent, formatPoints, inputAvailability, triggerName,
+  alarmsLabel, contributions, duration, formatClock, formatEvidenceClock, formatPercent, formatPoints, inputAvailability, triggerName, withForecastHorizon,
 } from "@/lib/format"
 import type { Clock, Horizon, Risk } from "@/lib/types"
 
@@ -28,8 +29,8 @@ function RiskCell({ risk }: { risk: Risk | undefined }) {
   </div>
 }
 
-export function FleetMonitor({ machines, clock }: { machines: MonitorMachine[]; clock: Clock }) {
-  const [horizon, setHorizon] = useState<Horizon>(120)
+export function FleetMonitor({ machines, clock, initialHorizon }: { machines: MonitorMachine[]; clock: Clock; initialHorizon: Horizon }) {
+  const [horizon, setHorizon] = useState(initialHorizon)
   const [filter, setFilter] = useState<"all" | "elevated">("all")
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const ranked = machines.toSorted((a, b) => (b.forecasts[horizon]?.probability ?? -1) - (a.forecasts[horizon]?.probability ?? -1))
@@ -108,7 +109,7 @@ export function FleetMonitor({ machines, clock }: { machines: MonitorMachine[]; 
             {forecast ? <>Forecast issued at <strong>{formatEvidenceClock(forecast.origin_ms, clock, true)} SGT</strong> · {triggerName(forecast.trigger_type)}</> : "Forecast unavailable at this replay time"}
           </div>
           <div className="machine-actions">
-            <ActionLink href={`/investigation/${selected.equipment_id}`}>Investigate {selected.equipment_id}</ActionLink>
+            <ActionLink href={withForecastHorizon(`/investigation/${selected.equipment_id}`, horizon)}>Investigate {selected.equipment_id}</ActionLink>
             <ActionLink secondary href={`/copilot?machine=${selected.equipment_id}&horizon=${horizon}`}>Ask Copilot</ActionLink>
           </div>
         </> : <p className="empty">Select a machine to inspect its evidence.</p>}
@@ -129,7 +130,7 @@ export function FleetMonitor({ machines, clock }: { machines: MonitorMachine[]; 
             {item.change >= 0 ? <ArrowUpRight size={16} aria-hidden /> : <ArrowDownRight size={16} aria-hidden />}</span>
             <div><strong>{item.label}</strong><small>{item.measurement}</small></div><b>{formatPoints(item.change, 1)}</b></li>)}
         </ul> : <p className="empty">Explanation unavailable.</p>}
-        {selected ? <ActionLink secondary href={`/explainability/${selected.equipment_id}`}>View explanation</ActionLink> : null}
+        {selected ? <ActionLink secondary href={withForecastHorizon(`/explainability/${selected.equipment_id}`, horizon)}>View explanation</ActionLink> : null}
       </section>
     </div>
   </>
@@ -137,7 +138,8 @@ export function FleetMonitor({ machines, clock }: { machines: MonitorMachine[]; 
 
 export function ReplayFleet() {
   const { frame } = useReplay()
+  const initialHorizon = useSearchParams().get("horizon") === "60" ? 60 : 120
   return <ReplayContent>
-    {frame ? <FleetMonitor machines={frame.machines} clock={frame.clock} /> : null}
+    {frame ? <FleetMonitor key={initialHorizon} machines={frame.machines} clock={frame.clock} initialHorizon={initialHorizon} /> : null}
   </ReplayContent>
 }

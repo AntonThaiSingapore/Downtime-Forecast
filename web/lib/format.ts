@@ -1,5 +1,5 @@
 import { DAY_MS } from "./replay-clock.ts"
-import { featureKeys, type Clock, type Feature, type Forecast, type MachineState, type Trigger } from "./types.ts"
+import { featureKeys, type Clock, type Feature, type Forecast, type Horizon, type MachineState, type Trigger } from "./types.ts"
 
 const locale = "en-SG"
 const clock = new Intl.DateTimeFormat("en-GB", {
@@ -30,6 +30,10 @@ export const formatCount = (value: number | null | undefined) => value == null ?
 export const formatPercent = (value: number | null | undefined, digits = 1) =>
   value == null ? "Unavailable" : `${(100 * value).toFixed(digits)}%`
 export const formatPoints = (value: number, digits = 2) => `${value > 0 ? "+" : ""}${(100 * value).toFixed(digits)} pp`
+
+export function withForecastHorizon(path: string, horizon: Horizon) {
+  return horizon === 60 ? `${path}?horizon=60` : path
+}
 
 export const stateNames: Record<MachineState, string> = {
   production: "Production", idle: "Idle", scheduled_downtime: "Scheduled downtime",

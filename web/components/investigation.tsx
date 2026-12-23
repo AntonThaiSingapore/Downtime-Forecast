@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { Activity, ChevronDown, Clock3, Radio, Timer } from "lucide-react"
-import { alarmsLabel, duration, formatClock, formatCount, formatEvidenceClock, stateName, stateNames } from "@/lib/format"
-import type { Clock, Machine, MachineState } from "@/lib/types"
+import { alarmsLabel, duration, formatClock, formatCount, formatEvidenceClock, stateName, stateNames, withForecastHorizon } from "@/lib/format"
+import type { Clock, Horizon, Machine, MachineState } from "@/lib/types"
 import { ActionLink, MachineLinks, PageTitle, PanelTitle, Segment, StateBadge } from "./ui"
 
 const filters: { value: "all" | "alarms"; label: string }[] = [
@@ -12,7 +12,7 @@ const filters: { value: "all" | "alarms"; label: string }[] = [
 
 export type InvestigationData = Pick<Machine, "equipment_id" | "state" | "events" | "transitions" | "alarm_counts" | "bins">
 
-export function Investigation({ machine, ids, clock }: { machine: InvestigationData; ids: string[]; clock: Clock }) {
+export function Investigation({ machine, ids, clock, horizon }: { machine: InvestigationData; ids: string[]; clock: Clock; horizon: Horizon }) {
   const [filter, setFilter] = useState<"all" | "alarms">("all")
   const [expanded, setExpanded] = useState(false)
   const matched = machine.events.filter(event => filter === "all" || (event.logged_alarm && event.logged_alarm !== "A_000"))
@@ -27,7 +27,7 @@ export function Investigation({ machine, ids, clock }: { machine: InvestigationD
   return <>
     <PageTitle title={`Machine investigation · ${machine.equipment_id}`}
       description="Inspect machine states, alarms, carton readings, and the source events behind each observation."
-      action={<MachineLinks ids={ids} machine={machine.equipment_id} section="investigation" />} />
+      action={<MachineLinks ids={ids} machine={machine.equipment_id} section="investigation" horizon={horizon} />} />
     <div className="summary-grid compact">
       <div className="summary-card"><span className="summary-icon teal"><Activity size={17} aria-hidden /></span>
         <div><p>Current state</p><StateBadge state={machine.state?.state} /></div></div>
@@ -40,7 +40,7 @@ export function Investigation({ machine, ids, clock }: { machine: InvestigationD
     </div>
     <section className="panel">
       <PanelTitle title="Operating timeline" detail={`${formatEvidenceClock(clock.since_ms, clock)}–${formatClock(clock.at_ms)} SGT · Day ${clock.day}`}
-        action={<ActionLink secondary href={`/forecasts/${machine.equipment_id}`}>View forecasts</ActionLink>} />
+        action={<ActionLink secondary href={withForecastHorizon(`/forecasts/${machine.equipment_id}`, horizon)}>View forecasts</ActionLink>} />
       {range > 0 ? <div className="timeline">
         <div className="timeline-track" role="img" aria-label="Recorded states during the selected three-hour window">
           {machine.events.map(event => {

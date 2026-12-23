@@ -1,0 +1,270 @@
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { after, test } from "node:test"
+import { chromium } from "playwright-core"
+
+const origin = new URL(process.env.DOWNTIME_TEST_URL ?? "http://127.0.0.1:3119").origin
+const manifest = JSON.parse(readFileSync(new URL("../data/replay/stage_10_manifest.json", import.meta.url)))
+const reference = JSON.parse(readFileSync(new URL("./fixtures/stage_12_replay_expectations.json", import.meta.url)))
+const samples = new Map(reference.samples.map(sample => [sample.name, sample]))
+const sample = samples.get("open_stop")
+const risk = (horizon, frame = sample) => frame.machines.s_1.forecasts[horizon]
+const percent = value => `${(100 * value).toFixed(2)}%`
+const sameProbability = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12, `${actual} vs ${expected}`)
+const dayOne = "Day 1 · 10:16:01 SGT"
+const now = new Date("2026-12-23T02:16:01Z")
+
+async function request(path, options) {
+  return fetch(`${origin}${path}`, { signal: AbortSignal.timeout(8000), ...options })
+}
+
+async function replay(at) {
+  const response = await request(`/api/replay?at=${at}`)
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get("cache-control"), /no-store/)
+  return response.json()
+}
+
+async function copilot(question, options) {
+  const response = await request("/api/copilot", {
+    method: "POST", headers: { "Content-Type": "application/json", Origin: origin },
+    body: JSON.stringify({ question, at_ms: sample.at_ms, equipment_id: "s_1", horizon_minutes: 120, ...options }),
+  })
+  assert.equal(response.status, 200)
+  return response.json()
+}
+
+test("the replay API agrees with 100 DuckDB machine snapshots across all ten days", async () => {
+  assert.equal(reference.archive_sha256, manifest.archive_sha256)
+  assert.equal(reference.samples.length, 20)
+  for (const expected of reference.samples) {
+    const actual = await replay(expected.at_ms)
+    assert.equal(actual.clock.at_ms, expected.at_ms, expected.name)
+    assert.equal(actual.clock.day, 1 + Math.floor((expected.at_ms - manifest.start_ms) / 86_400_000))
+    assert.equal(actual.clock.timezone, "Asia/Singapore")
+    assert.deepEqual(actual.machines.map(item => item.equipment_id), manifest.machine_ids)
+    for (const machine of actual.machines) {
+      const target = expected.machines[machine.equipment_id]
+      assert.deepEqual(machine.state, { state: target.state, logged_alarm: target.logged_alarm, state_start_ms: target.state_start_ms })
+      assert.equal(machine.events[0].csv_line, target.csv_line)
+      assert.equal(machine.events[0].observed_end_ms, expected.at_ms)
+      assert.equal(machine.events[0].closed, false)
+      for (const event of machine.events) {
+        assert.ok(event.start_ms <= event.observed_end_ms && event.observed_end_ms <= expected.at_ms)
+        if (!event.closed) assert.deepEqual([event.pi, event.po, event.reported_speed, event.output_delta], [null, null, null, null])
+      }
+      for (const horizon of [60, 120]) {
+        const { origin_ms, trigger_type, probability, threshold, alert, reference_probability } = target.forecasts[horizon]
+        const seen = machine.forecasts[horizon]
+        assert.deepEqual([seen.origin_ms, seen.trigger_type, seen.alert], [origin_ms, trigger_type, alert])
+        sameProbability(seen.probability, probability)
+        sameProbability(seen.threshold, threshold)
+        sameProbability(seen.reference_probability, reference_probability)
+        const shap = [...manifest.features, "equipment_id"].reduce((sum, key) => sum + (seen[`shap_${key}`] ?? 0), seen.reference_probability)
+        sameProbability(shap, seen.probability)
+      }
+      if (target.recent_disruption_ms != null) sameProbability(machine.recent_disruption_seconds_60m, target.recent_disruption_ms / 1000)
+      assert.ok(machine.risk_history.every(row => row.origin_ms <= expected.at_ms))
+      assert.equal(machine.retrospective.length, target.mature_outcomes)
+      assert.ok(machine.retrospective.every(row => row.window_end_ms <= expected.at_ms))
+    }
+  }
+})
+
+test("the Copilot and replay match risk, history and source row availability at the same instant", async () => {
+  const [frame, answer, history, closed, future] = await Promise.all([
+    replay(sample.at_ms), copilot("What is the next hour forecast probability?"),
+    copilot("How much downtime was recorded in the last hour?"),
+    copilot("Verify CSV line 122415", { at_ms: samples.get("closed_stop").at_ms }),
+    copilot("Verify CSV line 122415", { at_ms: samples.get("before_stop").at_ms }),
+  ])
+  assert.equal(answer.context.clock.at_ms, frame.clock.at_ms)
+  assert.equal(answer.context.horizon_minutes, 60)
+  assert.match(answer.findings[0].text, new RegExp(percent(risk(60).probability).replace(".", "\\.")))
+  assert.equal(answer.evidence[0].href, "/forecasts/s_1?horizon=60")
+  assert.equal(answer.mode, "deterministic")
+  assert.equal(Object.fromEntries(history.evidence[0].rows)["Combined disruption"], `${frame.machines[0].recent_disruption_seconds_60m.toFixed(3)} s`)
+  assert.equal(Object.fromEntries(closed.evidence[0].rows).po, "97,200,988")
+  assert.equal(future.evidence[0].rows.length, 0)
+})
+
+test("the production routes, invalid machine, and private archive path respond as expected", async () => {
+  const publicPages = ["overview", "downtime-risk", "investigation", "forecasts", "explainability", "copilot", "validation", "methodology"]
+  const machines = ["investigation", "forecasts", "explainability"].flatMap(section => manifest.machine_ids.map(machine => `${section}/${machine}`))
+  for (const path of [...publicPages, ...machines]) {
+    const response = await request(`/${path}`)
+    assert.equal(response.status, 200, path)
+    await response.text()
+  }
+  for (const path of ["/investigation/s_99", "/data/replay/stage_10_replay_v1.json.gz"]) {
+    const response = await request(path)
+    assert.equal(response.status, 404, path)
+    await response.text()
+  }
+  for (const at of [manifest.start_ms - 1, manifest.end_ms]) {
+    assert.equal((await request(`/api/replay?at=${at}`)).status, 400)
+  }
+})
+
+test("both production API traces package the archive without test dependencies", () => {
+  const archive = new URL("../data/replay/stage_10_replay_v1.json.gz", import.meta.url).href
+  for (const route of ["replay", "copilot"]) {
+    const traceUrl = new URL(`../.next/server/app/api/${route}/route.js.nft.json`, import.meta.url)
+    const trace = JSON.parse(readFileSync(traceUrl))
+    const paths = trace.files.map(file => new URL(file, traceUrl).href)
+    assert.ok(paths.includes(archive), `${route} is missing its replay archive`)
+    assert.ok(paths.every(path => !path.includes("/playwright-core/") && !path.endsWith("stage_12_replay_expectations.json")))
+  }
+})
+
+let browser
+after(async () => browser?.close())
+
+async function visitor(options) {
+  browser ??= await chromium.launch()
+  const context = await browser.newContext(options)
+  const page = await context.newPage()
+  page.setDefaultTimeout(8000)
+  const errors = []
+  page.on("pageerror", error => errors.push(error.message))
+  return { context, page, errors }
+}
+
+const button = (page, name) => page.getByRole("button", { name, exact: true })
+const link = (page, name) => page.getByRole("link", { name, exact: true })
+const clock = page => page.getByTestId("replay-clock")
+const clockText = (page, text) => clock(page).filter({ hasText: text })
+
+async function jump(page, day, time) {
+  await page.getByLabel("Replay day").selectOption(String(day))
+  await page.getByLabel("Jump time (SGT)").fill(time)
+  await button(page, "Jump").click()
+  await clockText(page, `Day ${day} · ${time} SGT`).waitFor()
+  await button(page, "Run").waitFor()
+}
+
+test("desktop: fleet, Copilot, forecast, explanation and source drill-down carry the answer time and horizon", { timeout: 45000 }, async () => {
+  const { context, page, errors } = await visitor({ viewport: { width: 1440, height: 950 }, timezoneId: "America/Los_Angeles" })
+  try {
+    await page.clock.setFixedTime(now)
+    await page.goto(`${origin}/downtime-risk`)
+    await button(page, "Pause").click()
+    await jump(page, 1, "10:16:01")
+    await button(page, "s_1").click()
+    await page.locator(".current-risk strong").filter({ hasText: percent(risk(120).probability) }).waitFor()
+    await button(page, "Next 1 hour").click()
+    await page.locator(".current-risk strong").filter({ hasText: percent(risk(60).probability) }).waitFor()
+    await link(page, "Ask Copilot").click()
+    await page.getByRole("heading", { name: "Industrial AI Copilot", exact: true }).waitFor()
+    assert.equal(await page.getByLabel("Machine", { exact: true }).inputValue(), "s_1")
+    assert.equal(await button(page, "Next 1 hour").getAttribute("aria-pressed"), "true")
+    await button(page, "Why did the forecast probability change?").click()
+    const answer = page.getByRole("region", { name: "Copilot answer" })
+    await answer.getByRole("heading", { name: "Why did the forecast probability change?" }).waitFor()
+    assert.match(await answer.innerText(), /10:16:01\.000 SGT · s_1 · 60-minute forecast/)
+    await page.clock.setFixedTime(new Date("2026-12-23T02:17:10Z"))
+    await button(page, "Run").click()
+    await clockText(page, "Day 1 · 10:17:10 SGT").waitFor()
+    assert.match(await answer.innerText(), /10:16:01\.000 SGT/)
+    await link(page, "Forecast retrieval").first().click()
+    await page.locator("#evidence-forecast_retrieval").getByRole("link", { name: "Open dashboard evidence" }).click()
+    await page.getByRole("heading", { name: "Downtime forecasts · s_1", exact: true }).waitFor()
+    await clockText(page, dayOne).waitFor()
+    assert.equal(await button(page, "Next 1 hour").getAttribute("aria-pressed"), "true")
+    assert.equal(await page.locator(".ticket-risk strong").innerText(), percent(risk(60).probability))
+    await link(page, "Explain probability").click()
+    await page.getByRole("heading", { name: "Explainable AI · s_1", exact: true }).waitFor()
+    assert.equal(await button(page, "Next 1 hour").getAttribute("aria-pressed"), "true")
+    assert.ok((await page.locator(".explanation-endpoints").innerText()).includes(percent(risk(60).probability)))
+    await link(page, "Inspect recorded evidence").click()
+    await page.getByRole("heading", { name: "Machine investigation · s_1", exact: true }).waitFor()
+    const newest = page.locator(".event-list details").first()
+    await newest.locator("summary").click()
+    assert.match(await newest.innerText(), /122,415/)
+    assert.match(await newest.innerText(), /10:16:01\.000 · open/)
+    await link(page, "View forecasts").click()
+    await button(page, "Retrospective outcomes").click()
+    await jump(page, 1, "11:14:59")
+    assert.equal(await page.getByText("10:15:00.000", { exact: true }).count(), 0)
+    await jump(page, 1, "11:15:00")
+    await page.getByRole("row").filter({ hasText: "10:15:00.000" }).waitFor()
+    await button(page, "Next 2 hours").click()
+    await jump(page, 1, "12:14:59")
+    assert.equal(await page.getByText("10:15:00.000", { exact: true }).count(), 0)
+    await jump(page, 1, "12:15:00")
+    await page.getByRole("row").filter({ hasText: "10:15:00.000" }).waitFor()
+    assert.deepEqual(errors, [])
+  } finally {
+    await context.close()
+  }
+})
+
+test("browser: a newer jump supersedes a pending frame and a second visitor has an independent clock", { timeout: 45000 }, async () => {
+  const first = await visitor()
+  const second = await visitor()
+  let release
+  try {
+    await Promise.all([first.page, second.page].map(async page => {
+      await page.clock.setFixedTime(now)
+      await page.goto(`${origin}/downtime-risk`)
+      await button(page, "Pause").click()
+    }))
+    await jump(second.page, 4, "11:00:00")
+    const at = manifest.start_ms + 6 * 86_400_000 + (12 * 60 * 60 + 34 * 60 + 56) * 1000
+    let arrived, finished
+    const held = new Promise(resolve => { release = resolve })
+    const started = new Promise(resolve => { arrived = resolve })
+    const settled = new Promise(resolve => { finished = resolve })
+    const page = first.page
+    await page.route(url => url.pathname === "/api/replay" && url.searchParams.get("at") === String(at), async route => {
+      arrived()
+      await held
+      await route.continue().catch(() => {})
+      finished()
+    })
+    await page.getByLabel("Replay day").selectOption("7")
+    await page.getByLabel("Jump time (SGT)").fill("12:34:56")
+    await button(page, "Jump").click()
+    await started
+    await jump(page, 2, "09:00:00")
+    release()
+    await settled
+    assert.equal(await clock(page).innerText(), "Day 2 · 09:00:00 SGT")
+    assert.equal(await clock(second.page).innerText(), "Day 4 · 11:00:00 SGT")
+    assert.deepEqual([...first.errors, ...second.errors], [])
+  } finally {
+    release?.()
+    await Promise.all([first.context.close(), second.context.close()])
+  }
+})
+
+test("mobile: controls fit, a six-hour answer opens, and fast playback stops at the final tick", { timeout: 45000 }, async () => {
+  const { context, page, errors } = await visitor({ viewport: { width: 390, height: 860 }, isMobile: true, hasTouch: true })
+  try {
+    await page.clock.install({ time: now })
+    await page.goto(`${origin}/copilot`)
+    await button(page, "Pause").click()
+    await jump(page, 1, "10:16:01")
+    const question = "How much performance loss occurred in the last six hours?"
+    await button(page, question).click()
+    const answer = page.getByRole("region", { name: "Copilot answer" })
+    await answer.getByRole("heading", { name: question, exact: true }).waitFor()
+    assert.match(await answer.innerText(), /3708\.434 s of performance loss/)
+    await link(page, "Historical analysis").click()
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    for (const speed of ["1×", "10×", "60×", "600×"]) {
+      await button(page, speed).click()
+      assert.equal(await button(page, speed).getAttribute("aria-pressed"), "true")
+    }
+    await page.clock.setFixedTime(now)
+    await button(page, "Run").click()
+    await button(page, "Pause").waitFor()
+    await page.clock.fastForward(1_600_000)
+    await page.getByText("Replay ended", { exact: true }).waitFor()
+    assert.equal(await clock(page).innerText(), "Day 10 · 23:59:59 SGT")
+    assert.ok(await button(page, "Run").isEnabled())
+    assert.deepEqual(errors, [])
+  } finally {
+    await context.close()
+  }
+})

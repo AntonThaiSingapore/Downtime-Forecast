@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20.9.0" },
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
@@ -11,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test:replay": "node --test --test-isolation=none tests/replay.test.mjs",
     "test:copilot": "node --test --test-isolation=none tests/copilot.test.mjs",
-    "test:copilot-api": "node --test --test-isolation=none tests/copilot-api.test.mjs"
+    "test:copilot-api": "node --test --test-isolation=none tests/copilot-api.test.mjs",
+    "test:integration": "node --test --test-isolation=none tests/integration.test.mjs"
   },
   "dependencies": {
     "geist": "1.10.0",
@@ -24,6 +27,7 @@
     "@types/node": "24.10.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "playwright-core": "1.66.1",
     "typescript": "5.9.3"
   }
 }

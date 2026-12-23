@@ -141,4 +141,4 @@ You can follow a user question through validation, tool selection, one exact dat
 
 ## 13. What is the next step?
 
-Stage 12 brings the pipeline, browser replay, Copilot requests, and evidence displays into a wider integration check after confirmation. Use the four exercises to practise tracing the answer before that review. [Project progress](../PROJECT_PROGRESS.md)
+Stage 12 verifies the pipeline, browser replay, Copilot requests, and evidence displays together. Its browser tests follow a one-hour answer through Forecasts and Explainable AI. [Integration testing lesson](15_TESTING_AND_DEBUGGING.md), [project progress](../PROJECT_PROGRESS.md)
