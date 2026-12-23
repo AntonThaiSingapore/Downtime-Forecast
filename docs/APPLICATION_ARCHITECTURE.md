@@ -30,7 +30,7 @@ Stage 09 exports a single verified Day 1 preview. The Python builder reads DuckD
 
 Stage 10 delivers that ten-day clock. The exporter packages the original intervals, both saved forecast horizons, explanations and anomaly scores in one versioned compressed file. The local Node.js route reads that fixed archive and returns an as-of frame. Each browser advances its independent clock and sends its selected timestamp. A seek supersedes pending responses. The route gates state, source measurements and outcomes before serialization. [Replay exporter](../src/dashboard/build_replay.py), [server route](../web/app/api/replay/route.ts), [replay lesson](../learning/HISTORICAL_REPLAY.md)
 
-The Copilot will retrieve the same timestamped evidence through read-only server-side tools. At a replay time of 10:17, the server uses 10:17 as the upper limit for machine observations. Suggested investigations are tied to facts from the logs. Server-side secrets and usage controls apply to an approved AI integration. The deterministic fallback uses checked calculations and evidence directly.
+Stage 11 adds the Copilot page and its POST endpoint. The endpoint pins a question to its submitted replay time and calls read-only tools over the same archive. A question submitted at 10:17 sees machine observations through 10:17. The deterministic path selects tools locally. An optional server-side AI integration can choose tools and order verified findings. [Copilot architecture](COPILOT_ARCHITECTURE.md), [Copilot lesson](../learning/14_INDUSTRIAL_AI_COPILOT.md)
 
 Hosting, including compatibility and resource limits, will be checked against the actual application and artifact sizes during the deployment stage.
 
@@ -52,7 +52,7 @@ Create folders when their stage has a useful file for them.
 | `src/machine_learning/` | Model training, calibration, comparisons, and evaluation. | Stages 06–07 present |
 | `src/explainability/` and `src/anomaly_detection/` | Feature contribution and unusual-pattern calculations. | Stage 08 present |
 | `src/dashboard/` | Export the verified dashboard preview and replay archive. | Stages 09–10 present |
-| `src/copilot/` | Evidence retrieval and reusable analytical tools. | Stage 11 |
+| `web/lib/copilot/` | Point-in-time evidence tools, deterministic answers and optional AI tool orchestration. | Stage 11 present |
 | `notebooks/` | Exploratory exercises and results that reference tested functions. | Stage 03 as needed |
 | `models/` | Trained models, preprocessing and frozen forecast and anomaly cutoffs. | Stages 06–08 present |
 | `outputs/data_quality/` | Workspace and data integrity reports. | Present |
@@ -60,7 +60,7 @@ Create folders when their stage has a useful file for them.
 | `outputs/evaluation/` | Target availability, duration sensitivity, model metrics, permutation importance and anomaly summaries. | Stages 05–08 tables present |
 | `outputs/predictions/` | Fitted model predictions. | September comparison and independent test scores present |
 | `outputs/shap/`, `outputs/anomaly/` | Explanations and anomaly outputs. | Stage 08 present |
-| `web/` | Next.js dashboard, replay interface, and API routes. | Stages 09–10 present |
+| `web/` | Next.js dashboard, replay interface, Copilot and API routes. | Stages 09–11 present |
 | `web/data/` and `web/data/replay/` | Compact snapshot, validation data and versioned private replay archive. | Stages 09–10 present |
 | `tests/` | Automated checks that verify project behaviour. | Present |
 | `docs/` | Technical references for the application and data. | Present |

@@ -35,7 +35,8 @@ export default function Methodology() {
           <p>Isolation Forest compares the combined observations to that machine’s history. The anomaly flag uses a separate cutoff based on its September scheduled observations.</p></div></section>
       <section className="panel"><PanelTitle title="Point-in-time evidence" />
         <div className="prose"><p>The ten-day archive stores forecast origins and raw event keys. Each browser controls its own clock in Singapore time. The forecast page reveals retrospective outcomes after their windows have ended. Missing readings are shown as unavailable or unknown.</p>
-          <p>The planned Copilot will retrieve timestamped evidence and distinguish recorded findings from hypotheses an engineer can verify.</p></div></section>
+          <p>The Copilot retrieves timestamped evidence and labels model forecasts, calculated statistics, and hypotheses an engineer can verify.</p>
+          <ActionLink secondary href="/copilot">Open Industrial AI Copilot</ActionLink></div></section>
       <section className="panel"><PanelTitle title="Reproducible application" />
         <div className="prose"><p>Python packages the compact replay archive from fingerprint-checked inputs. The replay endpoint applies the selected time before returning machine states, forecasts and source events to the dashboard.</p>
           <p>Local evaluation runs from the project workspace. The deployment stage will serve compact replay files and validate the dashboard against the saved outputs.</p></div></section>

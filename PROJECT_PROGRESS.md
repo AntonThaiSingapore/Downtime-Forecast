@@ -2,7 +2,7 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-**Stage 10 complete on 2026-12-23 SGT. Stage 11 awaits Anton's confirmation.**
+**Stage 11 complete on 2026-12-23 SGT. Stage 12 awaits Anton's confirmation.**
 
 | Stage | Work | Status and evidence |
 |---|---|---|
@@ -16,7 +16,7 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 08 | Explainable AI and anomaly detection | **Complete.** Verified 27,174 replay explanations, global and permutation importance, three charts, and 83,752 test anomaly scores. |
 | 09 | Dashboard development | **Complete.** Seven dashboard views, a verified Day 1 preview, and desktop and mobile browser checks. |
 | 10 | Historical replay | **Complete.** All five machines, ten historical days, browser-owned clocks, timestamp-gated evidence, and four playback speeds. |
-| 11 | Industrial AI Copilot | Pending. Implement evidence tools and a deterministic fallback. |
+| 11 | Industrial AI Copilot | **Complete.** Ten evidence tools, cited answers at the replay time, and an optional live integration tested with simulated responses. |
 | 12 | Integration testing | Pending. Verify replay, data, API, and frontend behaviour together. |
 | 13 | GitHub and Vercel deployment | Pending. Git access, published project configuration, and external actions require review at that stage. |
 | 14 | Final documentation and portfolio integration | Pending. Record measured results, screenshots, and portfolio status when available. |
@@ -179,7 +179,7 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 - Playback begins at the current Singapore time on Day 1 at 1×. Pause freezes the current frame, and Jump opens a selected time for inspection. Run reloads Day 1 at the browser's current Singapore time and continues at the selected speed of 1×, 10×, 60× or 600×. The replay pauses at the end of Day 10. [Clock controls](web/components/replay-bar.tsx), [replay lesson](learning/HISTORICAL_REPLAY.md)
 - The endpoint returns evidence through the requested timestamp. Open intervals are clipped at the clock, closure-time counter and speed values remain unavailable until closure, and outcomes mature only once their windows have ended. [Replay route](web/app/api/replay/route.ts), [evidence selection](web/lib/replay-view.ts)
 - Verified the `s_1` transition at Day 1 10:15:58.418 SGT. It moves from production to unscheduled downtime and the two-hour forecast changes from 71.37% to 79.47% at the same timestamp. [SQL checks](SQL/stage_10_examples.sql), [desktop capture](outputs/screenshots/stage_10_replay_desktop.png)
-- Stage 11 will use the replay time and machine evidence to build the Industrial AI Copilot after confirmation. [Verified tests](docs/TEST_REPORT.md)
+- Stage 11 reuses the replay time and machine evidence for the Industrial AI Copilot. [Verified tests](docs/TEST_REPORT.md)
 
 | Stage 10 check | Result | Evidence |
 |---|---|---|
@@ -187,3 +187,17 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 | Automated replay checks | Pass | Eight replay tests and 63 Python regression tests |
 | Production build and archive tracing | Pass | Next.js prerendered the application pages and included the private replay archive for the dynamic route |
 | Desktop and mobile playback | Pass | Chromium verified all ten days, event and outcome boundaries, two isolated visitors, four speeds, the end pause, and Run loading the current Singapore time after Pause or Jump |
+
+## Stage 11 handoff
+
+- Added a Copilot page and evidence endpoint. The fleet entry point carries the selected machine and horizon. Each answer holds the original submission time, and replay evidence links restore that time for inspection. [Local Copilot](http://127.0.0.1:3119/copilot), [architecture](docs/COPILOT_ARCHITECTURE.md)
+- The ten analytical tools cover state, fleet, forecast, history, alarms, events, SHAP, anomalies, model information and CSV evidence checks. The local baseline uses deterministic tool selection. Optional live AI selects tools and existing finding IDs through server-side orchestration. [Evidence code](web/lib/copilot/evidence.ts), [agent code](web/lib/copilot/agent.ts)
+- Independently reproduced the `s_1` risk change of 71.3709% to 79.4695%, the +4.0919 pp change in the time-in-state SHAP contribution, 4,323.687 seconds of combined six-hour disruption and the `A_028` source row. [DuckDB examples](SQL/stage_11_examples.sql)
+- The lesson covers how to trace an answer, how tool calling and token limits work, when document retrieval is appropriate, four practice exercises and interview preparation. Stage 12 covers wider integration after confirmation. [Learning walkthrough](learning/14_INDUSTRIAL_AI_COPILOT.md), [desktop capture](outputs/screenshots/stage_11_copilot_desktop.png)
+
+| Stage 11 check | Result | Evidence |
+|---|---|---|
+| Evidence and future-record boundaries | Pass | Four independent DuckDB queries and ten Copilot tests. Mutating future records preserved the earlier answer. |
+| Desktop, mobile and API | Pass | Three HTTP tests plus Chromium checks of all five machine contexts, source visibility, citations, answer-time continuity and mobile layout. |
+| Existing regressions and production build | Pass | Eight replay tests, 63 Python tests, TypeScript, and archive tracing for `/api/copilot`. |
+| Live provider request | Not Run | The local preview uses the deterministic answer. The live orchestration passed tests with simulated provider replies. |

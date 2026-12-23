@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 SGT · Stage 11
+
+- Added the Industrial AI Copilot with ten analytical tools, cited answers pinned to the question timestamp, and links to the corresponding dashboard evidence.
+- Added deterministic question routing and an optional live AI integration that selects from verified findings. The local preview uses the deterministic path.
+- Reconciled the worked example with four independent DuckDB queries and verified the Copilot in Chromium. Added a learning walkthrough, architecture notes, and ten focused tests.
+
 ## 2026-12-23 SGT · Stage 10
 
 - Exported ten approved historical days with 8,843 state intervals and 27,174 frozen forecasts in a compressed replay archive.

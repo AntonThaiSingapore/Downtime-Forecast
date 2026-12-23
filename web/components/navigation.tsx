@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   Activity, ArrowUpRight, BookOpen, ChartNoAxesCombined,
-  Gauge, LayoutDashboard, ScanLine, Workflow, Wrench,
+  Gauge, LayoutDashboard, MessageSquareText, ScanLine, Workflow, Wrench,
 } from "lucide-react"
 
 const sections = [
@@ -14,6 +14,7 @@ const sections = [
     { label: "Investigation", href: "/investigation", icon: Wrench },
     { label: "Forecasts", href: "/forecasts", icon: ChartNoAxesCombined },
     { label: "Explainable AI", href: "/explainability", icon: ScanLine },
+    { label: "Industrial AI Copilot", href: "/copilot", icon: MessageSquareText },
   ] },
   { heading: "Project", items: [
     { label: "Validation", href: "/validation", icon: Workflow },

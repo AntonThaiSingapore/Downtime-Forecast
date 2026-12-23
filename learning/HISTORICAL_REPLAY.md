@@ -144,4 +144,4 @@ cmp web/data/replay/stage_10_replay_v1.json.gz \
 
 ## 13. What is the next step?
 
-Stage 11 will use the clock and timestamped machine evidence to build the Industrial AI Copilot and its deterministic fallback after confirmation.
+Stage 11 uses the clock and timestamped machine evidence to answer questions in the Industrial AI Copilot. [Copilot lesson](14_INDUSTRIAL_AI_COPILOT.md)

@@ -107,7 +107,10 @@ export function FleetMonitor({ machines, clock }: { machines: MonitorMachine[]; 
           <div className="forecast-origin">
             {forecast ? <>Forecast issued at <strong>{formatEvidenceClock(forecast.origin_ms, clock, true)} SGT</strong> · {triggerName(forecast.trigger_type)}</> : "Forecast unavailable at this replay time"}
           </div>
-          <ActionLink href={`/investigation/${selected.equipment_id}`}>Investigate {selected.equipment_id}</ActionLink>
+          <div className="machine-actions">
+            <ActionLink href={`/investigation/${selected.equipment_id}`}>Investigate {selected.equipment_id}</ActionLink>
+            <ActionLink secondary href={`/copilot?machine=${selected.equipment_id}&horizon=${horizon}`}>Ask Copilot</ActionLink>
+          </div>
         </> : <p className="empty">Select a machine to inspect its evidence.</p>}
       </section>
 

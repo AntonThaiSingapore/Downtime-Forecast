@@ -2,6 +2,15 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Stage 11 generated outputs
+
+Captured in Chromium at **2026-12-23 21:24 SGT**. Run `npm run build` and `npm run start -- --port 3119` from `web`. Open `/copilot`, jump to Day 1 at 10:16:01 SGT, select `s_1` and the two-hour horizon, then open the cited evidence for the forecast-change or six-hour history question. [Copilot lesson](learning/14_INDUSTRIAL_AI_COPILOT.md)
+
+| Filename and location | Format and dimensions | Bytes at generation | Purpose and how to open | Deployment use |
+|---|---|---:|---|---|
+| [stage_11_copilot_desktop.png](outputs/screenshots/stage_11_copilot_desktop.png) | PNG, 1,440 × 1,348 pixels | 227,955 | Forecast-change answer with the cited source event table. Open in an image viewer. | Portfolio and QA evidence. |
+| [stage_11_copilot_mobile.png](outputs/screenshots/stage_11_copilot_mobile.png) | PNG, 390 × 1,628 pixels | 127,239 | Six-hour duration answer and underlying state sums at mobile width. Open in an image viewer. | Responsive QA evidence. |
+
 ## Stage 10 generated outputs
 
 The replay archive was generated **2026-12-23 10:12:36 UTC**, or **18:12:36 SGT**. Run `.venv/bin/python -m src.dashboard.build_replay` from the project folder. The final screenshots were captured about **18:29 SGT**. [Replay exporter](src/dashboard/build_replay.py), [replay lesson](learning/HISTORICAL_REPLAY.md)

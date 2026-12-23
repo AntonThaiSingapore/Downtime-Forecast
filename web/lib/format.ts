@@ -1,5 +1,5 @@
-import { DAY_MS } from "./replay-clock"
-import { featureKeys, type Clock, type Feature, type Forecast, type MachineState, type Trigger } from "./types"
+import { DAY_MS } from "./replay-clock.ts"
+import { featureKeys, type Clock, type Feature, type Forecast, type MachineState, type Trigger } from "./types.ts"
 
 const locale = "en-SG"
 const clock = new Intl.DateTimeFormat("en-GB", {

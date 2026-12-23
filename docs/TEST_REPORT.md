@@ -1,5 +1,19 @@
 # Test report
 
+## Stage 11 Industrial AI Copilot
+
+| Check | Result | Evidence |
+|---|---|---|
+| Evidence and SQL reconciliation | Pass | Four [DuckDB queries](../SQL/stage_11_examples.sql) matched the two original forecasts, the SHAP change, one- and six-hour state totals, alarm counts, and CSV line availability. |
+| Chronology and calculation regressions | Pass | Ten [Copilot tests](../web/tests/copilot.test.mjs), eight replay tests and 63 Python tests. Altering future predictions, alarms, outcomes and closing readings preserved an earlier answer. |
+| API requests and fallback | Pass | Three [HTTP tests](../web/tests/copilot-api.test.mjs) cover same-origin browser requests, source-row boundaries and invalid inputs. The production API handled all five machines. Disabled live mode delivered the deterministic answer. The browser exposed a loopback hostname mismatch in the initial origin check. Validating against the incoming host restored same-origin questions and preserved cross-origin rejection. |
+| Browser interaction and layout | Pass | Chromium verified the selected machine and horizon, evidence citations, keeping the answer time during playback, returning to the answer time in Investigation, and the 390 px mobile layout. |
+| Production bundle | Pass | TypeScript and the Next.js production build passed. Both evidence routes trace the same private replay archive. |
+| Simulated live model responses | Pass | Verified Responses API tool call IDs, bounded context, two-request orchestration and rejection of unknown finding IDs using simulated replies. |
+| External provider call | Not Run | The live provider requires separate approval and server configuration. |
+
+[Copilot walkthrough](../learning/14_INDUSTRIAL_AI_COPILOT.md), [architecture and API limits](COPILOT_ARCHITECTURE.md), [desktop capture](../outputs/screenshots/stage_11_copilot_desktop.png), [mobile capture](../outputs/screenshots/stage_11_copilot_mobile.png)
+
 ## Stage 10 historical replay
 
 | Check | Result | Evidence |

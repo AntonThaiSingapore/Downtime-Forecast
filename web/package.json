@@ -9,7 +9,9 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "test:replay": "node --test --test-isolation=none tests/replay.test.mjs"
+    "test:replay": "node --test --test-isolation=none tests/replay.test.mjs",
+    "test:copilot": "node --test --test-isolation=none tests/copilot.test.mjs",
+    "test:copilot-api": "node --test --test-isolation=none tests/copilot-api.test.mjs"
   },
   "dependencies": {
     "geist": "1.10.0",

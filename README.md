@@ -6,7 +6,7 @@ This project studies the next-hour and next-two-hour risk of operational disrupt
 
 ## Current milestone
 
-Stage 10 replays ten historical days across five machines. The dashboard connects the replay clock to 27,174 frozen forecasts, event evidence, SHAP explanations, and anomaly scores. All 63 Python tests, eight replay tests and the Next.js build pass. [Replay lesson](learning/HISTORICAL_REPLAY.md), [progress tracker](PROJECT_PROGRESS.md)
+Stage 11 adds the Industrial AI Copilot. Ten read-only tools answer questions about machine risk, alarms, operating history, and model explanations at the dashboard time. The local demo uses deterministic tool selection. An optional live AI integration can select and order verified findings after separate approval. [Copilot lesson](learning/14_INDUSTRIAL_AI_COPILOT.md), [progress tracker](PROJECT_PROGRESS.md)
 
 ## Rebuild the data and explore it
 
@@ -39,12 +39,15 @@ From the project folder in WSL with Node.js 24 and npm on your path, install the
 cd web
 npm ci
 npm run test:replay
+npm run test:copilot
 npm run typecheck
 npm run build
 npm run start -- --port 3119
 ```
 
 The local dashboard opens on Day 1 at the current Singapore time. **Pause** freezes the dashboard, and **Run** returns to the browser's current Singapore time on Day 1 and refreshes the data. Use **Jump** to inspect a specific day and time. [Downtime Risk dashboard](http://127.0.0.1:3119/downtime-risk), [desktop screenshot](outputs/screenshots/stage_10_replay_desktop.png), [WSL walkthrough](learning/HISTORICAL_REPLAY.md#7-how-can-i-run-it-myself)
+
+To try the Copilot, jump to Day 1 at **10:16:01 SGT**, select `s_1` and **Next 2 hours**, then ask why the forecast probability changed. The answer traces the move from **71.37% to 79.47%** to two original forecasts and the transition at CSV line 122,415. With the preview running, run `npm run test:copilot-api` from `web` to verify the endpoint. [Local Copilot](http://127.0.0.1:3119/copilot), [Copilot screenshot](outputs/screenshots/stage_11_copilot_desktop.png), [independent SQL](SQL/stage_11_examples.sql)
 
 ## Data and architecture
 
