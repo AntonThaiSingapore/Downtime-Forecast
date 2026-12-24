@@ -1,8 +1,11 @@
 "use client"
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
+import { formatEvidenceClock } from "@/lib/format"
+import { browserCalendarDate, formatReplayDate } from "@/lib/replay-calendar"
 import { advanceReplay, currentTimeOnDayOne, type Speed } from "@/lib/replay-clock"
 import type { ReplayFrame, ReplayManifest } from "@/lib/replay-types"
+import type { Clock } from "@/lib/types"
 
 const FRAME_MS = 500
 type Anchor = { at: number; wall: number; speed: Speed }
@@ -14,6 +17,9 @@ type ReplayControls = {
   pending: boolean
   error: string | null
   speed: Speed
+  dateLabelsReady: boolean
+  formatDay: (day: number) => string
+  formatEvidenceTime: (ms: number, clock: Clock, precise?: boolean) => string
   run: () => void
   pause: () => void
   jump: (at: number) => void
@@ -29,6 +35,7 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
   const [pending, setPending] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [speed, setSpeed] = useState<Speed>(1)
+  const [dayOneDate, setDayOneDate] = useState<number | null>(null)
   const applied = useRef<number | null>(null)
   const lastRequested = useRef<{ at: number; mode: LoadMode } | null>(null)
   const speedRef = useRef<Speed>(1)
@@ -76,8 +83,15 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
   }, [lastTime])
 
   useEffect(() => {
+    let displayedDate = browserCalendarDate(new Date())
+    setDayOneDate(displayedDate)
     void load(currentTimeOnDayOne(manifest, Date.now()), "run")
     const timer = window.setInterval(() => {
+      const today = browserCalendarDate(new Date())
+      if (today !== displayedDate) {
+        displayedDate = today
+        setDayOneDate(today)
+      }
       const active = anchor.current
       if (!active || request.current) return
       const at = advanceReplay(manifest, active.at, performance.now() - active.wall, active.speed)
@@ -123,8 +137,14 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
     }
   }
 
+  function formatDay(day: number) {
+    return dayOneDate == null ? `Day ${day}` : formatReplayDate(dayOneDate, day)
+  }
+
   return <ReplayContext.Provider value={{
     manifest, frame, playing, pending, error, speed, run, pause, jump: at => seek(at, "jump"), seek, retry, changeSpeed,
+    dateLabelsReady: dayOneDate != null, formatDay,
+    formatEvidenceTime: (ms, clock, precise) => formatEvidenceClock(ms, clock, precise, formatDay),
   }}>{children}</ReplayContext.Provider>
 }
 

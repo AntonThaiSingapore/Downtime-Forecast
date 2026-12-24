@@ -45,11 +45,11 @@ npm run build
 npm run start -- --port 3119
 ```
 
-The local dashboard opens on Day 1 at the current Singapore time. **Pause** freezes the dashboard, and **Run** returns to the browser's current Singapore time on Day 1. Changing the day captures the time shown on the clock. Open the 24-hour time dropdown to change that time, then press **Jump** to continue playback from the selection. [Downtime Risk dashboard](http://127.0.0.1:3119/downtime-risk), [desktop screenshot](outputs/screenshots/stage_10_replay_desktop.png), [WSL walkthrough](learning/HISTORICAL_REPLAY.md#7-how-can-i-run-it-myself)
+The Vercel candidate labels the first replay day with the browser's local date. Each following replay day advances by one calendar day. The clock uses Singapore time. **Pause** freezes the dashboard, and **Run** returns to the first date at the current Singapore time. Selecting a date captures the time shown on the clock. Open the 24-hour time dropdown to change it, then press **Jump** to continue playback. [Local candidate](http://127.0.0.1:3121/downtime-risk), [Vercel handoff](docs/VERCEL_PREPARATION.md)
 
-To try the Copilot, choose 1×, jump to Day 1 at **10:16:01 SGT**, then pause at that second. Select `s_1` and **Next 2 hours**, then ask why the forecast probability changed. The answer traces the move from **71.37% to 79.47%** to two original forecasts and the transition at CSV line 122,415. With the preview running, run `npm run test:copilot-api` from `web` to verify the endpoint. [Local Copilot](http://127.0.0.1:3119/copilot), [Copilot screenshot](outputs/screenshots/stage_11_copilot_desktop.png), [independent SQL](SQL/stage_11_examples.sql)
+To try the Copilot, choose 1×, jump to the first listed date at **10:16:01 SGT**, then pause at that second. Select `s_1` and **Next 2 hours**, then ask why the forecast probability changed. The answer traces the move from **71.37% to 79.47%** to two original forecasts and the transition at CSV line 122,415. [Candidate Copilot](http://127.0.0.1:3121/copilot), [independent SQL](SQL/stage_11_examples.sql)
 
-To repeat the full verification, run `.venv/bin/python -m src.dashboard.check_integration` from the project root. From `web`, install the matching Chromium headless build with `npm exec -- playwright-core install --only-shell chromium`, then run `npm run test:integration` while the production preview is running. [WSL test commands](learning/15_TESTING_AND_DEBUGGING.md#7-how-can-i-run-it-myself), [test report](docs/TEST_REPORT.md)
+From `web`, run `DOWNTIME_TEST_URL=http://127.0.0.1:3121 npm run test:integration` while the candidate preview is running on port 3121. The candidate carries the existing SQL reference snapshots. The local analytical workspace can regenerate them with `.venv/bin/python -m src.dashboard.check_integration`. [Candidate verification commands](docs/VERCEL_PREPARATION.md#local-verification)
 
 ## Data and architecture
 

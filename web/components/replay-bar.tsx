@@ -11,7 +11,7 @@ import { Segment } from "./ui"
 const speedOptions = speeds.map(value => ({ value, label: `${value}×` }))
 
 export function ReplayBar() {
-  const { manifest, frame, playing, pending, error, speed, run, pause, jump, retry, changeSpeed } = useReplay()
+  const { manifest, frame, playing, pending, error, speed, run, pause, jump, retry, changeSpeed, dateLabelsReady, formatDay } = useReplay()
   const [draft, setDraft] = useState<{ day: number; time: string; timeEdited: boolean } | null>(null)
   const [jumpError, setJumpError] = useState("")
   const clock = frame?.clock
@@ -24,7 +24,7 @@ export function ReplayBar() {
     event.preventDefault()
     const at = jumpTime(manifest, chosen.day, chosen.time)
     if (at == null) {
-      setJumpError("Choose a day and a valid Singapore time.")
+      setJumpError("Choose a date and a valid Singapore time.")
       return
     }
     setJumpError("")
@@ -42,7 +42,7 @@ export function ReplayBar() {
     <div className="replay-bar__row">
       <div className="replay-clock">
         <Clock3 size={19} aria-hidden />
-        <time data-testid="replay-clock">{clock ? `Day ${clock.day} · ${displayedTime} SGT` : "Singapore time"}</time>
+        <time data-testid="replay-clock">{clock && dateLabelsReady ? `${formatDay(clock.day)} · ${displayedTime} SGT` : "Singapore time"}</time>
       </div>
       <div className="replay-play">
         {finished && !pending && !error ? <span className="pill state-idle" role="status">Replay ended</span> : null}
@@ -54,11 +54,12 @@ export function ReplayBar() {
         <Segment value={speed} onChange={changeSpeed} options={speedOptions} label="Playback speed" />
       </div>
       <form className="replay-jump" onSubmit={submitJump}>
-        <label className="sr-only" htmlFor="replay-day">Replay day</label>
-        <select id="replay-day" value={chosen.day} onChange={event => {
+        <label className="sr-only" htmlFor="replay-day">Replay date</label>
+        <select id="replay-day" value={chosen.day} disabled={!dateLabelsReady} onChange={event => {
           setDraft({ ...chosen, day: Number(event.target.value), time: chosen.timeEdited ? chosen.time : displayedTime })
         }}>
-          {Array.from({ length: dayCount }, (_, index) => <option key={index + 1} value={index + 1}>Day {index + 1}</option>)}
+          {dateLabelsReady ? Array.from({ length: dayCount }, (_, index) =>
+            <option key={index + 1} value={index + 1}>{formatDay(index + 1)}</option>) : <option value={1}>Date</option>}
         </select>
         <ReplayTimePicker value={chosen.time} onChange={time => setDraft({ ...chosen, time, timeEdited: true })} />
         <button type="submit" className="button secondary">Jump</button>

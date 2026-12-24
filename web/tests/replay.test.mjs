@@ -5,6 +5,7 @@ import test from "node:test"
 import { gunzipSync } from "node:zlib"
 import { advanceReplay, currentTimeOnDayOne, formatTimeOfDay, jumpTime, parseReplayTime, replayDay, replayDayCount, speeds } from "../lib/replay-clock.ts"
 import { formatReplayClock } from "../lib/format.ts"
+import { browserCalendarDate, formatReplayDate, formatReplayDayMentions } from "../lib/replay-calendar.ts"
 import { replayFrame, upperBound } from "../lib/replay-view.ts"
 
 const file = name => new URL(`../data/${name}`, import.meta.url)
@@ -25,6 +26,27 @@ test("the archive matches the published digest and covers all machines and days"
 test("the current Singapore time maps to Day 1, including midnight", () => {
   assert.equal(currentTimeOnDayOne(manifest, Date.UTC(2026, 11, 23, 2, 15, 17, 123)), atDayOne("10:15:17") + 123)
   assert.equal(currentTimeOnDayOne(manifest, Date.UTC(2026, 11, 23, 16)), manifest.start_ms)
+})
+
+test("replay dates advance across month, year and leap-year boundaries", () => {
+  const december = browserCalendarDate(new Date(2026, 11, 24, 23, 59))
+  assert.equal(formatReplayDate(december, 1), "Thursday, 24 Dec 2026")
+  assert.equal(formatReplayDate(december, 2), "Friday, 25 Dec 2026")
+  assert.equal(formatReplayDate(december, 9), "Friday, 1 Jan 2027")
+
+  const leap = browserCalendarDate(new Date(2024, 1, 28, 12))
+  assert.equal(formatReplayDate(leap, 2), "Thursday, 29 Feb 2024")
+  assert.equal(formatReplayDate(leap, 3), "Friday, 1 Mar 2024")
+  const common = browserCalendarDate(new Date(2025, 1, 28, 12))
+  assert.equal(formatReplayDate(common, 2), "Saturday, 1 Mar 2025")
+})
+
+test("browser display dates translate evidence day references without changing measurements", () => {
+  const today = browserCalendarDate(new Date(2026, 11, 24))
+  const display = text => formatReplayDayMentions(text, day => formatReplayDate(today, day))
+  assert.equal(display("Day 1–Day 10"), "Thursday, 24 Dec 2026–Saturday, 2 Jan 2027")
+  assert.equal(display("Before Day 1 · 23:52:00 SGT"), "Before Thursday, 24 Dec 2026 · 23:52:00 SGT")
+  assert.equal(display("57.35% from line 122,415"), "57.35% from line 122,415")
 })
 
 test("elapsed real time scales with speed and clips on the last millisecond of Day 10", () => {

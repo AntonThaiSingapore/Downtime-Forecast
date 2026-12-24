@@ -2,9 +2,10 @@
 
 import { useState } from "react"
 import { Fingerprint } from "lucide-react"
-import { contributions, featureLabels, formatEvidenceClock, formatPercent, formatPoints, withForecastHorizon } from "@/lib/format"
+import { contributions, featureLabels, formatPercent, formatPoints, withForecastHorizon } from "@/lib/format"
 import type { Clock, Forecast, GlobalShap, Horizon, Machine, Permutation } from "@/lib/types"
 import { ActionLink, HorizonToggle, MachineLinks, PageTitle, PanelTitle, Segment } from "./ui"
+import { useReplay } from "./replay-provider"
 
 export type ExplanationData = Pick<Machine, "equipment_id" | "forecasts" | "anomaly">
 const scopes = [{ value: "fleet", label: "Fleet" }, { value: "machine", label: "This machine" }] as const
@@ -45,6 +46,7 @@ function Waterfall({ forecast, machine }: { forecast: Forecast; machine: string 
 export function Explanations({ machine, ids, clock, global, permutation, initialHorizon }: {
   machine: ExplanationData; ids: string[]; clock: Clock; global: GlobalShap[]; permutation: Permutation[]; initialHorizon: Horizon;
 }) {
+  const { formatEvidenceTime } = useReplay()
   const [horizon, setHorizon] = useState(initialHorizon)
   const [scope, setScope] = useState<"fleet" | "machine">("fleet")
   const forecast = machine.forecasts[horizon]
@@ -59,7 +61,7 @@ export function Explanations({ machine, ids, clock, global, permutation, initial
       action={<MachineLinks ids={ids} machine={machine.equipment_id} section="explainability" horizon={horizon} />} />
     <div className="split-grid explanation-grid">
       <section className="panel">
-        <PanelTitle title="Forecast waterfall" detail={forecast ? `Issued at ${formatEvidenceClock(forecast.origin_ms, clock, true)} SGT · signed SHAP` : undefined}
+        <PanelTitle title="Forecast waterfall" detail={forecast ? `Issued at ${formatEvidenceTime(forecast.origin_ms, clock, true)} SGT · signed SHAP` : undefined}
           action={<HorizonToggle value={horizon} onChange={setHorizon} />} />
         {forecast ? <Waterfall forecast={forecast} machine={machine.equipment_id} /> : <div className="empty">Explanation unavailable.</div>}
       </section>
@@ -69,7 +71,7 @@ export function Explanations({ machine, ids, clock, global, permutation, initial
           {anomaly ? <div className="anomaly-box">
             <span className="summary-icon violet"><Fingerprint size={21} aria-hidden /></span>
             <div><strong>{anomaly.anomaly_score.toFixed(3)}</strong><span className={`pill ${anomaly.is_anomaly ? "alert" : "clear"}`}>
-              {anomaly.is_anomaly ? "Flagged" : "Below cutoff"}</span><p>Machine cutoff {anomaly.anomaly_cutoff.toFixed(3)} · {formatEvidenceClock(anomaly.origin_ms, clock)} SGT</p></div>
+              {anomaly.is_anomaly ? "Flagged" : "Below cutoff"}</span><p>Machine cutoff {anomaly.anomaly_cutoff.toFixed(3)} · {formatEvidenceTime(anomaly.origin_ms, clock)} SGT</p></div>
           </div> : <p className="empty">Anomaly score unavailable.</p>}
           <div className="panel-actions"><ActionLink secondary href={withForecastHorizon(`/investigation/${machine.equipment_id}`, horizon)}>Inspect recorded evidence</ActionLink></div>
         </section>

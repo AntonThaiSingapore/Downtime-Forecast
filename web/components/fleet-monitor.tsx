@@ -11,7 +11,7 @@ import { Plot, seriesColors } from "./plot"
 import { ReplayContent, useReplay } from "./replay-provider"
 import type { ReplayFrame } from "@/lib/replay-types"
 import {
-  alarmsLabel, contributions, duration, formatClock, formatEvidenceClock, formatPercent, formatPoints, inputAvailability, triggerName, withForecastHorizon,
+  alarmsLabel, contributions, duration, formatClock, formatPercent, formatPoints, inputAvailability, triggerName, withForecastHorizon,
 } from "@/lib/format"
 import type { Clock, Horizon, Risk } from "@/lib/types"
 
@@ -30,6 +30,7 @@ function RiskCell({ risk }: { risk: Risk | undefined }) {
 }
 
 export function FleetMonitor({ machines, clock, initialHorizon }: { machines: MonitorMachine[]; clock: Clock; initialHorizon: Horizon }) {
+  const { formatEvidenceTime } = useReplay()
   const [horizon, setHorizon] = useState(initialHorizon)
   const [filter, setFilter] = useState<"all" | "elevated">("all")
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -106,7 +107,7 @@ export function FleetMonitor({ machines, clock, initialHorizon }: { machines: Mo
             <div><dt><ScanLine size={15} aria-hidden />Historical inputs</dt><dd>{inputAvailability(forecast)}</dd></div>
           </dl>
           <div className="forecast-origin">
-            {forecast ? <>Forecast issued at <strong>{formatEvidenceClock(forecast.origin_ms, clock, true)} SGT</strong> · {triggerName(forecast.trigger_type)}</> : "Forecast unavailable at this replay time"}
+            {forecast ? <>Forecast issued at <strong>{formatEvidenceTime(forecast.origin_ms, clock, true)} SGT</strong> · {triggerName(forecast.trigger_type)}</> : "Forecast unavailable at this replay time"}
           </div>
           <div className="machine-actions">
             <ActionLink href={withForecastHorizon(`/investigation/${selected.equipment_id}`, horizon)}>Investigate {selected.equipment_id}</ActionLink>

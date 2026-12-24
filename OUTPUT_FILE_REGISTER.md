@@ -2,6 +2,10 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Local dashboard release snapshot
+
+Captured **2026-12-24 17:03:21 SGT** in `dashboard-versions/ver. 1F.bundle` under the original workspace. A local Git bundle export of `refs/tags/ver-1F` saved the full 189-file dashboard source and Git history in **7,611,425 bytes**. The candidate uses that tag as its starting commit. [Recovery command and fingerprint](docs/VERCEL_PREPARATION.md#recovery)
+
 ## Stage 12 generated outputs
 
 Generated **2026-12-23 21:49:01 SGT** by running `.venv/bin/python -m src.dashboard.check_integration` from the project root. The reference snapshot file matched an isolated rebuild byte for byte. [Integration lesson](learning/15_TESTING_AND_DEBUGGING.md)

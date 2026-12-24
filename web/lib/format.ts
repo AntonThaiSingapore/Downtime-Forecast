@@ -17,14 +17,14 @@ const integer = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 })
 export const formatClock = (ms: number, precise = false) => (precise ? preciseClock : clock).format(ms)
 export const formatReplayClock = (ms: number) => secondsClock.format(ms)
 
-export function formatEvidenceClock(ms: number, current: Clock, precise = false) {
+export function formatEvidenceClock(ms: number, current: Clock, precise = false, formatDay = (day: number) => `Day ${day}`) {
   const offset = 8 * 3600_000
   const day = current.day + Math.floor((ms + offset) / DAY_MS) - Math.floor((current.at_ms + offset) / DAY_MS)
   const time = formatClock(ms, precise)
   if (day === current.day) return time
-  if (day < 1) return `Before Day 1 · ${time}`
-  if (day > 10) return `After Day 10 · ${time}`
-  return `Day ${day} · ${time}`
+  if (day < 1) return `Before ${formatDay(1)} · ${time}`
+  if (day > 10) return `After ${formatDay(10)} · ${time}`
+  return `${formatDay(day)} · ${time}`
 }
 export const formatCount = (value: number | null | undefined) => value == null ? "Unavailable" : integer.format(value)
 export const formatPercent = (value: number | null | undefined, digits = 1) =>

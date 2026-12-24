@@ -12,8 +12,11 @@ const sample = samples.get("open_stop")
 const risk = (horizon, frame = sample) => frame.machines.s_1.forecasts[horizon]
 const percent = value => `${(100 * value).toFixed(2)}%`
 const sameProbability = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12, `${actual} vs ${expected}`)
-const dayOne = "Day 1 · 10:16:01 SGT"
-const now = new Date("2026-12-23T02:16:01Z")
+const dates = ["Thursday, 24 Dec 2026", "Friday, 25 Dec 2026", "Saturday, 26 Dec 2026", "Sunday, 27 Dec 2026", "Monday, 28 Dec 2026",
+  "Tuesday, 29 Dec 2026", "Wednesday, 30 Dec 2026", "Thursday, 31 Dec 2026", "Friday, 1 Jan 2027", "Saturday, 2 Jan 2027"]
+const dateClock = (day, time) => `${dates[day - 1]} · ${time} SGT`
+const dayOne = dateClock(1, "10:16:01")
+const now = new Date("2026-12-24T02:16:01Z")
 
 async function request(path, options) {
   return fetch(`${origin}${path}`, { signal: AbortSignal.timeout(8000), ...options })
@@ -123,7 +126,7 @@ after(async () => browser?.close())
 
 async function visitor(options) {
   browser ??= await chromium.launch()
-  const context = await browser.newContext(options)
+  const context = await browser.newContext({ timezoneId: "Asia/Singapore", ...options })
   const page = await context.newPage()
   page.setDefaultTimeout(8000)
   const errors = []
@@ -135,6 +138,7 @@ const button = (page, name) => page.getByRole("button", { name, exact: true })
 const link = (page, name) => page.getByRole("link", { name, exact: true })
 const clock = page => page.getByTestId("replay-clock")
 const clockText = (page, text) => clock(page).filter({ hasText: text })
+const datePicker = page => page.getByLabel("Replay date")
 const timeTrigger = page => page.getByRole("button", { name: /^Jump time \(SGT\)/ })
 const timeInput = page => page.getByRole("textbox", { name: "24-hour time (SGT)", exact: true })
 
@@ -149,30 +153,60 @@ async function setJumpTime(page, time) {
   await button(page, "Set time").click()
 }
 
-async function waitForJump(page, day, time) {
-  await clockText(page, `Day ${day} · ${time} SGT`).waitFor()
+async function waitForJump(page, day, time, date = dates[day - 1]) {
+  await clockText(page, `${date} · ${time} SGT`).waitFor()
   await button(page, "Pause").and(page.locator(":enabled")).waitFor()
 }
 
 async function jump(page, day, time) {
-  await page.getByLabel("Replay day").selectOption(String(day))
+  await datePicker(page).selectOption(String(day))
   await setJumpTime(page, time)
   await button(page, "Jump").click()
   await waitForJump(page, day, time)
 }
 
+test("dates come from the browser after hydration and update at browser-local midnight", { timeout: 45000 }, async () => {
+  const html = await (await request("/downtime-risk")).text()
+  assert.match(html, /<time data-testid="replay-clock">Singapore time<\/time>/)
+  const { context, page, errors } = await visitor({ locale: "en-US", timezoneId: "America/Los_Angeles" })
+  try {
+    await freezeClock(page)
+    await page.goto(`${origin}/downtime-risk`)
+    await clockText(page, "Wednesday, 23 Dec 2026 · 10:16:01 SGT").waitFor()
+    const labels = await datePicker(page).locator("option").allTextContents()
+    assert.deepEqual(labels, ["Wednesday, 23 Dec 2026", ...dates.slice(0, 9)])
+    await datePicker(page).selectOption("2")
+    await button(page, "Jump").click()
+    await waitForJump(page, 2, "10:16:01", "Thursday, 24 Dec 2026")
+    await button(page, "Pause").click()
+
+    await page.clock.setSystemTime(new Date("2026-12-24T08:00:00Z"))
+    await page.clock.runFor(500)
+    await clockText(page, "Friday, 25 Dec 2026 · 10:16:01 SGT").waitFor()
+    assert.equal(await datePicker(page).inputValue(), "2")
+
+    await page.clock.setSystemTime(new Date("2028-02-29T08:00:00Z"))
+    await page.clock.runFor(500)
+    await clockText(page, "Wednesday, 1 Mar 2028 · 10:16:01 SGT").waitFor()
+    assert.equal(await datePicker(page).locator("option").first().textContent(), "Tuesday, 29 Feb 2028")
+    assert.deepEqual(errors, [])
+  } finally {
+    await context.close()
+  }
+})
+
 test("changing day captures the displayed time and Jump continues at the selected speed", { timeout: 45000 }, async () => {
   const { context, page, errors } = await visitor()
   try {
-    await freezeClock(page, new Date("2026-12-23T06:25:30Z"))
+    await freezeClock(page, new Date("2026-12-24T06:25:30Z"))
     await page.goto(`${origin}/downtime-risk`)
-    await clockText(page, "Day 1 · 14:25:30 SGT").waitFor()
+    await clockText(page, dateClock(1, "14:25:30")).waitFor()
     await button(page, "10×").click()
-    await page.getByLabel("Replay day").selectOption("4")
+    await datePicker(page).selectOption("4")
     assert.equal(await timeTrigger(page).innerText(), "14:25:30")
 
     await page.clock.runFor(500)
-    await clockText(page, "Day 1 · 14:25:35 SGT").waitFor()
+    await clockText(page, dateClock(1, "14:25:35")).waitFor()
     assert.equal(await timeTrigger(page).innerText(), "14:25:30")
     await button(page, "Pause").click()
     await button(page, "Jump").click()
@@ -180,7 +214,7 @@ test("changing day captures the displayed time and Jump continues at the selecte
     assert.equal(await button(page, "10×").getAttribute("aria-pressed"), "true")
 
     await page.clock.runFor(500)
-    await clockText(page, "Day 4 · 14:25:35 SGT").waitFor()
+    await clockText(page, dateClock(4, "14:25:35")).waitFor()
     assert.deepEqual(errors, [])
   } finally {
     await context.close()
@@ -190,9 +224,9 @@ test("changing day captures the displayed time and Jump continues at the selecte
 test("the time dropdown accepts explicit 24-hour times in an AM/PM browser locale", { timeout: 45000 }, async () => {
   const { context, page, errors } = await visitor({ locale: "en-US", timezoneId: "America/Los_Angeles" })
   try {
-    await freezeClock(page, new Date("2026-12-23T06:25:30Z"))
+    await freezeClock(page, new Date("2026-12-24T06:25:30Z"))
     await page.goto(`${origin}/downtime-risk`)
-    await clockText(page, "Day 1 · 14:25:30 SGT").waitFor()
+    await clockText(page, "Wednesday, 23 Dec 2026 · 14:25:30 SGT").waitFor()
     const trigger = timeTrigger(page)
     assert.equal(await trigger.getAttribute("aria-expanded"), "false")
     assert.equal(await trigger.locator("svg").count(), 1)
@@ -216,15 +250,15 @@ test("the time dropdown accepts explicit 24-hour times in an AM/PM browser local
     await page.getByLabel("Second", { exact: true }).selectOption("5")
     await button(page, "Set time").click()
     assert.equal(await trigger.innerText(), "21:07:05")
-    await page.getByLabel("Replay day").selectOption("7")
+    await datePicker(page).selectOption("7")
     await button(page, "Jump").click()
-    await waitForJump(page, 7, "21:07:05")
+    await waitForJump(page, 7, "21:07:05", "Tuesday, 29 Dec 2026")
 
     await trigger.press("ArrowDown")
     await timeInput(page).fill("23:59")
     await timeInput(page).press("Enter")
     assert.equal(await trigger.innerText(), "23:59:00")
-    assert.equal(await clock(page).innerText(), "Day 7 · 21:07:05 SGT")
+    assert.equal(await clock(page).innerText(), "Tuesday, 29 Dec 2026 · 21:07:05 SGT")
     assert.deepEqual(errors, [])
   } finally {
     await context.close()
@@ -241,21 +275,21 @@ test("retrying a failed jump starts playback at the original target", { timeout:
     const at = jumpTime(manifest, 6, "12:34:56")
     await page.route(url => url.pathname === "/api/replay" && url.searchParams.get("at") === String(at),
       route => route.fulfill({ status: 503 }), { times: 1 })
-    await page.getByLabel("Replay day").selectOption("6")
+    await datePicker(page).selectOption("6")
     await setJumpTime(page, "12:34:56")
     await button(page, "Jump").click()
     await page.getByRole("alert").filter({ hasText: "Replay data could not be loaded" }).waitFor()
     await button(page, "Retry").click()
     await waitForJump(page, 6, "12:34:56")
     await page.clock.runFor(500)
-    await clockText(page, "Day 6 · 12:35:26 SGT").waitFor()
+    await clockText(page, dateClock(6, "12:35:26")).waitFor()
   } finally {
     await context.close()
   }
 })
 
 test("desktop: fleet, Copilot, forecast, explanation and source drill-down carry the answer time and horizon", { timeout: 45000 }, async () => {
-  const { context, page, errors } = await visitor({ viewport: { width: 1440, height: 950 }, timezoneId: "America/Los_Angeles" })
+  const { context, page, errors } = await visitor({ viewport: { width: 1440, height: 950 } })
   try {
     await freezeClock(page)
     await page.goto(`${origin}/downtime-risk`)
@@ -272,11 +306,11 @@ test("desktop: fleet, Copilot, forecast, explanation and source drill-down carry
     await button(page, "Why did the forecast probability change?").click()
     const answer = page.getByRole("region", { name: "Copilot answer" })
     await answer.getByRole("heading", { name: "Why did the forecast probability change?" }).waitFor()
-    assert.match(await answer.innerText(), /10:16:01\.000 SGT · s_1 · 60-minute forecast/)
+    assert.match(await answer.innerText(), /Thursday, 24 Dec 2026 · 10:16:01\.000 SGT · s_1 · 60-minute forecast/)
     await button(page, "Pause").click()
-    await page.clock.setSystemTime(new Date("2026-12-23T02:17:10Z"))
+    await page.clock.setSystemTime(new Date("2026-12-24T02:17:10Z"))
     await button(page, "Run").click()
-    await clockText(page, "Day 1 · 10:17:10 SGT").waitFor()
+    await clockText(page, dateClock(1, "10:17:10")).waitFor()
     assert.match(await answer.innerText(), /10:16:01\.000 SGT/)
     await link(page, "Forecast retrieval").first().click()
     await page.locator("#evidence-forecast_retrieval").getByRole("link", { name: "Open dashboard evidence" }).click()
@@ -305,6 +339,8 @@ test("desktop: fleet, Copilot, forecast, explanation and source drill-down carry
     assert.equal(await page.getByText("10:15:00.000", { exact: true }).count(), 0)
     await jump(page, 1, "12:15:00")
     await page.getByRole("row").filter({ hasText: "10:15:00.000" }).waitFor()
+    await jump(page, 1, "23:45:00")
+    await page.getByText("Friday, 25 Dec 2026 · 01:45 SGT", { exact: true }).waitFor()
     assert.deepEqual(errors, [])
   } finally {
     await context.close()
@@ -334,15 +370,15 @@ test("browser: a newer jump supersedes a pending frame and a second visitor has 
       await route.continue().catch(() => {})
       finished()
     })
-    await page.getByLabel("Replay day").selectOption("7")
+    await datePicker(page).selectOption("7")
     await setJumpTime(page, "12:34:56")
     await button(page, "Jump").click()
     await started
     await jump(page, 2, "09:00:00")
     release()
     await settled
-    assert.equal(await clock(page).innerText(), "Day 2 · 09:00:00 SGT")
-    assert.equal(await clock(second.page).innerText(), "Day 4 · 11:00:00 SGT")
+    assert.equal(await clock(page).innerText(), dateClock(2, "09:00:00"))
+    assert.equal(await clock(second.page).innerText(), dateClock(4, "11:00:00"))
     assert.deepEqual([...first.errors, ...second.errors], [])
   } finally {
     release?.()
@@ -377,7 +413,7 @@ test("mobile: controls fit, a six-hour answer opens, and fast playback stops at 
     await button(page, "Pause").waitFor()
     await page.clock.fastForward(1_600_000)
     await page.getByText("Replay ended", { exact: true }).waitFor()
-    assert.equal(await clock(page).innerText(), "Day 10 · 23:59:59 SGT")
+    assert.equal(await clock(page).innerText(), dateClock(10, "23:59:59"))
     assert.ok(await button(page, "Run").isEnabled())
     assert.deepEqual(errors, [])
   } finally {

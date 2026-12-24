@@ -18,7 +18,7 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 10 | Historical replay | **Complete.** All five machines, ten historical days, browser-owned clocks, timestamp-gated evidence, and four playback speeds. |
 | 11 | Industrial AI Copilot | **Complete.** Ten evidence tools, cited answers at the replay time, and an optional live integration tested with simulated responses. |
 | 12 | Integration testing | **Complete.** Verified the replay data and frozen models, tested production APIs against 100 DuckDB machine snapshots, and checked the desktop and mobile workflows. |
-| 13 | GitHub and Vercel deployment | Pending. Git access, published project configuration, and external actions require review at that stage. |
+| 13 | GitHub and Vercel deployment | Candidate prepared locally. Vercel project selection, publication, and preview deployment await approval. |
 | 14 | Final documentation and portfolio integration | Pending. Record measured results, screenshots, and portfolio status when available. |
 
 ## Stage 01 handoff
@@ -217,3 +217,5 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 | Hosted deployment and external live AI | Not Run | Pending the applicable approvals |
 
 On December 24, updated the replay controls to capture the displayed time when selecting a day, accept 24-hour time through a keyboard-accessible dropdown, and continue playback after Jump. Ten replay tests, ten integration tests, and the production build passed. [Replay control test results](docs/TEST_REPORT.md#replay-controls--2026-12-24-sgt)
+
+Prepared `vercel-date-labels` from the independently restored ver. 1F snapshot. The candidate displays browser-local dates, passed the local production build and test suites, and is ready for project selection and preview approval. [Recovery and Vercel handoff](docs/VERCEL_PREPARATION.md)

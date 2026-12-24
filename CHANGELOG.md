@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 SGT · Vercel candidate
+
+- Preserved the working dashboard as ver. 1F and built the candidate on the separate `vercel-date-labels` branch.
+- Replaced browser-facing replay day numbers with local calendar dates and verified the production build and date rollovers. [Vercel handoff](docs/VERCEL_PREPARATION.md)
+
 ## 2026-12-24 SGT · Replay controls
 
 - Day selection captures the displayed Singapore time. The time dropdown accepts 24-hour input or separate hour, minute and second selections.

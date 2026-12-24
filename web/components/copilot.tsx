@@ -4,7 +4,7 @@ import Link from "next/link"
 import { ArrowRight, ChevronDown, Send } from "lucide-react"
 import { useState, type FormEvent } from "react"
 import { QUESTION_LIMIT, tools, type AnswerMode, type CopilotAnswer, type Evidence } from "@/lib/copilot/types"
-import { formatEvidenceClock } from "@/lib/format"
+import { formatReplayDayMentions } from "@/lib/replay-calendar"
 import type { Horizon } from "@/lib/types"
 import { useReplay } from "./replay-provider"
 import { HorizonToggle, PageTitle, PanelTitle } from "./ui"
@@ -21,7 +21,7 @@ const exampleQuestions = [
 export function Copilot({ initialMachine, initialHorizon, liveEnabled }: {
   initialMachine: string; initialHorizon: Horizon; liveEnabled: boolean
 }) {
-  const { manifest, frame, pending: clockPending, error: clockError, seek } = useReplay()
+  const { manifest, frame, pending: clockPending, error: clockError, seek, formatDay } = useReplay()
   const [machine, setMachine] = useState(initialMachine)
   const [horizon, setHorizon] = useState<Horizon>(initialHorizon)
   const [mode, setMode] = useState<AnswerMode>("deterministic")
@@ -89,15 +89,17 @@ export function Copilot({ initialMachine, initialHorizon, liveEnabled }: {
           onClick={() => void ask(example)}>{example}</button>)}
       </div>
       {loading ? <p className="section-note" role="status">Checking the evidence…</p> : null}
-      {error ? <p className="copilot-error" role="alert">{error}</p> : null}
+      {error ? <p className="copilot-error" role="alert">{formatReplayDayMentions(error, formatDay)}</p> : null}
     </form>
     {answer ? <CopilotResult answer={answer} openAtAnswer={() => seek(answer.context.clock.at_ms)} /> : null}
   </>
 }
 
 function CopilotResult({ answer, openAtAnswer }: { answer: CopilotAnswer; openAtAnswer: () => void }) {
+  const { formatDay, formatEvidenceTime } = useReplay()
   const { clock, equipment_id, horizon_minutes, lookback_minutes } = answer.context
-  const scope = `Day ${clock.day} · ${formatEvidenceClock(clock.at_ms, clock, true)} SGT · ${equipment_id} · ${horizon_minutes}-minute forecast`
+  const scope = `${formatDay(clock.day)} · ${formatEvidenceTime(clock.at_ms, clock, true)} SGT · ${equipment_id} · ${horizon_minutes}-minute forecast`
+  const formatText = (text: string) => formatReplayDayMentions(text, formatDay)
   return <div className="copilot-results">
     <section className="panel copilot-answer" aria-label="Copilot answer">
       <PanelTitle title={answer.question} detail={scope} />
@@ -108,7 +110,7 @@ function CopilotResult({ answer, openAtAnswer }: { answer: CopilotAnswer; openAt
         </div>
         {answer.fallback ? <p className="section-note">{answer.fallback}</p> : null}
         {answer.findings.map(finding => <article key={finding.id} className="copilot-finding">
-          <h3>{finding.kind}</h3><p>{finding.text}</p>
+          <h3>{finding.kind}</h3><p>{formatText(finding.text)}</p>
           {finding.evidence_id ? <a className="copilot-citation" href={`#evidence-${finding.evidence_id}`} onClick={() => {
             const record = document.getElementById(`evidence-${finding.evidence_id}`)
             if (record instanceof HTMLDetailsElement) record.open = true
@@ -118,21 +120,21 @@ function CopilotResult({ answer, openAtAnswer }: { answer: CopilotAnswer; openAt
     </section>
     {answer.evidence.length ? <section className="panel copilot-evidence" aria-label="Sources used">
       <PanelTitle title="Sources used" detail={`${lookback_minutes}-minute lookback for historical queries`} />
-      {answer.evidence.map(item => <EvidenceCard key={item.id} item={item} openAtAnswer={openAtAnswer} />)}
+      {answer.evidence.map(item => <EvidenceCard key={item.id} item={item} formatText={formatText} openAtAnswer={openAtAnswer} />)}
       {answer.usage ? <p className="copilot-usage section-note">{answer.usage.api_requests} AI requests · {answer.usage.input_tokens} input tokens · {answer.usage.output_tokens} output tokens</p> : null}
     </section> : null}
   </div>
 }
 
-function EvidenceCard({ item, openAtAnswer }: { item: Evidence; openAtAnswer: () => void }) {
+function EvidenceCard({ item, formatText, openAtAnswer }: { item: Evidence; formatText: (text: string) => string; openAtAnswer: () => void }) {
   return <details id={`evidence-${item.id}`} className="copilot-source">
     <summary><span><strong>{tools[item.id][0]}</strong><small>{item.source}</small></span><ChevronDown size={16} aria-hidden /></summary>
     <div className="copilot-source-body">
-      <p className="section-note">{item.detail}</p>
+      <p className="section-note">{formatText(item.detail)}</p>
       {item.rows.length ? <div className="table-scroll" tabIndex={0} role="region" aria-label={`${tools[item.id][0]} evidence`}>
         <table><thead><tr>{item.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{item.rows.map((row, index) => <tr key={index}>
-            {row.map((value, column) => column === 0 ? <th key={column} scope="row">{value}</th> : <td key={column}>{value}</td>)}
+            {row.map((value, column) => column === 0 ? <th key={column} scope="row">{formatText(value)}</th> : <td key={column}>{formatText(value)}</td>)}
           </tr>)}</tbody>
         </table>
       </div> : null}
