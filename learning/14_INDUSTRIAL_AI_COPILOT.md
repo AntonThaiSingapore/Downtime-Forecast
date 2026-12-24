@@ -20,7 +20,7 @@ A maintenance engineer often starts with a ranking, then checks the forecast iss
 
 ## 4. Simple worked example
 
-Jump to **Day 1 at 10:16:01 SGT**, choose `s_1` and **Next 2 hours**, and ask **Why did the forecast probability change?**
+At 1×, jump to **Day 1 at 10:16:01 SGT** and pause at that second. Choose `s_1` and **Next 2 hours**, and ask **Why did the forecast probability change?**
 
 | Finding | What you can check |
 |---|---|
@@ -72,7 +72,7 @@ npm run build
 COPILOT_ALLOW_LIVE_AI=0 npm run start -- --port 3119
 ```
 
-Expect eight replay tests and ten Copilot tests to pass. Open the preview after it reports `Ready`. If this project's preview already occupies port 3119, use that preview or choose a different local port. The full data export is only needed when rebuilding the archive. [Local Copilot](http://127.0.0.1:3119/copilot), [rebuild walkthrough](HISTORICAL_REPLAY.md#7-how-can-i-run-it-myself)
+Expect ten replay tests and ten Copilot tests to pass. Open the preview after it reports `Ready`. If this project's preview already occupies port 3119, use that preview or choose a different local port. The full data export is only needed when rebuilding the archive. [Local Copilot](http://127.0.0.1:3119/copilot), [rebuild walkthrough](HISTORICAL_REPLAY.md#7-how-can-i-run-it-myself)
 
 ## 8. Where are the output files?
 

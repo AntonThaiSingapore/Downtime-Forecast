@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { after, test } from "node:test"
 import { chromium } from "playwright-core"
+import { jumpTime } from "../lib/replay-clock.ts"
 
 const origin = new URL(process.env.DOWNTIME_TEST_URL ?? "http://127.0.0.1:3119").origin
 const manifest = JSON.parse(readFileSync(new URL("../data/replay/stage_10_manifest.json", import.meta.url)))
@@ -134,19 +135,129 @@ const button = (page, name) => page.getByRole("button", { name, exact: true })
 const link = (page, name) => page.getByRole("link", { name, exact: true })
 const clock = page => page.getByTestId("replay-clock")
 const clockText = (page, text) => clock(page).filter({ hasText: text })
+const timeTrigger = page => page.getByRole("button", { name: /^Jump time \(SGT\)/ })
+const timeInput = page => page.getByRole("textbox", { name: "24-hour time (SGT)", exact: true })
+
+async function freezeClock(page, time = now) {
+  await page.clock.install({ time: new Date(time.getTime() - 60_000) })
+  await page.clock.pauseAt(time)
+}
+
+async function setJumpTime(page, time) {
+  await timeTrigger(page).click()
+  await timeInput(page).fill(time)
+  await button(page, "Set time").click()
+}
+
+async function waitForJump(page, day, time) {
+  await clockText(page, `Day ${day} · ${time} SGT`).waitFor()
+  await button(page, "Pause").and(page.locator(":enabled")).waitFor()
+}
 
 async function jump(page, day, time) {
   await page.getByLabel("Replay day").selectOption(String(day))
-  await page.getByLabel("Jump time (SGT)").fill(time)
+  await setJumpTime(page, time)
   await button(page, "Jump").click()
-  await clockText(page, `Day ${day} · ${time} SGT`).waitFor()
-  await button(page, "Run").waitFor()
+  await waitForJump(page, day, time)
 }
+
+test("changing day captures the displayed time and Jump continues at the selected speed", { timeout: 45000 }, async () => {
+  const { context, page, errors } = await visitor()
+  try {
+    await freezeClock(page, new Date("2026-12-23T06:25:30Z"))
+    await page.goto(`${origin}/downtime-risk`)
+    await clockText(page, "Day 1 · 14:25:30 SGT").waitFor()
+    await button(page, "10×").click()
+    await page.getByLabel("Replay day").selectOption("4")
+    assert.equal(await timeTrigger(page).innerText(), "14:25:30")
+
+    await page.clock.runFor(500)
+    await clockText(page, "Day 1 · 14:25:35 SGT").waitFor()
+    assert.equal(await timeTrigger(page).innerText(), "14:25:30")
+    await button(page, "Pause").click()
+    await button(page, "Jump").click()
+    await waitForJump(page, 4, "14:25:30")
+    assert.equal(await button(page, "10×").getAttribute("aria-pressed"), "true")
+
+    await page.clock.runFor(500)
+    await clockText(page, "Day 4 · 14:25:35 SGT").waitFor()
+    assert.deepEqual(errors, [])
+  } finally {
+    await context.close()
+  }
+})
+
+test("the time dropdown accepts explicit 24-hour times in an AM/PM browser locale", { timeout: 45000 }, async () => {
+  const { context, page, errors } = await visitor({ locale: "en-US", timezoneId: "America/Los_Angeles" })
+  try {
+    await freezeClock(page, new Date("2026-12-23T06:25:30Z"))
+    await page.goto(`${origin}/downtime-risk`)
+    await clockText(page, "Day 1 · 14:25:30 SGT").waitFor()
+    const trigger = timeTrigger(page)
+    assert.equal(await trigger.getAttribute("aria-expanded"), "false")
+    assert.equal(await trigger.locator("svg").count(), 1)
+    await trigger.press("Enter")
+    await page.getByRole("dialog", { name: "24-hour time (SGT)" }).waitFor()
+    assert.equal(await trigger.getAttribute("aria-expanded"), "true")
+    assert.ok(await timeInput(page).evaluate(element => element === document.activeElement))
+    assert.equal(await timeInput(page).inputValue(), "14:25:30")
+
+    await timeInput(page).fill("02:25 PM")
+    await timeInput(page).press("Enter")
+    assert.equal(await timeInput(page).getAttribute("aria-invalid"), "true")
+    await page.getByRole("alert").filter({ hasText: "Enter a time between" }).waitFor()
+    await timeInput(page).press("Escape")
+    assert.equal(await trigger.getAttribute("aria-expanded"), "false")
+    assert.ok(await trigger.evaluate(element => element === document.activeElement))
+
+    await trigger.click()
+    await page.getByLabel("Hour", { exact: true }).selectOption("21")
+    await page.getByLabel("Minute", { exact: true }).selectOption("7")
+    await page.getByLabel("Second", { exact: true }).selectOption("5")
+    await button(page, "Set time").click()
+    assert.equal(await trigger.innerText(), "21:07:05")
+    await page.getByLabel("Replay day").selectOption("7")
+    await button(page, "Jump").click()
+    await waitForJump(page, 7, "21:07:05")
+
+    await trigger.press("ArrowDown")
+    await timeInput(page).fill("23:59")
+    await timeInput(page).press("Enter")
+    assert.equal(await trigger.innerText(), "23:59:00")
+    assert.equal(await clock(page).innerText(), "Day 7 · 21:07:05 SGT")
+    assert.deepEqual(errors, [])
+  } finally {
+    await context.close()
+  }
+})
+
+test("retrying a failed jump starts playback at the original target", { timeout: 45000 }, async () => {
+  const { context, page } = await visitor()
+  try {
+    await freezeClock(page)
+    await page.goto(`${origin}/downtime-risk`)
+    await button(page, "Pause").click()
+    await button(page, "60×").click()
+    const at = jumpTime(manifest, 6, "12:34:56")
+    await page.route(url => url.pathname === "/api/replay" && url.searchParams.get("at") === String(at),
+      route => route.fulfill({ status: 503 }), { times: 1 })
+    await page.getByLabel("Replay day").selectOption("6")
+    await setJumpTime(page, "12:34:56")
+    await button(page, "Jump").click()
+    await page.getByRole("alert").filter({ hasText: "Replay data could not be loaded" }).waitFor()
+    await button(page, "Retry").click()
+    await waitForJump(page, 6, "12:34:56")
+    await page.clock.runFor(500)
+    await clockText(page, "Day 6 · 12:35:26 SGT").waitFor()
+  } finally {
+    await context.close()
+  }
+})
 
 test("desktop: fleet, Copilot, forecast, explanation and source drill-down carry the answer time and horizon", { timeout: 45000 }, async () => {
   const { context, page, errors } = await visitor({ viewport: { width: 1440, height: 950 }, timezoneId: "America/Los_Angeles" })
   try {
-    await page.clock.setFixedTime(now)
+    await freezeClock(page)
     await page.goto(`${origin}/downtime-risk`)
     await button(page, "Pause").click()
     await jump(page, 1, "10:16:01")
@@ -162,7 +273,8 @@ test("desktop: fleet, Copilot, forecast, explanation and source drill-down carry
     const answer = page.getByRole("region", { name: "Copilot answer" })
     await answer.getByRole("heading", { name: "Why did the forecast probability change?" }).waitFor()
     assert.match(await answer.innerText(), /10:16:01\.000 SGT · s_1 · 60-minute forecast/)
-    await page.clock.setFixedTime(new Date("2026-12-23T02:17:10Z"))
+    await button(page, "Pause").click()
+    await page.clock.setSystemTime(new Date("2026-12-23T02:17:10Z"))
     await button(page, "Run").click()
     await clockText(page, "Day 1 · 10:17:10 SGT").waitFor()
     assert.match(await answer.innerText(), /10:16:01\.000 SGT/)
@@ -205,7 +317,7 @@ test("browser: a newer jump supersedes a pending frame and a second visitor has 
   let release
   try {
     await Promise.all([first.page, second.page].map(async page => {
-      await page.clock.setFixedTime(now)
+      await freezeClock(page)
       await page.goto(`${origin}/downtime-risk`)
       await button(page, "Pause").click()
     }))
@@ -223,7 +335,7 @@ test("browser: a newer jump supersedes a pending frame and a second visitor has 
       finished()
     })
     await page.getByLabel("Replay day").selectOption("7")
-    await page.getByLabel("Jump time (SGT)").fill("12:34:56")
+    await setJumpTime(page, "12:34:56")
     await button(page, "Jump").click()
     await started
     await jump(page, 2, "09:00:00")
@@ -241,10 +353,14 @@ test("browser: a newer jump supersedes a pending frame and a second visitor has 
 test("mobile: controls fit, a six-hour answer opens, and fast playback stops at the final tick", { timeout: 45000 }, async () => {
   const { context, page, errors } = await visitor({ viewport: { width: 390, height: 860 }, isMobile: true, hasTouch: true })
   try {
-    await page.clock.install({ time: now })
+    await freezeClock(page)
     await page.goto(`${origin}/copilot`)
     await button(page, "Pause").click()
     await jump(page, 1, "10:16:01")
+    await timeTrigger(page).click()
+    const menu = await page.getByRole("dialog", { name: "24-hour time (SGT)" }).boundingBox()
+    assert.ok(menu && menu.x >= 0 && menu.x + menu.width <= 390)
+    await timeInput(page).press("Escape")
     const question = "How much performance loss occurred in the last six hours?"
     await button(page, question).click()
     const answer = page.getByRole("region", { name: "Copilot answer" })
@@ -256,7 +372,7 @@ test("mobile: controls fit, a six-hour answer opens, and fast playback stops at 
       await button(page, speed).click()
       assert.equal(await button(page, speed).getAttribute("aria-pressed"), "true")
     }
-    await page.clock.setFixedTime(now)
+    await button(page, "Pause").click()
     await button(page, "Run").click()
     await button(page, "Pause").waitFor()
     await page.clock.fastForward(1_600_000)

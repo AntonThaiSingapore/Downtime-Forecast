@@ -6,6 +6,7 @@ import type { ReplayFrame, ReplayManifest } from "@/lib/replay-types"
 
 const FRAME_MS = 500
 type Anchor = { at: number; wall: number; speed: Speed }
+type LoadMode = "frame" | "run" | "jump"
 type ReplayControls = {
   manifest: ReplayManifest
   frame: ReplayFrame | null
@@ -15,6 +16,7 @@ type ReplayControls = {
   speed: Speed
   run: () => void
   pause: () => void
+  jump: (at: number) => void
   seek: (at: number) => void
   retry: () => void
   changeSpeed: (speed: Speed) => void
@@ -28,7 +30,7 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
   const [error, setError] = useState<string | null>(null)
   const [speed, setSpeed] = useState<Speed>(1)
   const applied = useRef<number | null>(null)
-  const lastRequested = useRef<number | null>(null)
+  const lastRequested = useRef<{ at: number; mode: LoadMode } | null>(null)
   const speedRef = useRef<Speed>(1)
   const anchor = useRef<Anchor | null>(null)
   const request = useRef<AbortController | null>(null)
@@ -39,11 +41,11 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
     request.current = null
   }, [])
 
-  const load = useCallback(async (at: number, autoplay = false) => {
+  const load = useCallback(async (at: number, mode: LoadMode = "frame") => {
     if (request.current) return
     const controller = new AbortController()
     request.current = controller
-    lastRequested.current = at
+    lastRequested.current = { at, mode }
     try {
       const response = await fetch(`/api/replay?at=${at}`, { signal: controller.signal, cache: "no-store" })
       if (!response.ok) throw new Error("Replay response unavailable")
@@ -58,7 +60,7 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
       if (at === lastTime) {
         anchor.current = null
         setPlaying(false)
-      } else if (autoplay) {
+      } else if (mode !== "frame") {
         anchor.current = { at, wall: performance.now(), speed: speedRef.current }
         setPlaying(true)
       }
@@ -74,7 +76,7 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
   }, [lastTime])
 
   useEffect(() => {
-    void load(currentTimeOnDayOne(manifest, Date.now()), true)
+    void load(currentTimeOnDayOne(manifest, Date.now()), "run")
     const timer = window.setInterval(() => {
       const active = anchor.current
       if (!active || request.current) return
@@ -95,14 +97,21 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
   }
 
   function run() {
-    seek(currentTimeOnDayOne(manifest, Date.now()), true)
+    seek(currentTimeOnDayOne(manifest, Date.now()), "run")
   }
 
-  function seek(at: number, autoplay = false) {
-    pause()
+  function seek(at: number, mode: LoadMode = "frame") {
+    anchor.current = null
+    stopRequest()
+    if (mode === "frame") setPlaying(false)
     setPending(true)
     setError(null)
-    void load(at, autoplay)
+    void load(at, mode)
+  }
+
+  function retry() {
+    const previous = lastRequested.current
+    seek(previous?.at ?? currentTimeOnDayOne(manifest, Date.now()), previous?.mode === "jump" ? "jump" : "frame")
   }
 
   function changeSpeed(next: Speed) {
@@ -115,8 +124,7 @@ export function ReplayProvider({ manifest, children }: { manifest: ReplayManifes
   }
 
   return <ReplayContext.Provider value={{
-    manifest, frame, playing, pending, error, speed, run, pause, seek, changeSpeed,
-    retry: () => seek(lastRequested.current ?? currentTimeOnDayOne(manifest, Date.now())),
+    manifest, frame, playing, pending, error, speed, run, pause, jump: at => seek(at, "jump"), seek, retry, changeSpeed,
   }}>{children}</ReplayContext.Provider>
 }
 

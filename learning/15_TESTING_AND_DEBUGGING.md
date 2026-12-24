@@ -24,7 +24,7 @@ flowchart LR
 
 ## 4. Simple worked example
 
-Jump to **Day 1 at 10:16:01 SGT**, select `s_1`, and ask the Copilot about the **next one hour**. Confirm that the answer shows **57.35%**. Select **Forecast retrieval**, then **Open dashboard evidence**. The Forecasts page should open with **Next 1 hour** selected and show the same probability. Follow **Explain probability** to verify the same horizon and time in the waterfall.
+At 1×, jump to **Day 1 at 10:16:01 SGT** and pause at that second. Select `s_1` and ask the Copilot about the **next one hour**. Confirm that the answer shows **57.35%**. Select **Forecast retrieval**, then **Open dashboard evidence**. The Forecasts page should open with **Next 1 hour** selected and show the same probability. Follow **Explain probability** to verify the same horizon and time in the waterfall.
 
 The initial integration check reproduced a one-hour answer opening a Forecasts page with its two-hour default selected. The navigation fix carries the one-hour selection with the evidence link. Opening Forecasts at its regular address uses the two-hour default. [Horizon link function](../web/lib/format.ts), [browser test](../web/tests/integration.test.mjs)
 
@@ -37,7 +37,7 @@ The initial integration check reproduced a one-hour answer opening a Forecasts p
 | [check_integration.py · compare_rows](../src/dashboard/check_integration.py#L98) | A two-way comparison detects missing, extra, or differing rows, including duplicates. |
 | [check_integration.py · rescore_replay](../src/dashboard/check_integration.py#L144) | Reloads the fitted models and calibration, then checks the saved probabilities and alert decisions for both horizons. |
 | [check_integration.py · read_reference_frames](../src/dashboard/check_integration.py#L175) | Prepares the expected states, forecast values, observed duration, and matured counts at 20 selected times. |
-| [integration.test.mjs](../web/tests/integration.test.mjs#L37) | Compares the production endpoints with the reference, verifies build packaging, and exercises the desktop and mobile workflows in Chromium. |
+| [integration.test.mjs](../web/tests/integration.test.mjs#L38) | Compares the production endpoints with the reference, verifies build packaging, and exercises the desktop and mobile workflows in Chromium. |
 | [Copilot answer links](../web/lib/copilot/answer.ts) and [machine views](../web/components/replay-machine.tsx) | Pass the selected horizon when opening the underlying evidence. |
 
 ## 6. How does the code work?
@@ -83,7 +83,7 @@ npm run test:copilot-api
 npm run test:integration
 ```
 
-Expect eight replay tests, ten Copilot tests, three Copilot API tests, and seven integration tests. For an alternate port, set `DOWNTIME_TEST_URL` for the integration suite and `COPILOT_TEST_URL` for the Copilot API suite. A Chromium executable error means the installed Playwright package needs its matching browser download. A missing shared-library error means Chromium needs the corresponding WSL system libraries. An API connection error means the local build is unavailable at the selected address.
+Expect ten replay tests, ten Copilot tests, three Copilot API tests, and ten integration tests. For an alternate port, set `DOWNTIME_TEST_URL` for the integration suite and `COPILOT_TEST_URL` for the Copilot API suite. A Chromium executable error means the installed Playwright package needs its matching browser download. A missing shared-library error means Chromium needs the corresponding WSL system libraries. An API connection error means the local build is unavailable at the selected address.
 
 ## 8. Where are the output files?
 
