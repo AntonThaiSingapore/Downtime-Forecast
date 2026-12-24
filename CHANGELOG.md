@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 SGT · Replay controls
+
+- Day selection captures the displayed Singapore time. The time dropdown accepts 24-hour input or separate hour, minute and second selections.
+- Jump continues playback at the selected speed once the chosen frame loads. Added clock and browser checks for carried times, explicit times, keyboard access and retry.
+
 ## 2026-12-23 SGT · Stage 12
 
 - Independently checked all replay feature vectors, labels and frozen forecasts, and produced SQL expectations for 100 machine snapshots throughout the ten days.

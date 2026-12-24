@@ -53,8 +53,18 @@ button, input { color: inherit; }
 .replay-clock time { white-space: nowrap; font-size: 12px; font-family: var(--font-geist-mono), monospace; }
 .replay-play, .replay-jump { flex-wrap: wrap; }
 .replay-play button:disabled { cursor: default; opacity: .55; }
-.replay-jump select, .replay-jump input { color: var(--ink); background: #f8fbfb; border: 1px solid #d9e7e5; border-radius: 7px; padding: 6px 8px; min-height: 35px; font-size: 12px; }
-.replay-jump input { font-family: var(--font-geist-mono), monospace; }
+.replay-jump { position: relative; }
+.replay-jump select, .replay-time__trigger, .replay-time__menu input { color: var(--ink); background: #f8fbfb; border: 1px solid #d9e7e5; border-radius: 7px; padding: 6px 8px; min-height: 35px; font-size: 12px; }
+.replay-time__trigger, .replay-time__menu input, .replay-time__parts select { font-family: var(--font-geist-mono), monospace; }
+.replay-time__trigger { display: inline-flex; align-items: center; gap: 8px; }
+.replay-time__trigger svg { color: var(--muted); }
+.replay-time__menu { position: absolute; z-index: 4; top: calc(100% + 6px); right: 0; width: 248px; max-width: calc(100vw - 26px); padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); box-shadow: 0 4px 14px #1529351c; }
+.replay-time__menu:not([hidden]), .replay-time__part { display: grid; gap: 5px; }
+.replay-time__menu label { font-size: 12px; font-weight: 600; }
+.replay-time__menu input { width: 100%; }
+.replay-time__menu > .button { justify-self: end; margin-top: 3px; }
+.replay-time__parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 3px; }
+.replay-time__error { color: var(--warm); font-size: 12px; }
 .replay-message { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--warm); font-size: 12px; }
 .replay-content { display: contents; }
 .replay-content[hidden] { display: none; }
@@ -304,6 +314,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
   .replay-clock { width: 100%; }
   .replay-play, .replay-jump { gap: 5px; }
   .replay-play .button, .replay-jump .button { padding-inline: 7px; }
+  .replay-time__menu { right: auto; left: 0; }
   .content { padding: 19px 13px 30px; gap: 12px; }
   .page-heading p { font-size: 13px; margin-top: 5px; }
   .summary-grid, .split-grid, .monitor-grid { gap: 10px; }

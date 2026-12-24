@@ -3,7 +3,8 @@ import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import test from "node:test"
 import { gunzipSync } from "node:zlib"
-import { advanceReplay, currentTimeOnDayOne, jumpTime, replayDay, replayDayCount, speeds } from "../lib/replay-clock.ts"
+import { advanceReplay, currentTimeOnDayOne, formatTimeOfDay, jumpTime, parseReplayTime, replayDay, replayDayCount, speeds } from "../lib/replay-clock.ts"
+import { formatReplayClock } from "../lib/format.ts"
 import { replayFrame, upperBound } from "../lib/replay-view.ts"
 
 const file = name => new URL(`../data/${name}`, import.meta.url)
@@ -35,6 +36,25 @@ test("elapsed real time scales with speed and clips on the last millisecond of D
   assert.equal(jumpTime(manifest, 10, "23:59:59"), manifest.end_ms - 1000)
   assert.equal(jumpTime(manifest, 11, "00:00:00"), null)
   assert.equal(jumpTime(manifest, 1, "24:00:00"), null)
+})
+
+test("a jump uses the displayed 24-hour time on the selected Singapore day", () => {
+  const current = Date.parse("2021-12-01T14:25:30+08:00")
+  const clock = formatReplayClock(current)
+  assert.equal(clock, "14:25:30")
+  assert.equal(jumpTime(manifest, 4, clock), Date.parse("2021-12-04T14:25:30+08:00"))
+  assert.equal(jumpTime(manifest, 4, "03:20:15"), Date.parse("2021-12-04T03:20:15+08:00"))
+  assert.equal(formatReplayClock(manifest.start_ms), "00:00:00")
+  assert.equal(formatReplayClock(manifest.end_ms - 1), "23:59:59")
+})
+
+test("the time selector normalizes valid input and rejects AM/PM and out-of-range parts", () => {
+  assert.equal(formatTimeOfDay(parseReplayTime("03:20")), "03:20:00")
+  assert.equal(formatTimeOfDay(parseReplayTime("23:59:59")), "23:59:59")
+  for (const input of ["2:25", "02:25 PM", "02:25:30 AM", "24:00", "12:60", "12:30:60", "23:59\n"]) {
+    assert.equal(parseReplayTime(input), null, input)
+    assert.equal(jumpTime(manifest, 1, input), null, input)
+  }
 })
 
 test("lookup includes entries at the exact requested timestamp", () => {

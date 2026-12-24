@@ -5,20 +5,22 @@ import { Clock3, Pause, Play } from "lucide-react"
 import { replayDayCount, jumpTime, speeds } from "@/lib/replay-clock"
 import { formatReplayClock } from "@/lib/format"
 import { useReplay } from "./replay-provider"
+import { ReplayTimePicker } from "./replay-time-picker"
 import { Segment } from "./ui"
 
 const speedOptions = speeds.map(value => ({ value, label: `${value}×` }))
 
 export function ReplayBar() {
-  const { manifest, frame, playing, pending, error, speed, run, pause, seek, retry, changeSpeed } = useReplay()
-  const [draft, setDraft] = useState<{ day: number; time: string } | null>(null)
+  const { manifest, frame, playing, pending, error, speed, run, pause, jump, retry, changeSpeed } = useReplay()
+  const [draft, setDraft] = useState<{ day: number; time: string; timeEdited: boolean } | null>(null)
   const [jumpError, setJumpError] = useState("")
   const clock = frame?.clock
   const finished = clock?.at_ms === manifest.end_ms - 1
   const dayCount = replayDayCount(manifest)
-  const chosen = draft ?? { day: clock?.day ?? 1, time: clock ? formatReplayClock(clock.at_ms) : "00:00:00" }
+  const displayedTime = clock ? formatReplayClock(clock.at_ms) : "00:00:00"
+  const chosen = draft ?? { day: clock?.day ?? 1, time: displayedTime, timeEdited: false }
 
-  function jump(event: FormEvent<HTMLFormElement>) {
+  function submitJump(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const at = jumpTime(manifest, chosen.day, chosen.time)
     if (at == null) {
@@ -27,7 +29,7 @@ export function ReplayBar() {
     }
     setJumpError("")
     setDraft(null)
-    seek(at)
+    jump(at)
   }
 
   function runFromBrowserTime() {
@@ -40,7 +42,7 @@ export function ReplayBar() {
     <div className="replay-bar__row">
       <div className="replay-clock">
         <Clock3 size={19} aria-hidden />
-        <time data-testid="replay-clock">{clock ? `Day ${clock.day} · ${formatReplayClock(clock.at_ms)} SGT` : "Singapore time"}</time>
+        <time data-testid="replay-clock">{clock ? `Day ${clock.day} · ${displayedTime} SGT` : "Singapore time"}</time>
       </div>
       <div className="replay-play">
         {finished && !pending && !error ? <span className="pill state-idle" role="status">Replay ended</span> : null}
@@ -51,14 +53,14 @@ export function ReplayBar() {
         </button>
         <Segment value={speed} onChange={changeSpeed} options={speedOptions} label="Playback speed" />
       </div>
-      <form className="replay-jump" onSubmit={jump}>
+      <form className="replay-jump" onSubmit={submitJump}>
         <label className="sr-only" htmlFor="replay-day">Replay day</label>
-        <select id="replay-day" value={chosen.day} onChange={event => setDraft({ ...chosen, day: Number(event.target.value) })}>
+        <select id="replay-day" value={chosen.day} onChange={event => {
+          setDraft({ ...chosen, day: Number(event.target.value), time: chosen.timeEdited ? chosen.time : displayedTime })
+        }}>
           {Array.from({ length: dayCount }, (_, index) => <option key={index + 1} value={index + 1}>Day {index + 1}</option>)}
         </select>
-        <label className="sr-only" htmlFor="replay-time">Jump time (SGT)</label>
-        <input id="replay-time" type="time" step="1" value={chosen.time}
-          onChange={event => setDraft({ ...chosen, time: event.target.value })} required />
+        <ReplayTimePicker value={chosen.time} onChange={time => setDraft({ ...chosen, time, timeEdited: true })} />
         <button type="submit" className="button secondary">Jump</button>
       </form>
     </div>

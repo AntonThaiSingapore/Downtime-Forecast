@@ -176,7 +176,7 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 ## Stage 10 handoff
 
 - Exported 8,843 state intervals and 27,174 frozen forecasts from the December 1–10 independent test slice. The compressed archive is 4,499,012 bytes and an isolated rebuild reproduced it byte for byte. [Replay audit](outputs/data_quality/stage_10_replay_audit.json), [output register](OUTPUT_FILE_REGISTER.md)
-- Playback begins at the current Singapore time on Day 1 at 1×. Pause freezes the current frame, and Jump opens a selected time for inspection. Run reloads Day 1 at the browser's current Singapore time and continues at the selected speed of 1×, 10×, 60× or 600×. The replay pauses at the end of Day 10. [Clock controls](web/components/replay-bar.tsx), [replay lesson](learning/HISTORICAL_REPLAY.md)
+- Playback begins at the current Singapore time on Day 1 at 1×. Pause freezes the frame. Jump continues from the selected day and time, and Run returns to the browser's current Singapore time on Day 1. Both use the selected speed of 1×, 10×, 60× or 600×. The replay pauses at the end of Day 10. [Clock controls](web/components/replay-bar.tsx), [replay lesson](learning/HISTORICAL_REPLAY.md)
 - The endpoint returns evidence through the requested timestamp. Open intervals are clipped at the clock, closure-time counter and speed values remain unavailable until closure, and outcomes mature only once their windows have ended. [Replay route](web/app/api/replay/route.ts), [evidence selection](web/lib/replay-view.ts)
 - Verified the `s_1` transition at Day 1 10:15:58.418 SGT. It moves from production to unscheduled downtime and the two-hour forecast changes from 71.37% to 79.47% at the same timestamp. [SQL checks](SQL/stage_10_examples.sql), [desktop capture](outputs/screenshots/stage_10_replay_desktop.png)
 - Stage 11 reuses the replay time and machine evidence for the Industrial AI Copilot. [Verified tests](docs/TEST_REPORT.md)
@@ -206,7 +206,7 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 
 - Recalculated all 12 historical model inputs at 13,587 replay origins and both sets of outcome labels. Matched 8,843 source intervals, 1,953 alarm activations, 8,787 transitions, 27,174 frozen forecasts and 26,963 stored outcomes. Reloaded the frozen models and confirmed every alert, with maximum probability difference of `5.55e-16`. [Data audit](outputs/data_quality/stage_12_integration_audit.json), [independent SQL](SQL/stage_12_integration.sql)
 - Built a reusable production test suite against 20 reference timestamps over all ten days. It checks 100 machine snapshots, the normal pages and evidence routes, and browser interaction on desktop and mobile. [Integration suite](web/tests/integration.test.mjs), [reference snapshots](web/tests/fixtures/stage_12_replay_expectations.json)
-- Corrected the evidence links that opened a page at the default two-hour horizon after a one-hour answer. The `s_1` worked example now carries 57.35%, the selected horizon, and Day 1 10:16:01 SGT through Forecasts and Explainable AI. [Horizon link](web/lib/format.ts#L34), [browser test](web/tests/integration.test.mjs#L146)
+- Corrected the evidence links that opened a page at the default two-hour horizon after a one-hour answer. The `s_1` worked example now carries 57.35%, the selected horizon, and Day 1 10:16:01 SGT through Forecasts and Explainable AI. [Horizon link](web/lib/format.ts#L34), [browser test](web/tests/integration.test.mjs#L257)
 - Verified the clean `web`-only production build and its replay asset traces. The tests use pinned Playwright Chromium. GitHub, hosted Vercel checks, and external live AI remain pending their respective approvals. [Test report](docs/TEST_REPORT.md), [WSL walkthrough](learning/15_TESTING_AND_DEBUGGING.md)
 
 | Stage 12 check | Result | Evidence |
@@ -215,3 +215,5 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 | Application and Python regression suites | Pass | 63 Python tests, 8 replay tests, 10 Copilot tests, 3 Copilot API tests, and 7 production integration tests |
 | Local release baseline | Pass | Fresh dependency install, production build, both API traces, byte-identical archive and expectation rebuilds |
 | Hosted deployment and external live AI | Not Run | Pending the applicable approvals |
+
+On December 24, updated the replay controls to capture the displayed time when selecting a day, accept 24-hour time through a keyboard-accessible dropdown, and continue playback after Jump. Ten replay tests, ten integration tests, and the production build passed. [Replay control test results](docs/TEST_REPORT.md#replay-controls--2026-12-24-sgt)

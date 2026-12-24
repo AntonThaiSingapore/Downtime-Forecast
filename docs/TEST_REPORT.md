@@ -1,5 +1,16 @@
 # Test report
 
+## Replay controls · 2026-12-24 SGT
+
+| Check | Result | Evidence |
+|---|---|---|
+| Clock and time parsing | Pass | Ten replay tests cover 24-hour input, midnight, Day 10 bounds and the replay archive fingerprint. |
+| Jump and dropdown behavior | Pass | Chromium verified that selecting Day 4 carries `14:25:30` from Day 1 and continues at 10×. The picker accepts typed and selected 24-hour times in a US-English browser, rejects AM/PM input, and returns keyboard focus when closed. |
+| Replay and error handling | Pass | Ten integration tests cover the mobile dropdown, retrying a jump, superseding a pending jump, independent clocks and automatic stop at the final tick. Ten Copilot unit tests passed. |
+| Build and types | Pass | `npm run typecheck` and `npm run build` completed successfully. |
+
+[Replay tests](../web/tests/replay.test.mjs#L41), [browser checks](../web/tests/integration.test.mjs#L164)
+
 ## Stage 12 integration testing
 
 | Check | Result | Evidence |
