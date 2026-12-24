@@ -137,7 +137,7 @@ You can explain why an unusual point often has a shorter path in an isolation tr
 2. The 90th-percentile practice build gave **25,237** test flags and **3,731** replay flags. The default gave **13,567** and **1,910**. All anomaly scores agreed across the two runs. The cutoff changed which of those scores qualified.
 3. Scheduled replay origins flagged at about **6.35%**. Event-origin flags were about **18.27%**. The overall rate of **14.06%** reflects the different counts and characteristics of those forecast origins.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **Why train a separate forest per machine?** Machines spend their time in different operating regimes. The separate models compare each row to the same machine's history. The machine-specific September cutoffs provide a consistent way to describe unusual patterns relative to that history.
 

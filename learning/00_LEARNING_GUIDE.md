@@ -14,9 +14,11 @@ Use the same routine for SQL. Locate the input table, trace one calculation by h
 
 ## Where to start
 
-The current lesson follows a forecast from independently verified data through the production API and the browser. The preceding lessons trace a Copilot question, the historical replay, dashboard, explanations, and model validation. [Stage 12 integration testing](15_TESTING_AND_DEBUGGING.md), [Stage 11 Industrial AI Copilot](14_INDUSTRIAL_AI_COPILOT.md), [Stage 10 historical replay](HISTORICAL_REPLAY.md), [Stage 09 dashboard](13_APPLICATION_ARCHITECTURE.md), [Stage 08 explainable AI](11_EXPLAINABLE_AI.md), [Stage 08 anomaly detection](12_ANOMALY_DETECTION.md), [Stage 07 validation](10_MODEL_VALIDATION.md)
+Start with the final walkthrough of machine `s_1`. Then run the SQL and API checks yourself, change one parameter in a temporary output directory, and rehearse the demo and interview answers. [Code walkthrough](17_CODE_WALKTHROUGH.md) · [Independent practice](19_PRACTICAL_EXERCISES.md) · [Technical Q&A](18_TECHNICAL_QA.md) · [Glossary](20_TECHNICAL_GLOSSARY.md)
 
-The earlier lessons cover workspace setup, building the database, exploring the states, and constructing historical features and future targets. [Stage 01 setup](01_PROJECT_SETUP.md), [Stage 02 data engineering](05_DATA_ENGINEERING.md), [Stage 03 EDA](06_EDA_AND_STATISTICS.md), [Stage 04 features](07_FEATURE_ENGINEERING.md), [Stage 05 targets](08_TARGET_ENGINEERING.md)
+The stage lessons explain each part of the pipeline in more detail. [Deployment](16_GITHUB_AND_DEPLOYMENT.md) · [Integration testing](15_TESTING_AND_DEBUGGING.md) · [Industrial AI Copilot](14_INDUSTRIAL_AI_COPILOT.md) · [Historical replay](HISTORICAL_REPLAY.md) · [Dashboard](13_APPLICATION_ARCHITECTURE.md) · [SHAP](11_EXPLAINABLE_AI.md) · [Anomaly detection](12_ANOMALY_DETECTION.md) · [Validation](10_MODEL_VALIDATION.md) · [Model training](09_MODEL_TRAINING.md)
+
+Review the earlier concepts when a calculation feels unfamiliar. [Workspace setup](01_PROJECT_SETUP.md) · [Python](02_PYTHON_FUNDAMENTALS.md) · [Pandas and NumPy](03_PANDAS_AND_NUMPY.md) · [DuckDB and SQL](04_SQL_AND_DUCKDB.md) · [Data engineering](05_DATA_ENGINEERING.md) · [EDA](06_EDA_AND_STATISTICS.md) · [Features](07_FEATURE_ENGINEERING.md) · [Targets](08_TARGET_ENGINEERING.md)
 
 | Stage | Skill you should be able to demonstrate independently |
 |---|---|
@@ -34,4 +36,4 @@ The earlier lessons cover workspace setup, building the database, exploring the 
 
 Make one change at a time. Predict the result, run the command, and compare it to an independent check. For example, copy the workspace report to a practice location by passing `--report`, then verify its input counts against the Stage 01 report. Later you can vary a rolling window and predict which intervals will enter or leave the calculation. Keep your explanation and a worked example alongside the result.
 
-Use the exercises and interview answers at the end of each stage lesson. The [Stage 01 suggested answers](01_PROJECT_SETUP.md#suggested-answers) and [interview preparation](01_PROJECT_SETUP.md#interview-preparation) model how to explain a decision in terms of the industrial task.
+Use the exercises and interview answers at the end of each stage lesson. The [Stage 01 suggested answers](01_PROJECT_SETUP.md#suggested-answers) and [Technical Q&A](01_PROJECT_SETUP.md#technical-qa) model how to explain a decision in terms of the industrial task.

@@ -88,7 +88,7 @@ head -n 2 data/raw/raw_data.csv
 3. The alternate command writes a separate JSON at the supplied path. The two row counts and fingerprints match the verified project report. Its generation timestamp records the new run.
 4. The header declares two columns and CSV line 2 has one field. The code sees `len(row) != len(header)` and raises a `ValueError` that identifies the file and line.
 
-## Interview preparation
+## Technical Q&A
 
 **How do you make your data work reproducible?** I keep a fixed authoritative log and record the input fingerprints and row counts. I run the checks with the project's isolated Python and can rerun the SQL on the same inputs.
 

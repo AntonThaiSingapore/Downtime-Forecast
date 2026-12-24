@@ -92,7 +92,7 @@ Expect `EDA integrity: Pass`, the cutoff **2021-11-01 00:00 SGT**, and the passi
 4. The practice run has **262,552 covered windows**, compared with **277,432** in the main run.
 5. For `s_1`, \(18{,}137{,}175{,}130/3{,}600{,}000\) gives **5,038.104 idle hours**. The idle share is \(100\times18{,}137{,}175{,}130/57{,}818{,}311{,}093=\) **31.37%**.
 
-## Interview preparation
+## Technical Q&A
 
 **How does the timeline determine an event forecast?** A change from production to idle is a state event. A change between two recorded alarm values can also trigger a forecast. When both happen at the same timestamp, I count one forecast for that machine.
 

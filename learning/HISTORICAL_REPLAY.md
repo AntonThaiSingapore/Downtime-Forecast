@@ -137,7 +137,7 @@ cmp web/data/replay/stage_10_replay_v1.json.gz \
 3. The first jump starts on Day 4 at the time selected from the displayed clock. The second starts at `21:07:05` SGT. Both continue playing from the chosen moment.
 4. On the verified WSL build, `cmp` produces no output and exits successfully. Both archives have the same bytes. The new audit records a different generation time.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **Why precompute model results?** The models and thresholds were frozen before evaluating the test period. Reading their saved results reproduces the independent test forecasts and lets the local site avoid fitting or scoring models during playback.
 

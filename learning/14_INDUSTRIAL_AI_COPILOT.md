@@ -129,7 +129,7 @@ You can follow a user question through validation, tool selection, one exact dat
 3. The explicit `s_3` selects that machine. “Unusually” matches `anomaly_investigation`. The evidence will show the latest score, cutoff and issue time when a score exists.
 4. The server rejects the unknown finding ID. The production handler catches that error and calculates the deterministic answer from the same replay context. The fake provider test exercises the rejection without calling a service.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **How did you prevent look-ahead?** I pinned each question to its submission time. I selected forecasts issued by that time, clipped open intervals, and released closing measurements at closure. I used pre-replay metrics for model information and no future outcomes in the Copilot.
 

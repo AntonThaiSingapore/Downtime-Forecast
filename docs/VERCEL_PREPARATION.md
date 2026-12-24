@@ -48,7 +48,7 @@ DOWNTIME_TEST_URL=http://127.0.0.1:3121 npm run test:integration
 
 Read-only inspection found no matching project for `AntonThaiSingapore/Downtime-Forecast` in the connected Vercel account and team. The candidate is prepared for the Next.js Git workflow with `web` as its Root Directory and `npm run build` as its build command. Node.js 24 was used for the verified local build. [Vercel Root Directory documentation](https://vercel.com/docs/monorepos#add-a-monorepo-through-the-vercel-dashboard)
 
-Approval is needed to confirm or connect the intended Vercel project, publish the `vercel-date-labels` branch, and create its preview. A push can automatically start a preview on a Git-connected project. Production promotion or domain changes require separate approval. [Vercel GitHub deployment documentation](https://vercel.com/docs/git/vercel-for-github)
+After Anton approved, the candidate branch was published, the preview was verified, and the release went live at `downtime-risk-forecast.antonthai.dev`. The deployment guide records the exact production commit and current verification steps. [Production deployment and recovery](DEPLOYMENT_GUIDE.md)
 
 ## Practice
 
@@ -62,6 +62,6 @@ Approval is needed to confirm or connect the intended Vercel project, publish th
 2. Adding eight calendar days gives Friday, 1 Jan 2027.
 3. The restored revision is `c3f3709a47bda9475c11e3c71193c2953480f02b`.
 
-### Interview question
+### Technical Q&A
 
 **How did you prevent a server/client date mismatch?** The initial render uses neutral date text and the browser reads its local date after hydration. I encode the calendar date at UTC midnight for day arithmetic, so a local daylight-saving shift does not distort the date sequence.

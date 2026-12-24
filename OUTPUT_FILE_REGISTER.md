@@ -2,6 +2,17 @@
 
 Update this register when a stage publishes a new artifact. Paths are relative to the project folder.
 
+## Stage 14 portfolio evidence
+
+Captured **2026-12-24 18:31:09–18:31:11 SGT** with the pinned Playwright Chromium, a 1,440 × 950 viewport, and a browser clock fixed at 10:16:01 SGT on 24 December 2026. The capture used Node's `--input-type=module` and Playwright `page.screenshot({ fullPage: true, animations: "disabled" })` from `web`. Open the public demo, select `s_1` and the two-hour forecast, and open the Copilot's forecast-retrieval card for the second capture. The historical source behind both screenshots is 1 December 2021 SGT. [Demo steps](docs/PORTFOLIO_CASE_STUDY.md#a-three-minute-live-demo)
+
+| File | Format | Bytes | Deployment use |
+| --- | --- | ---: | --- |
+| [stage_14_fleet_desktop.png](outputs/screenshots/stage_14_fleet_desktop.png) | PNG, 1,440 × 1,161 pixels | 172,927 | README and case-study evidence |
+| [stage_14_copilot_evidence.png](outputs/screenshots/stage_14_copilot_evidence.png) | PNG, 1,440 × 1,348 pixels | 206,294 | Case-study evidence |
+
+The independent replay audit regenerated its JSON and reference fixture in a temporary directory using `.venv/bin/python -m src.dashboard.check_integration --output-root "$audit_dir"`. The regenerated 90,808-byte fixture matched the saved fixture. Both temporary feature exercises used `.venv/bin/python -m src.feature_engineering.build_features` with a one-day range, one using the original lookbacks and one using `--lookbacks 15 30 60`. [Runnable checks and results](learning/19_PRACTICAL_EXERCISES.md)
+
 ## Local dashboard release snapshot
 
 Captured **2026-12-24 17:03:21 SGT** in `dashboard-versions/ver. 1F.bundle` under the original workspace. A local Git bundle export of `refs/tags/ver-1F` saved the full 189-file dashboard source and Git history in **7,611,425 bytes**. The candidate uses that tag as its starting commit. [Recovery command and fingerprint](docs/VERCEL_PREPARATION.md#recovery)
@@ -198,7 +209,7 @@ Generated **2026-12-20 04:45:39 UTC** from the authoritative interval log and th
 | [learning/08_TARGET_ENGINEERING.md](learning/08_TARGET_ENGINEERING.md) | Target math, measured splits, exclusion audit, practice commands, and interview questions. | VS Code Markdown Preview |
 | [learning/09_MODEL_TRAINING.md](learning/09_MODEL_TRAINING.md) | Benchmark and classifier math, measured September comparisons, practice commands, and interview questions. | VS Code Markdown Preview |
 | [learning/10_MODEL_VALIDATION.md](learning/10_MODEL_VALIDATION.md) | Chronological validation, threshold and calibration math, measured independent results, SQL practice and interview questions. | VS Code Markdown Preview |
-| [learning/11_EXPLAINABLE_AI.md](learning/11_EXPLAINABLE_AI.md) and [learning/12_ANOMALY_DETECTION.md](learning/12_ANOMALY_DETECTION.md) | Explanation and anomaly concepts, actual machine examples, parameters, exercises, and interview preparation. | VS Code Markdown Preview |
+| [learning/11_EXPLAINABLE_AI.md](learning/11_EXPLAINABLE_AI.md) and [learning/12_ANOMALY_DETECTION.md](learning/12_ANOMALY_DETECTION.md) | Explanation and anomaly concepts, actual machine examples, parameters, exercises, and Technical Q&A. | VS Code Markdown Preview |
 | [learning/13_APPLICATION_ARCHITECTURE.md](learning/13_APPLICATION_ARCHITECTURE.md) | Dashboard data flow, TSX and Python walkthrough, WSL commands, independent verification, exercises and interview questions. | VS Code Markdown Preview |
 | [learning/HISTORICAL_REPLAY.md](learning/HISTORICAL_REPLAY.md) | Replay clock, historical evidence boundaries, real machine example and independent practice. | VS Code Markdown Preview |
 | [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) and [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) | Data relationships, keys, fields, units, and provenance. | VS Code Markdown Preview |

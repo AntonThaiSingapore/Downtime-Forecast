@@ -116,7 +116,7 @@ stage09_practice_dir=$(mktemp -d /tmp/downtime-stage09-practice.XXXXXX)
 3. The current interval is still open. The feature can use an earlier speed reading from a closed interval.
 4. At noon, the `s_1` two-hour risk is **70.66%** and it alerts. Find it under the first machine’s `forecasts` object at key `120`.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **Why package one compact snapshot?** It lets the dashboard show the real forecasts, source events and explanations through a local build. The Python pipeline verifies the data before the frontend receives it.
 

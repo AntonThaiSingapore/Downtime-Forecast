@@ -134,7 +134,7 @@ You should be able to trace one row to its machine timeline, reconstruct a durat
 4. The details, current readings and origin fields are present in both. The smaller file omits five lookbacks with 15 columns each, giving \(146-5\times15=71\).
 5. The changed interval end and subsequent state occur after the origin. The counter and speed edits change values only in readings that close after the origin. The prefix calculation and availability filters use only what was known at minute 45.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **How did you prevent future information leakage?** I clipped historical state time at the forecast origin. I gated valid counter and speed values by their availability at interval closure. I verified that changing later records leaves an earlier row identical.
 

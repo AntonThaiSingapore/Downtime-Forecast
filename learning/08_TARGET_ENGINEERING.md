@@ -164,7 +164,7 @@ You should be able to construct a future target by clipping and summing machine 
 4. \(13{,}709/37{,}996=36.08\%\) at one hour and \(22{,}236/37{,}930=58.62\%\) at two hours.
 5. \(49/1{,}247=3.93\%\) at one hour and \(115/1{,}247=9.22\%\) at two hours.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **How did you prevent label leakage between partitions?** I assigned each forecast origin to a chronological split and required the entire half-open future window to fit. For example, September model selection uses outcomes whose last included instant is in September.
 

@@ -1,4 +1,4 @@
-# Planned application architecture
+# Application architecture
 
 ## Data flow
 
@@ -22,7 +22,7 @@ DuckDB is a database stored in a local file and queried with SQL. The Stage 02 d
 
 Stage 04 produces one historical feature row per eligible machine and forecast timestamp. Stage 05 keeps two separate future outcomes for each key, with split and outcome status. Each model's dataset joins one horizon to its historical inputs. [Feature dictionary](FEATURE_DICTIONARY.md), [target lesson](../learning/08_TARGET_ENGINEERING.md)
 
-The ML pipeline runs locally. Stage 06 writes model bundles fitted through August and September comparison scores. Stage 07 uses October to freeze the calibration and alert cutoffs, then scores November–December, including the replay origins. The dashboard will read compact predictions and evidence prepared for replay. An alarm logged at 10:17 can update its machine before the regular 10:30 forecast. [Stage 07 lesson](../learning/10_MODEL_VALIDATION.md)
+The ML pipeline runs locally. Stage 06 writes model bundles fitted through August and September comparison scores. Stage 07 uses October to freeze the calibration and alert cutoffs, then scores November–December, including the replay origins. The dashboard reads compact predictions and evidence prepared for replay. An alarm logged at 10:17 can update its machine before the regular 10:30 forecast. [Stage 07 lesson](../learning/10_MODEL_VALIDATION.md)
 
 Stage 08 adds the reference probability and signed SHAP contributions to each replay forecast. Isolation Forest adds one separate score and cutoff per machine and forecast time. Join forecast explanations by machine, timestamp and horizon. Join the anomaly score by machine and timestamp. A forecast contribution can refer to downtime duration, alarm frequency or a recorded measurement. The state timeline remains the evidence for what occurred. [Stage 08 schema](DATABASE_SCHEMA.md), [explanation lesson](../learning/11_EXPLAINABLE_AI.md)
 
@@ -32,7 +32,7 @@ Stage 10 delivers that ten-day clock. The exporter packages the original interva
 
 Stage 11 adds the Copilot page and its POST endpoint. The endpoint pins a question to its submitted replay time and calls read-only tools over the same archive. A question submitted at 10:17 sees machine observations through 10:17. The deterministic path selects tools locally. An optional server-side AI integration can choose tools and order verified findings. [Copilot architecture](COPILOT_ARCHITECTURE.md), [Copilot lesson](../learning/14_INDUSTRIAL_AI_COPILOT.md)
 
-Hosting, including compatibility and resource limits, will be checked against the actual application and artifact sizes during the deployment stage.
+The production Next.js app on Vercel reads `web/data/replay/stage_10_replay_v1.json.gz` through the replay and Copilot server routes. Each browser labels the first replay day with its local date and uses SGT for playback time. The full data pipeline and fitted models run in the analytical workspace. [Production source and verification](DEPLOYMENT_GUIDE.md)
 
 ## Folder map
 

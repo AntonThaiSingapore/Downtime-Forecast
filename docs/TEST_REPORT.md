@@ -1,5 +1,20 @@
 # Test report
 
+## Stage 14 portfolio verification
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Python regression suite | Pass | All 63 tests passed in the analytical Python 3.14.6 environment. |
+| Replay, Copilot, and browser suites | Pass | 12 replay, 10 Copilot, 3 Copilot API, and 11 integration tests passed against the dashboard checkout and its local production preview. |
+| TypeScript | Pass | `npm run typecheck` completed against the shipped source. |
+| Independent replay audit | Pass | Rechecked 27,174 forecasts at 13,587 origins and reproduced 20 reference frames covering 100 machine snapshots. The regenerated fixture matched byte for byte. |
+| Worked example and parameter practice | Pass | The SQL measured 2.582 open seconds, event risk 79.4695%, and future disruption of 2,067.661 seconds. The feature exercise produced 1,373 origins in both runs with 146 versus 86 columns, and the cutoff experiment matched the documented results. |
+| Public demo and screenshots | Pass | HTTPS redirected to the live Downtime Risk dashboard. Chromium captured the fleet and deterministic Copilot at 10:16:01 SGT and verified the cited probabilities. |
+| Technical Q&A terminology and navigation | Pass | Checked the documentation in both working copies. Verified the renamed guide and seven links to the guide or updated section headings. |
+| Fresh training and external live AI | Not Run | Stage 14 checks use the frozen models and the deterministic public demo. |
+
+[Independent checks](../learning/17_CODE_WALKTHROUGH.md) · [Practice commands](../learning/19_PRACTICAL_EXERCISES.md) · [Production source](DEPLOYMENT_GUIDE.md)
+
 ## Replay controls · 2026-12-24 SGT
 
 | Check | Result | Evidence |

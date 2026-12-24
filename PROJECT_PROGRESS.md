@@ -2,7 +2,7 @@
 
 Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton Thai.
 
-**Stage 12 complete on 2026-12-23 SGT. Stage 13 awaits Anton's confirmation.**
+**Stages 13 and 14 complete on 2026-12-24 SGT.** The production demo is live and the Stage 14 package is on the `stage-14-documentation` branch. [Release guide](docs/DEPLOYMENT_GUIDE.md) · [Case study](docs/PORTFOLIO_CASE_STUDY.md)
 
 | Stage | Work | Status and evidence |
 |---|---|---|
@@ -18,8 +18,8 @@ Project: **Downtime Risk and Performance Loss Forecast**, Showcase 02 by Anton T
 | 10 | Historical replay | **Complete.** All five machines, ten historical days, browser-owned clocks, timestamp-gated evidence, and four playback speeds. |
 | 11 | Industrial AI Copilot | **Complete.** Ten evidence tools, cited answers at the replay time, and an optional live integration tested with simulated responses. |
 | 12 | Integration testing | **Complete.** Verified the replay data and frozen models, tested production APIs against 100 DuckDB machine snapshots, and checked the desktop and mobile workflows. |
-| 13 | GitHub and Vercel deployment | Candidate prepared locally. Vercel project selection, publication, and preview deployment await approval. |
-| 14 | Final documentation and portfolio integration | Pending. Record measured results, screenshots, and portfolio status when available. |
+| 13 | GitHub and Vercel deployment | **Complete.** Dashboard production and portfolio link verified over HTTPS, including desktop and mobile click-through. |
+| 14 | Final documentation and portfolio integration | **Complete.** Case study, verified results, screenshots, README, reproducibility guide, independent exercises, and Technical Q&A on [the Stage 14 branch](https://github.com/AntonThaiSingapore/Downtime-Forecast/tree/stage-14-documentation). |
 
 ## Stage 01 handoff
 
@@ -193,7 +193,7 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 - Added a Copilot page and evidence endpoint. The fleet entry point carries the selected machine and horizon. Each answer holds the original submission time, and replay evidence links restore that time for inspection. [Local Copilot](http://127.0.0.1:3119/copilot), [architecture](docs/COPILOT_ARCHITECTURE.md)
 - The ten analytical tools cover state, fleet, forecast, history, alarms, events, SHAP, anomalies, model information and CSV evidence checks. The local baseline uses deterministic tool selection. Optional live AI selects tools and existing finding IDs through server-side orchestration. [Evidence code](web/lib/copilot/evidence.ts), [agent code](web/lib/copilot/agent.ts)
 - Independently reproduced the `s_1` risk change of 71.3709% to 79.4695%, the +4.0919 pp change in the time-in-state SHAP contribution, 4,323.687 seconds of combined six-hour disruption and the `A_028` source row. [DuckDB examples](SQL/stage_11_examples.sql)
-- The lesson covers how to trace an answer, how tool calling and token limits work, when document retrieval is appropriate, four practice exercises and interview preparation. [Learning walkthrough](learning/14_INDUSTRIAL_AI_COPILOT.md), [desktop capture](outputs/screenshots/stage_11_copilot_desktop.png)
+- The lesson covers how to trace an answer, how tool calling and token limits work, when document retrieval is appropriate, four practice exercises and Technical Q&A. [Learning walkthrough](learning/14_INDUSTRIAL_AI_COPILOT.md), [desktop capture](outputs/screenshots/stage_11_copilot_desktop.png)
 
 | Stage 11 check | Result | Evidence |
 |---|---|---|
@@ -218,4 +218,14 @@ Stage 09 will use these outputs to build the desktop dashboard after confirmatio
 
 On December 24, updated the replay controls to capture the displayed time when selecting a day, accept 24-hour time through a keyboard-accessible dropdown, and continue playback after Jump. Ten replay tests, ten integration tests, and the production build passed. [Replay control test results](docs/TEST_REPORT.md#replay-controls--2026-12-24-sgt)
 
-Prepared `vercel-date-labels` from the independently restored ver. 1F snapshot. The candidate displays browser-local dates, passed the local production build and test suites, and is ready for project selection and preview approval. [Recovery and Vercel handoff](docs/VERCEL_PREPARATION.md)
+## Stage 13 handoff
+
+- Verified the ver. 1F recovery bundle. Published the browser-local date version to GitHub and Vercel. A new-project deployment attempt was classified as Production and canceled during initialization. Preview and the subsequent approved production deployment used the verified release source. [Deployment and recovery guide](docs/DEPLOYMENT_GUIDE.md)
+- Verified public HTTPS, the live replay clock, the deterministic Copilot, and desktop and mobile click-through from the portfolio. The production dashboard is at `downtime-risk-forecast.antonthai.dev`. [Stage 13 lesson](learning/16_GITHUB_AND_DEPLOYMENT.md)
+
+## Stage 14 handoff
+
+- Prepared the [README](README.md), [case study](docs/PORTFOLIO_CASE_STUDY.md), [model card](docs/MODEL_CARD.md), and [validation report](docs/MODEL_VALIDATION_REPORT.md). The case study includes two screenshots from production and a timed live demo.
+- Prepared a [code walkthrough](learning/17_CODE_WALKTHROUGH.md), [five independent exercises](learning/19_PRACTICAL_EXERCISES.md), and [Technical Q&A](learning/18_TECHNICAL_QA.md). The worked example links row 122,415 to its event-origin forecast, later observed duration, and independently reconstructed outcome.
+- Generated Stage 14 documents and screenshots on the local `stage-14-documentation` branch from exact production commit `9fc7e31`. Reran the audit and matched the reference fixture covering 100 machine snapshots byte for byte. The two one-day feature runs kept 1,373 origins while reducing the exported columns from 146 to 86. [Verification report](docs/TEST_REPORT.md#stage-14-portfolio-verification) · [Output register](OUTPUT_FILE_REGISTER.md)
+- Anton approved publication of the Stage 14 package through a dedicated GitHub branch. [Published documentation](https://github.com/AntonThaiSingapore/Downtime-Forecast/tree/stage-14-documentation)

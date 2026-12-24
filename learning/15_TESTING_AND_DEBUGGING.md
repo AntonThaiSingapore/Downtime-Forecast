@@ -117,7 +117,7 @@ You can distinguish a source-data error, a wrong as-of lookup, and a browser han
 3. 28.030 earlier seconds plus 2.582 seconds of the open stop equals 30.612 seconds. The input to this addition is limited to the observed portion of the interval.
 4. Each run produces the same expected records in a fixed order. The report also has a generation timestamp, which varies across otherwise identical runs.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **What did integration testing catch that a model metric could miss?** The saved probabilities were correct. The evidence navigation restored the answer time but selected the two-hour view, which disagreed with the one-hour answer. A browser test now checks both parts of the context.
 

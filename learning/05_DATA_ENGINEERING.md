@@ -89,7 +89,7 @@ Check for 431,106 typed rows and 431,110 machine state intervals. The state view
 3. Both reports should return the same grouped counts. Each build has its own timestamps and output files.
 4. The fixture has 90 seconds of unscheduled downtime and 30 seconds of performance loss. The test checks for 120 seconds of combined operational downtime.
 
-### Interview preparation
+### Technical Q&A
 
 **How do you avoid double-counting an interval at a boundary?** Use half-open intervals. Clip to the requested time window, then sum the durations of the disjoint pieces.
 

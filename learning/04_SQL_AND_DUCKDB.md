@@ -46,7 +46,7 @@ At CSV line 32, `s_1` is in production at 22:08:28.058 SGT. At line 33, it enter
 3. Keep the UTC conversion consistent. The new right boundary is 14:08:50 UTC. Production remains 9.847 seconds and performance loss becomes 5.153 seconds.
 4. The calculation is \(55{,}115-851{,}382=-796{,}267\). Line 252542 contains the new readings. Both counters fall at that boundary, so the intervening carton quantity is unknown.
 
-### Interview preparation
+### Technical Q&A
 
 **Why do you use a window function for counter changes?** Each row needs the last reading from the same machine. A partition keeps the machines separate, ordering gives `LAG` the correct previous row, and the result stays attached to the current record for review.
 

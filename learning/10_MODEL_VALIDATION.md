@@ -237,7 +237,7 @@ print(apply_cutoffs(forecasts, cutoffs).to_string(index=False))
 3. The chosen rule produced $16{,}018-15{,}293=725$ extra alert rows and $425-365=60$ extra false runs, with an F1 gain of about 0.0016.
 4. The one-hour warning window starts at 13:10, so 13:12 gives 48 minutes. The two-hour warning window starts at 12:10, so 13:00 gives 60 minutes.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **Why use multiple chronological periods?** The classifier and preprocessing learn from older data. September compares candidates, early October calibrates scores, late October sets cutoffs, and the test estimates performance on later data with those choices frozen. I removed training and calibration labels that used time after their respective boundaries.
 

@@ -179,7 +179,7 @@ You should be able to explain the difference between learning a historical base 
 4. The pooled logistic model has an average precision of 0.7344. Adding machine ID gives 0.7521 on the same September windows.
 5. The per-machine random forest gives the lowest one-hour Brier score, 0.1707. The pooled random forest with machine ID gives the highest one-hour average precision, 0.7766. The measures evaluate different properties of the forecasts.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **Why start with prevalence and persistence?** Prevalence measures what a constant forecast can accomplish. Persistence measures the signal from recent disruption. A more complex model has to show an improvement against both on the same chronological validation rows.
 

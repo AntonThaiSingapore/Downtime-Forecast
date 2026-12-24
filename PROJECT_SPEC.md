@@ -42,7 +42,7 @@ As a worked example, 360 seconds of unscheduled downtime plus 255 seconds of per
 
 Train locally. Use DuckDB and Parquet for analytical data and versioned, compact assets for the hosted replay. The desktop-first website covers an executive overview, fleet monitoring, machine investigation, forecasting, explanations, the Copilot, model performance, and methodology.
 
-The replay uses December 1–10, 2021. Display Day 1–Day 10 and SGT. Initialize Day 1 at the current SGT time of day and advance an independent clock for each visitor. Provide 1×, 10×, 60×, and 600× playback, Run, Pause, time navigation, and machine selection. Show Unknown for missing observations. Keep replay evidence within the clock and make completed outcomes available in the retrospective view.
+The replay uses December 1–10, 2021. The production version labels the first replay day with the browser's local date and advances dates by calendar day. It initializes the first day at the current SGT time of day and advances an independent clock for each visitor. It provides 1×, 10×, 60×, and 600× playback, Run, Pause, time navigation, and machine selection. Missing observations display Unknown. Replay evidence stays within the clock, and completed outcomes appear in the retrospective view.
 
 Use feature importance and SHAP to explain model contributions. Use Isolation Forest to score unusual patterns. The Copilot presents recorded facts, calculated statistics, model scores, explanations, and hypotheses for human investigation through structured, read-only tools and a deterministic fallback.
 
@@ -56,4 +56,4 @@ Stage 10 connects the dashboard to an independent clock in each browser. The clo
 
 The scope covers near-term operational risk. Specific component diagnosis and remaining useful life require evidence beyond these logs. Hosting, external publication, paid API activation, and DNS changes are separate approval points.
 
-The proposed repository and Vercel project are `downtime-risk-forecast`. The proposed public domain is `forecast.antonthai.dev`. See the [planned architecture](docs/APPLICATION_ARCHITECTURE.md) and [current progress](PROJECT_PROGRESS.md).
+The GitHub repository is `AntonThaiSingapore/Downtime-Forecast`. The Vercel project is `anton-thai/downtime-risk-forecast` and the public domain is `downtime-risk-forecast.antonthai.dev`. [Production deployment guide](docs/DEPLOYMENT_GUIDE.md) · [Application architecture](docs/APPLICATION_ARCHITECTURE.md)

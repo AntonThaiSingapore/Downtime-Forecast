@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 SGT · Stages 13 and 14
+
+- Published the dashboard and verified the portfolio link from desktop and mobile. [Production release](docs/DEPLOYMENT_GUIDE.md)
+- Documented the measured model results, workload, label construction, and reproducibility steps. Captured the live risk and Copilot views and added a timed demonstration. [Case study](docs/PORTFOLIO_CASE_STUDY.md)
+- Reran the frozen replay audit and application tests. Added a file-by-file walkthrough, five verified exercises, and Technical Q&A. [Stage 14 checks](docs/TEST_REPORT.md#stage-14-portfolio-verification)
+
 ## 2026-12-24 SGT · Vercel candidate
 
 - Preserved the working dashboard as ver. 1F and built the candidate on the separate `vercel-date-labels` branch.

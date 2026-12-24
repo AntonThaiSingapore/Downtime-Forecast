@@ -140,7 +140,7 @@ You can read a reference probability, interpret positive and negative contributi
 3. The frozen forecast is still 39.24%. A new set of reference rows can change the reference and the individual contributions, and the new terms still add to the same forecast.
 4. Current state leads the replay SHAP summary. Machine ID gives the largest AP drop when shuffled. Those results describe dependence measured in two ways across two time periods.
 
-## 12. Technical interview preparation
+## 12. Technical Q&A
 
 **Why explain the final calibrated probability?** It is the value the engineer compares with the alert cutoff. I apply the saved calibration to each hybrid row so the contribution sum directly reconstructs that score.
 
